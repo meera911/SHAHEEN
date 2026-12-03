@@ -1,0 +1,65 @@
+SHAHEEN delivery — 1 December 2026 (Asia/Dubai)
+
+Open http://127.0.0.1:8787
+Start: cd /home/basit/Downloads/SDP/SAMA && ./cctvgpt/run.sh
+Demo sign-in: demo / DemoCCTV2026!
+
+Delivered: reference-assisted research application, genuine video-model chat,
+optional native masks, exact source-frame evidence, saved reviews, bilingual
+catalog and immutable PDF reports. New uploads default to SAMA-8B. V6 is available
+as an explicit research option. Existing production records were preserved.
+
+For known annotated videos, choose "Supplied annotation lookup · no GPU" above
+chat to retrieve category, fine or timing. The annotation panel and "Open
+annotated interval" use supplied timestamps and the actual source-frame clock.
+Default chat remains genuine SAMA inference. Lookup replies are identified and
+excluded from model history. Model descriptions can still be wrong.
+
+Verified: 61 application tests + 59 data/training-safety tests; isolated browser
+acceptance with three actual single-GPU model operations, 16-frame V6 native
+masks, real follow-up, source evidence, playable overlays, PDF, history, settings,
+Arabic and mobile layout; deployed browser smoke test with zero new GPU jobs.
+All 171 available sources have native masks for 4B and 8B: 403 targets and
+104,823 PNGs per model. Missing original sources: 5.14 and 14.11.
+
+Recognition remains experimental. On 15 reused validation clips, base/V3/V4/V6/V7
+category matches are 3/6/6/6/4. V6 temporal IoU is 31.7% versus a 50.5% full-clip
+baseline. V7 and auxiliary probes were not promoted. The app's About System ->
+Model evaluation gives separate task metrics and limitations. These results do
+not establish independent deployment accuracy or human-pixel mask accuracy.
+
+GPU 1 alone, capped at 200 W; 75 C cutoff; serialized model jobs; two CPU cores;
+14 GiB hard RAM limit. Fan targets are 100% during compute and automatic at idle.
+GPU 0 settings are left alone. Keep the external model/adaptor disk connected.
+The temporary cooling helper may need administrator authentication after reboot;
+run.sh starts it without storing a password. No new training job remains active.
+
+Operational guide: /home/basit/Downloads/SDP/SAMA/cctvgpt/README.txt
+Final evidence: /home/basit/Downloads/SDP/reports/shaheen/final_delivery_20261201
+Database backup: private_backup/before_deploy.sqlite3 (private; not in source zip)
+Browser report: browser_acceptance.json; live preservation: live_acceptance.json
+Native mask inventory: inventory.json; measured stats: evaluation_summary.json
+Source zip and its hashes: source_bundle.json, source_manifest.json
+The source zip excludes datasets, checkpoints, private account data and runtime
+outputs. Preserve the existing external disk and project results separately.
+
+Further reliable model improvement needs independent, verified footage and a new
+blind evaluation set. Keep the current supplied references usable without
+claiming they are newly predicted facts. Original annotations, experiment splits,
+weights, previous evaluations and rejected checkpoints are retained.
+
+Update 2 December 2026 — V8 experiment
+V8 trained through full source/task coverage:122 updates on122 training videos.
+Quality regressed:V6 6/15 categories versusV8 4/15; normal category false alarms
+rose1/2 to2/2. V8 is rejected and is not selectable. Existing models and records
+are preserved. Review About System -> Model evaluation for the new row and raw
+answers. GPU work is complete and fans are automatic. Full results:
+/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v8/README.txt
+
+2 December 2026 — User requested continuing on all examples. A fixed V6/V8 audit is running for all 171 available sources (five outputs per model/source, split reporting, no training or reselection). Progress: scripts/sdp/monitor_all_examples_8b.py. Prior V8 rejection remains. Outputs: SDP-sama/all_examples_8b_v8. Service: sdp-sama-8b-finetune.service --v8-all.
+
+2 December 2026 — ALL-EXAMPLE AUDIT COMPLETE. Fixed V6/V8 compared on all 171 available videos, 1,560 fresh + 150 reused replies. Category IDs: train V6 18/122 vs V8 41/122; validation 6/15 vs 4/15; historical test 3/14 vs 5/14; previously reserved development 4/20 vs 5/20. Both assert violations on all 11 normal sources in all three natural question forms (66 Codex text reviews, no human/footage adjudication). No weights, labels, splits, or inference defaults changed. Twenty-source holdout now consumed without tuning or selection. SHAHEEN overview, searchable all-answer report, and CSV are live; 70 application + 6 audit + 21 V8 tests passed; live browser and six protected table hashes passed. GPU 1 idle, fans automatic, UI runtime cooling active. Findings: SDP-sama/all_examples_8b_v8/findings.txt. Delivery: reports/shaheen/all_examples_20261202.
+
+2 December 2026 — CPU ROOT-CAUSE REVIEW COMPLETE. See reports/shaheen/root_cause_review_20261202/review.html and audit.json. Confirmed V8 112 orphan follow-up sources; only 10/488 contextual examples; 5/122 normal videos; nine categories have fewer than 3 train sources; direct chat phone label 136/171 versus ID decoder 9/171; canonical direct/ID agreement 23/171. Runtime FP16/direct-PEFT/autocast path differs from cached training FP32 preparation; impact unmeasured. Visible action versus report/caption cause support must be represented separately. Five sparse training-video contact sheets inspected; no source labels changed. Prepared 21 TRAIN-only source review queue with existing category/timing/QA, preserved against overwrite, plus a read-only local video review page. New audit/history contract tests: 5 passed. No GPU inference, new training, production code/weights/defaults changes. Historical all-source preflight and numeric category mapping still valid. Next bounded work: native/cache parity canary, evidence/dialogue repair, then 4–8-case balanced training sanity/visual-swap check before broader training. No untouched heldout remains from original audit.
+
+2 December 2026 — Codex completed the 21-source priority evidence review. Open root_cause_review_20261202/priority_review.html for 84 revised dialogue answers, source timestamps, box overlays and comparisons with the supplied annotations. Support for the supplied category: 8 visible, 8 partial, 4 annotation-only causes, and 1 description conflict (16.2). Both tire and both phone examples retain their source labels and have uncertainty-aware visual answers. No human sign-off or training was recorded.

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "isolated_qa": true,
+  "actual_model_jobs": 3,
+  "model_key": "sama-8b-shaheen-v6",
+  "research_quality_approved": false,
+  "analysis_id": "AN-EA5A8566F2FD",
+  "report_id": "RP-959820DC332D",
+  "native_mask_frames": 16,
+  "reference_messages_excluded_from_model_history": true,
+  "browser_errors": [],
+  "checks": [
+    "reference/model source switch",
+    "real base-model request",
+    "V6 opt-in upload",
+    "native masks",
+    "real V6 follow-up",
+    "source frames",
+    "CPU playable overlay",
+    "report/PDF",
+    "history context",
+    "catalog/detail",
+    "About metrics",
+    "unsaved form protection",
+    "Arabic reference mode",
+    "mobile RTL"
+  ]
+}

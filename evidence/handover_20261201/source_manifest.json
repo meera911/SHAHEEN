@@ -1,0 +1,1394 @@
+{
+  "SAMA/.gitignore": {
+    "bytes": 1391,
+    "sha256": "fca1834b6917251d7e6766ed6cd117efefa441868dd9444f6ccf750b95042a01"
+  },
+  "SAMA/LICENSE": {
+    "bytes": 11356,
+    "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+  },
+  "SAMA/README.md": {
+    "bytes": 12081,
+    "sha256": "2a2e776b4028605cbffd57083152167ee5be1d9de80bd16d6283112c5f17d962"
+  },
+  "SAMA/annotation/automatic_annotation.py": {
+    "bytes": 13971,
+    "sha256": "c8987291f11c831de8beece79d9ea7e42f67704d413699321636081d9e5b2030"
+  },
+  "SAMA/annotation/run_generate.sh": {
+    "bytes": 571,
+    "sha256": "02b7b7a8b5315a42321fa3c454b63473df03e3e311a6cf6aee2655e64b83d7a6"
+  },
+  "SAMA/annotation/system_message.txt": {
+    "bytes": 4233,
+    "sha256": "01ce3bd50ee1704dced2ce4305af24eddfa7b83a048b0cc508661dbdddcf00eb"
+  },
+  "SAMA/annotation/utils.py": {
+    "bytes": 33501,
+    "sha256": "dd4f63d403e89c6a8dd44c613bb9393fb42bf01a4a8fc8cbdfbdc04eb1e7b122"
+  },
+  "SAMA/cctvgpt/README.txt": {
+    "bytes": 8487,
+    "sha256": "52c3be59ef8db977dad181b8a0b6f6a82ba5a36a8e61432a9d75bac9c836c707"
+  },
+  "SAMA/cctvgpt/app.py": {
+    "bytes": 51959,
+    "sha256": "b3276c0069ec0d200bef40d45182e349408a8de9cf2a4840b4c28c08d80ed2dc"
+  },
+  "SAMA/cctvgpt/chat_policy.py": {
+    "bytes": 3070,
+    "sha256": "4acdd71dcb76416b3d9699163ad20c92dc7539bf5270c13af5454f3f9517bc10"
+  },
+  "SAMA/cctvgpt/dialogue_review.py": {
+    "bytes": 2590,
+    "sha256": "ad09fc2912a102496446b57bf8bba41edc1e2d35d83fe35942fd4ec98800c02d"
+  },
+  "SAMA/cctvgpt/evidence.py": {
+    "bytes": 1425,
+    "sha256": "c52cf511b9ff3db7225b3634901ab81356d4edc043a5d70348c7b77415c85c44"
+  },
+  "SAMA/cctvgpt/grounded_chat.py": {
+    "bytes": 7530,
+    "sha256": "ad72f9cdd59ab6529bae1cd550a80ed30e2f9ef3ab167bb0dcf5d00e2a7592c5"
+  },
+  "SAMA/cctvgpt/identity.py": {
+    "bytes": 2455,
+    "sha256": "2c9ed8cf4ca37362230065d0b0fcb5c903017b913236565faff8d50e54041673"
+  },
+  "SAMA/cctvgpt/jobs.py": {
+    "bytes": 13666,
+    "sha256": "50194fa476c9ca89f5a1521b8186c6427763d6609a5c2051211d0be5cc3b76a3"
+  },
+  "SAMA/cctvgpt/licenses/inter-OFL.txt": {
+    "bytes": 4375,
+    "sha256": "8c8fa881d9091ee315d2c80d207bb73afd4e90a66c9782ca445c5642f25db6dc"
+  },
+  "SAMA/cctvgpt/licenses/lucide-MIT.txt": {
+    "bytes": 880,
+    "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+  },
+  "SAMA/cctvgpt/licenses/noto-sans-arabic-OFL.txt": {
+    "bytes": 4355,
+    "sha256": "374aa0fe7cabc7b8915cae96932e3f5295291b7012b182a72ca44116a41527fa"
+  },
+  "SAMA/cctvgpt/media_tools.py": {
+    "bytes": 6216,
+    "sha256": "f4995b15ddbaf731aaf40b7b89254fd9e26ceea9e08e7d385cbe87d0873e59ae"
+  },
+  "SAMA/cctvgpt/model_worker.py": {
+    "bytes": 18218,
+    "sha256": "346cd338bc04d3424c354f9ebfc8b1a600b45df3045d9e7b568aebb856ed4cdc"
+  },
+  "SAMA/cctvgpt/models.py": {
+    "bytes": 5361,
+    "sha256": "c13061a13bf0150a9e81cb6bcdd47d5b662fca3cd1d63344f11390394bef2e22"
+  },
+  "SAMA/cctvgpt/pdfs.py": {
+    "bytes": 7408,
+    "sha256": "c136b27b15e917216cfc3316aa879979ec48e7bfaeee7216f777cd41669ca98e"
+  },
+  "SAMA/cctvgpt/project_metrics.py": {
+    "bytes": 3353,
+    "sha256": "8ff074ad4238f4618fb3a88d18ccd5739d0a35f09847f940a5dc2bb34b13ff36"
+  },
+  "SAMA/cctvgpt/regulations.py": {
+    "bytes": 3242,
+    "sha256": "cb488e09c39501bceabc34833127aca5e44bfab1e4b7cf8826e62132f4842609"
+  },
+  "SAMA/cctvgpt/requirements-test.txt": {
+    "bytes": 39,
+    "sha256": "b6aff320ca139f6eaafc3d66b2419cb897adf4f04dd5d6447e3f06f870452e83"
+  },
+  "SAMA/cctvgpt/requirements.txt": {
+    "bytes": 87,
+    "sha256": "35665768ce51e0c23033e04f02a7e2b7540243c236ac0bd8f1a07db7b4ee9b52"
+  },
+  "SAMA/cctvgpt/review_support.py": {
+    "bytes": 927,
+    "sha256": "98f4e535fb4ac9acf8275cf44b0383c607509d79bcd7026858dba9f138ba9456"
+  },
+  "SAMA/cctvgpt/run.sh": {
+    "bytes": 235,
+    "sha256": "75f7cd0d3a7221c970957930d71fbee5647bd699de052c29f319d53896a8318f"
+  },
+  "SAMA/cctvgpt/runtime_state.py": {
+    "bytes": 901,
+    "sha256": "34b1844fbf12521a55edebe23ae125828820f08f36343cc27da6970d0c8297e9"
+  },
+  "SAMA/cctvgpt/static/app.css": {
+    "bytes": 32621,
+    "sha256": "948366ae6fdd1aa581a98c14b25464773a8326232804d9992f78ef6ce262517c"
+  },
+  "SAMA/cctvgpt/static/app.js": {
+    "bytes": 135903,
+    "sha256": "0913543654b963b845a61fa67fba39a30e18ca4b69f34b4eaa8b438b10c9dc5d"
+  },
+  "SAMA/cctvgpt/static/branding/shaheen-logo.svg": {
+    "bytes": 1149291,
+    "sha256": "0dd53ff77010d8e1f4ca8333ea7ebffbb95383b686233fc8a005c5a48d0ce69c"
+  },
+  "SAMA/cctvgpt/static/branding/shaheen-mark.svg": {
+    "bytes": 1149411,
+    "sha256": "1991b028b035b863945ed6452ecd31110c784040c59e434e2065c543342eda6a"
+  },
+  "SAMA/cctvgpt/static/branding/shaheen-original.png": {
+    "bytes": 861776,
+    "sha256": "56ac519b047874e013f27f6b378d0acf52617aa319bcf3f692abc003d762d07f"
+  },
+  "SAMA/cctvgpt/static/branding/source.json": {
+    "bytes": 510,
+    "sha256": "2942127399342d4731f9a00870a47b1d480c5c838d687b261d6fd23c5076ce1f"
+  },
+  "SAMA/cctvgpt/static/fonts/inter-latin-400-normal.woff2": {
+    "bytes": 23692,
+    "sha256": "dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33"
+  },
+  "SAMA/cctvgpt/static/fonts/inter-latin-500-normal.woff2": {
+    "bytes": 24368,
+    "sha256": "b0e7558f4710a1e255b93e3deefe3aebb19f3bb41c150f685a74d3b1a1c79e87"
+  },
+  "SAMA/cctvgpt/static/fonts/inter-latin-600-normal.woff2": {
+    "bytes": 24304,
+    "sha256": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb"
+  },
+  "SAMA/cctvgpt/static/fonts/inter-latin-700-normal.woff2": {
+    "bytes": 24352,
+    "sha256": "aac638f7503cebb084ec494cf00f75f7d8260d50c2f4e7820bccabba09626a3a"
+  },
+  "SAMA/cctvgpt/static/fonts/noto-sans-arabic-arabic-400-normal.woff2": {
+    "bytes": 27156,
+    "sha256": "61924af235b4d15643a54de7334e042d95edbd1b518a0fe705855d715ef15797"
+  },
+  "SAMA/cctvgpt/static/fonts/noto-sans-arabic-arabic-500-normal.woff2": {
+    "bytes": 29268,
+    "sha256": "ccd66c964d06ed365127b7d14d9f9315cf4bc64a4feff45d9e8517309c7f8e94"
+  },
+  "SAMA/cctvgpt/static/fonts/noto-sans-arabic-arabic-600-normal.woff2": {
+    "bytes": 29396,
+    "sha256": "db5412843d7a138a74e79be8f59070302610c92a93ea69de8ae7faaf8886cf8a"
+  },
+  "SAMA/cctvgpt/static/fonts/noto-sans-arabic-arabic-700-normal.woff2": {
+    "bytes": 27960,
+    "sha256": "a1bb15c64ffa6f81a88c7dac1f1b6f8491d0e4ddf34d067509d0c3f77eb1bde5"
+  },
+  "SAMA/cctvgpt/static/icons.svg": {
+    "bytes": 9295,
+    "sha256": "64e7d50275d1ff624ec2afa58194d2a0ecd6237b8edb3e92f7fde3f167cd11b9"
+  },
+  "SAMA/cctvgpt/static/report.css": {
+    "bytes": 2336,
+    "sha256": "b835edcbb715a8d6064ed207eb3a18b6f37c88084b7f8ee2d0ef924d7e42a7bf"
+  },
+  "SAMA/cctvgpt/static/report.js": {
+    "bytes": 86,
+    "sha256": "492bbe1c7e505db2ffab1bf97a09578d19df0a95bd6bf078d03eef7a7be81e04"
+  },
+  "SAMA/cctvgpt/store.py": {
+    "bytes": 15837,
+    "sha256": "dda3c4496dfdd899c94a0d0ad593cb4a42d21d130e20a5216bfcca58630f85c6"
+  },
+  "SAMA/cctvgpt/supplied_reference.py": {
+    "bytes": 7112,
+    "sha256": "80d8bae9ca761ef670867f6ee3112afddbd5ceb9144054ee25ef0269d700808f"
+  },
+  "SAMA/cctvgpt/templates/evaluation.html": {
+    "bytes": 4189,
+    "sha256": "2391ecbcd1d05aad1653491fb8b0653e43d34edb671aa39d8a735643a5d46da0"
+  },
+  "SAMA/cctvgpt/templates/index.html": {
+    "bytes": 675,
+    "sha256": "c7c8bf8f61428fe38c26efafc1baa97e2e460c295477154296a562cd94a410a2"
+  },
+  "SAMA/cctvgpt/templates/report.html": {
+    "bytes": 5338,
+    "sha256": "dd6f9bf5f01836da59aa9f106c8f1110f96e0156165e31a082407fc75b8c8dd2"
+  },
+  "SAMA/cctvgpt/tests/browser_actual_candidate.py": {
+    "bytes": 6132,
+    "sha256": "3bd644dafe2d93db5fef95734f2a6358813931e47641ad1280ecfe671248d45c"
+  },
+  "SAMA/cctvgpt/tests/browser_check.py": {
+    "bytes": 12685,
+    "sha256": "81ec8217a7a545b2b592e57965c48a7cb1278e1e3d70565146d1a1dc0bde186e"
+  },
+  "SAMA/cctvgpt/tests/browser_delivery_readonly.py": {
+    "bytes": 3762,
+    "sha256": "f9c00945a4b9d72aa1a08440077565f054e0298657b81f2b7fe3933c45369a3c"
+  },
+  "SAMA/cctvgpt/tests/browser_dialogue_review.py": {
+    "bytes": 5480,
+    "sha256": "56dd5981f0ffc86373fc634a0b474f604d81f44d030b24281c4ffc94d1c49d50"
+  },
+  "SAMA/cctvgpt/tests/browser_evidence_support.py": {
+    "bytes": 6822,
+    "sha256": "dd33ac65a497bb2c57c83d556f2a675b8d1482097f83e4238bad807382091ad1"
+  },
+  "SAMA/cctvgpt/tests/browser_final_acceptance.py": {
+    "bytes": 14008,
+    "sha256": "ed7cb94c254169847eee520d9b9559475a3df30fa674d0ae39cf17db9b82d393"
+  },
+  "SAMA/cctvgpt/tests/browser_live_multiturn.py": {
+    "bytes": 5552,
+    "sha256": "d52d45aa13e83225e9fcada990925168ea247f9981524f5f46a27dc2beace0f6"
+  },
+  "SAMA/cctvgpt/tests/browser_release_readonly.py": {
+    "bytes": 5022,
+    "sha256": "f873dcb518cbecefa1ed3c31b17b0ec07b2a04b8715ffaf88cd1b1db9658cd7b"
+  },
+  "SAMA/cctvgpt/tests/browser_research_mode.py": {
+    "bytes": 4804,
+    "sha256": "8b6c96761cef80bf8fa49545b45cb61572897c8ea327567a8cd5c5ec7dfbb974"
+  },
+  "SAMA/cctvgpt/tests/browser_supplied_reference.py": {
+    "bytes": 6921,
+    "sha256": "3e5e67cd86d7fba0b8e3477753cb70ab68fcbc357140d24f2f2a48fe08a4e97e"
+  },
+  "SAMA/cctvgpt/tests/browser_training_review.py": {
+    "bytes": 5756,
+    "sha256": "514f799ce353f4f944f6d502d49f819ac048821fa564fce26e7f93b5956c2e07"
+  },
+  "SAMA/cctvgpt/tests/test_app.py": {
+    "bytes": 52912,
+    "sha256": "f5baf39a23900303878e940a5595e3008357e420909578592c59aeb6f16a9826"
+  },
+  "SAMA/cctvgpt/tests/test_chat_policy.py": {
+    "bytes": 4450,
+    "sha256": "bd8f29d5f5693845ef5a052473297feafe539499a19deabb20a81f328a9973e9"
+  },
+  "SAMA/cctvgpt/tests/test_cooling_status.py": {
+    "bytes": 1387,
+    "sha256": "b656a8cdec617abdf65bf1e8e9b7960cbe1ce659a1c9243a7253476af758d2f9"
+  },
+  "SAMA/cctvgpt/tests/test_runtime_state.py": {
+    "bytes": 1534,
+    "sha256": "a9a3c84d6de8a4512c6b8f8b5e28126afe0b897a894c2dc70347ce276e34a441"
+  },
+  "SAMA/cctvgpt/tests/test_supplied_reference.py": {
+    "bytes": 3544,
+    "sha256": "2b7cd3772b9a17a4e8e57c4fe6eca81f0024767eb88a3e67ba8f780776b7aa09"
+  },
+  "SAMA/cctvgpt/training_review.py": {
+    "bytes": 10861,
+    "sha256": "177cddb69d973d346c06c2a68874a1d3ad1fb5e325a92e695b32dc6b2551888b"
+  },
+  "SAMA/projects/glamm/datasets/__init__.py": {
+    "bytes": 502,
+    "sha256": "724e8141832435509cced8c063c5540e167bfa4e8952c6bb42f9c777c4286660"
+  },
+  "SAMA/projects/glamm/datasets/collate_fns/glamm_collate_fn.py": {
+    "bytes": 5253,
+    "sha256": "e62829b2126cdc66ff8d437f4290c6edf01f95e40d3d6149395d0b98db10365c"
+  },
+  "SAMA/projects/glamm/datasets/gcg_dataset.py": {
+    "bytes": 14427,
+    "sha256": "28aca9b8c4c1b8adab534537ef24404466357a125cc154dff6d0180c1bade1e5"
+  },
+  "SAMA/projects/glamm/datasets/refcoco_segm_dataset.py": {
+    "bytes": 7378,
+    "sha256": "6438ace22f2e604ae5f972aa790ee2b8ba953b3ec415db25fca8052309c32b11"
+  },
+  "SAMA/projects/glamm/datasets/region_level_dataset.py": {
+    "bytes": 11291,
+    "sha256": "628f141ab889294ccd272f2fd1d9a421fccbf038df6a379a1ae13258aef97b27"
+  },
+  "SAMA/projects/glamm/datasets/semantic_seg_dataset.py": {
+    "bytes": 16607,
+    "sha256": "4e98701cdbffc5f8e4117a222b681cb33296fbd0b73741c94d0fe74afbd1f0a4"
+  },
+  "SAMA/projects/glamm/datasets/utils/ade20k_classes.json": {
+    "bytes": 1684,
+    "sha256": "42a48047f61fe071c4cbc4b16cc8720fdd91a886a7a9b7e34c293d1592677644"
+  },
+  "SAMA/projects/glamm/datasets/utils/cocostuff_classes.txt": {
+    "bytes": 2281,
+    "sha256": "6292e91f089828221aa3a7867e41bcb885e7614f3cc6fe4edae2eef45ff26205"
+  },
+  "SAMA/projects/glamm/datasets/utils/utils.py": {
+    "bytes": 9132,
+    "sha256": "9cd826c070da89925e8d42631d62c8111739dd20e98462c9fb8af18256b7ac9f"
+  },
+  "SAMA/projects/glamm/models/glamm.py": {
+    "bytes": 8082,
+    "sha256": "8e22c16ced06796669a0413ecfdf57d21e9202d356b44c4bca77fe603334dbb7"
+  },
+  "SAMA/projects/glamm/models/region_encoder.py": {
+    "bytes": 14098,
+    "sha256": "79828269042160ce313b56de7459f03041738bd0854242217ee79e2b4556d5fe"
+  },
+  "SAMA/projects/glamm/utils.py": {
+    "bytes": 10645,
+    "sha256": "2ea8dffedecf5b33d5052586533d66a2e873ed795329051c7d2dfaa274856fa0"
+  },
+  "SAMA/projects/llava_sam2/configs/sama_1b_base.py": {
+    "bytes": 24418,
+    "sha256": "025a723c29e263e9ebe78eca921baa0a80ac45e3747b42f14f90828e3e479b94"
+  },
+  "SAMA/projects/llava_sam2/configs/sama_4b_base.py": {
+    "bytes": 24775,
+    "sha256": "f4af74b0882c60f1a7debe6d5996d5b60fa233b9a47d8ff65b8af50be697d798"
+  },
+  "SAMA/projects/llava_sam2/configs/sama_8b_base.py": {
+    "bytes": 24791,
+    "sha256": "0ea069dc6838cd5acf176b1f99bfbe8d89b078353a90bf1859397d4540d151fa"
+  },
+  "SAMA/projects/llava_sam2/datasets/ChatUniVi_Dataset.py": {
+    "bytes": 17965,
+    "sha256": "861d047bda3afbaddc7ecea065075a5355204667442dddf272e5b289d8f2fef5"
+  },
+  "SAMA/projects/llava_sam2/datasets/GCG_Dataset.py": {
+    "bytes": 16413,
+    "sha256": "798a50febae330d9aad340d5847da847daf578d2e1b29bdf722f49316ab81113"
+  },
+  "SAMA/projects/llava_sam2/datasets/Grand_Dataset.py": {
+    "bytes": 8978,
+    "sha256": "b1ff9f4ff6161dde927a81e9c17245218cac72bb103575113b210ed3f84e6403"
+  },
+  "SAMA/projects/llava_sam2/datasets/MeVIS_Dataset.py": {
+    "bytes": 100,
+    "sha256": "66b915b1a997c9d51501180a4826951cf343fc130db27422cd50addd619463d8"
+  },
+  "SAMA/projects/llava_sam2/datasets/Osprey_Dataset.py": {
+    "bytes": 21931,
+    "sha256": "434319d81e63e94cbf187efbd206c3854da2a29c9e9e1ebd35d009150e77336d"
+  },
+  "SAMA/projects/llava_sam2/datasets/ReSAM2_Dataset.py": {
+    "bytes": 21483,
+    "sha256": "c0df24af1d44dd0e8c937e06a5ce3abb3c5bf6db1a4489ec0a62355a42c18de0"
+  },
+  "SAMA/projects/llava_sam2/datasets/ReVOS_Dataset.py": {
+    "bytes": 26692,
+    "sha256": "82fdc9c9ec8e023187a4ad4b08c59bc0b41adba282cac1ed5125ef4fa01c05d4"
+  },
+  "SAMA/projects/llava_sam2/datasets/RefCOCO_Dataset.py": {
+    "bytes": 15190,
+    "sha256": "cd45c7748c251aa46fe9fe28b10e501077209131729c5a7cd67b8d53830c5265"
+  },
+  "SAMA/projects/llava_sam2/datasets/RefYoutubeVOS_Dataset.py": {
+    "bytes": 1782,
+    "sha256": "ef60c6be2e88acc444a4bf9a97d90ba1e99dde8dbd65fe56df79dc53a4b73499"
+  },
+  "SAMA/projects/llava_sam2/datasets/VideoRegionCaptioning_Dataset.py": {
+    "bytes": 22117,
+    "sha256": "ce2a665394edccba0a9a0cf58a10932e6e1bc6700f588390e10e9b5924eac2dc"
+  },
+  "SAMA/projects/llava_sam2/datasets/VideoRegionConv_Dataset.py": {
+    "bytes": 41818,
+    "sha256": "bd20690b8a85bbdb3b705e3a6c4392edd95cd7f5470d16f5b7a1bd6fb346be1a"
+  },
+  "SAMA/projects/llava_sam2/datasets/__init__.py": {
+    "bytes": 817,
+    "sha256": "8c1fa7291234263806cc1b9d3569baa77dee00501f6ecff957e9ab5baef2f153"
+  },
+  "SAMA/projects/llava_sam2/datasets/collect_fns.py": {
+    "bytes": 10716,
+    "sha256": "36213293b476a3b810b7a90d4ec73d8003a7855beb7e63ff2d8c2c4ca63dbcd6"
+  },
+  "SAMA/projects/llava_sam2/datasets/encode_fn.py": {
+    "bytes": 5128,
+    "sha256": "a2f3f0751cd052850601bcdb33711377084a33a409dc61ed0ea3a7d491beba74"
+  },
+  "SAMA/projects/llava_sam2/datasets/gcg_process.py": {
+    "bytes": 13881,
+    "sha256": "5abdc12e797148d80588e3f0fc0f54d861590cc1c32c47937a359f6ea014d3cd"
+  },
+  "SAMA/projects/llava_sam2/datasets/grand_process.py": {
+    "bytes": 4946,
+    "sha256": "765d3de0a5c904e2b3b32a4d41298d49506d404eca3000d3da1f5f643ca430ca"
+  },
+  "SAMA/projects/llava_sam2/datasets/utils.py": {
+    "bytes": 4701,
+    "sha256": "3a0b7af9824c53cd5af310c10457a9ee8740ef1e622ac92c0709bf401e8abe5d"
+  },
+  "SAMA/projects/llava_sam2/datasets/vqa_dataset.py": {
+    "bytes": 22991,
+    "sha256": "6552728413d59f8c1ceec8872a692f39637680499f687676738055a002e9b426"
+  },
+  "SAMA/projects/llava_sam2/deepspeed_zero2_sam2.json": {
+    "bytes": 579,
+    "sha256": "ea31265a1a05e0f6908cc78819873df3ab7c2a4775f3cf68f285634a57c04732"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dataset/RES.py": {
+    "bytes": 10321,
+    "sha256": "361f603d74c49fc6a2476f4356af52e88a302a24504fefb8b45a7492833262ff"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dataset/__init__.py": {
+    "bytes": 62,
+    "sha256": "6c4098779635bdfabd1ecba871b8b31311ad8a2a9f28ad580455da4a48a9ea58"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dataset/base_eval_dataset.py": {
+    "bytes": 2419,
+    "sha256": "f6d2426d3bbf985fa121a2a727cf973983dd70e0f7d04c86b1b975e383c804ed"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dataset/refVOS.py": {
+    "bytes": 3419,
+    "sha256": "03db7cb0387674402fc3f74294d47a445f81a2352e87e65601e17e9f9fc9e963"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dist_test.sh": {
+    "bytes": 818,
+    "sha256": "7883bb5509919f80830660e96cb16911ceaabe1aadc65592a285d625570df2b0"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dist_test_gcg.sh": {
+    "bytes": 1222,
+    "sha256": "69e6e538e7f745bffafe104632d014b7c7b970a68c51d47c0cc7db176da58c32"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dist_test_refcoco.sh": {
+    "bytes": 872,
+    "sha256": "b39c10e0b6055b064e46f58cc7ccd223fbc3b2dc9856f64e1848111933aa52d5"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dist_test_video_gcg.sh": {
+    "bytes": 1576,
+    "sha256": "bc59b89341ba373f8581121af939cd9d8fd2df535e701b4bece08bcfbd43170a"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dist_test_video_gcg_internvl.sh": {
+    "bytes": 1576,
+    "sha256": "bc59b89341ba373f8581121af939cd9d8fd2df535e701b4bece08bcfbd43170a"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dist_test_vos.sh": {
+    "bytes": 930,
+    "sha256": "bc6feedaa14495cb6f25c5ec81cb9782ec5fc9f98db8ee74aa5290dfdedd5fef"
+  },
+  "SAMA/projects/llava_sam2/evaluation/dist_test_vos_st.sh": {
+    "bytes": 930,
+    "sha256": "85e785604ac868fe5b1605464b5ba0d296373cd7bb60d0002b132ede1290eeb6"
+  },
+  "SAMA/projects/llava_sam2/evaluation/eval_gcg_metrics_demo.py": {
+    "bytes": 26470,
+    "sha256": "49ae5647a2ac1d3bc53b0ba6d2bb5b7a86b3255c4bcc3767454614b24ee13c45"
+  },
+  "SAMA/projects/llava_sam2/evaluation/gcg_eval.py": {
+    "bytes": 12425,
+    "sha256": "3b7cc0255be6bba3b1e0275598e00e1775bff78b66c9f8a272fa4f3ccfb212f4"
+  },
+  "SAMA/projects/llava_sam2/evaluation/gcg_eval_sama.py": {
+    "bytes": 12448,
+    "sha256": "c5e27270387f753bf9f44cb5436f7f0280be12ab69335c22183356ffb6766d13"
+  },
+  "SAMA/projects/llava_sam2/evaluation/metrics_gcg.py": {
+    "bytes": 11349,
+    "sha256": "554564c03f9f100cebfba905353a13da7da97743ec5a0fe81fcf6689b44d36ef"
+  },
+  "SAMA/projects/llava_sam2/evaluation/metrics_region_cap.py": {
+    "bytes": 1298,
+    "sha256": "ef20b826efcb6cc181efa51ff71ace0573cd2e349f829a2da65539570676a81d"
+  },
+  "SAMA/projects/llava_sam2/evaluation/metrics_video_caption_gemini.py": {
+    "bytes": 4461,
+    "sha256": "8b7da94515c017160a4f124102f1d5e54489f54726bb6c9bfa7dc0bdfc450aa8"
+  },
+  "SAMA/projects/llava_sam2/evaluation/metrics_video_gcg_gemini.py": {
+    "bytes": 5644,
+    "sha256": "c4e7939917bcda883ee1e79662b2c41d2e83e31f4d6bd30486e2c868de38a8fa"
+  },
+  "SAMA/projects/llava_sam2/evaluation/mme_eval.py": {
+    "bytes": 8820,
+    "sha256": "15fa15b3a3bb9d35a2358905362cd81369586f2c0987e1aa60728e6862bf8713"
+  },
+  "SAMA/projects/llava_sam2/evaluation/ref_vos_eval.py": {
+    "bytes": 7833,
+    "sha256": "6afd785a08c1ded12cc3de0568e6c819bb352dbd45f943ab0f43413012db002a"
+  },
+  "SAMA/projects/llava_sam2/evaluation/ref_vos_eval_st.py": {
+    "bytes": 7611,
+    "sha256": "93a4b2295970e24bc0c98369a8cae48d2b4716cf6228d44401b4a66feb8db7fd"
+  },
+  "SAMA/projects/llava_sam2/evaluation/refcoco_eval.py": {
+    "bytes": 4421,
+    "sha256": "4f3bc4af5bcf02f8c60d155cf448f84603e81f08359f5185f72d771f4eec6823"
+  },
+  "SAMA/projects/llava_sam2/evaluation/refcoco_eval_st.py": {
+    "bytes": 4294,
+    "sha256": "984011bf59489216c4f26681574583f7ef9884148a6a6374d4ab19a3f4871174"
+  },
+  "SAMA/projects/llava_sam2/evaluation/region_cap_refcocog_eval.py": {
+    "bytes": 6241,
+    "sha256": "b3dbfd2ce2f7e7872fdf45dfbbe90ee9017b8e21b68585f8e9e139967e42b120"
+  },
+  "SAMA/projects/llava_sam2/evaluation/utils/__init__.py": {
+    "bytes": 230,
+    "sha256": "674df921fbed736afc66948293ec7d2af44f1fb3f00399d49d40ca7074f44ffa"
+  },
+  "SAMA/projects/llava_sam2/evaluation/utils/clair.py": {
+    "bytes": 4434,
+    "sha256": "470b108a07c48569cbdcc2c0e256edf63f5571db6403a38725d4856336d459fd"
+  },
+  "SAMA/projects/llava_sam2/evaluation/utils/dist.py": {
+    "bytes": 9594,
+    "sha256": "8e0c067b399bfcc70ff4b16f2b2f6ec4b691357eec33fd30c7f9f52f4e6e0482"
+  },
+  "SAMA/projects/llava_sam2/evaluation/utils/refcoco_refer.py": {
+    "bytes": 15139,
+    "sha256": "2a6dbad9c7127ec9ebd4546edd8a8d8392dfb991e6665c2e48a1f242bac33044"
+  },
+  "SAMA/projects/llava_sam2/evaluation/utils/utils_refcoco.py": {
+    "bytes": 3977,
+    "sha256": "b684186f7b800a9cd7b5e50646915c2a4a1205699482105cbc05c9bf8e5620a6"
+  },
+  "SAMA/projects/llava_sam2/evaluation/video_cap_eval_gemini.py": {
+    "bytes": 30119,
+    "sha256": "8ac9349bdb20298f6aa2742761fe954f98f34ce70a22db173822a3b23d513bc7"
+  },
+  "SAMA/projects/llava_sam2/evaluation/video_gcg_eval.py": {
+    "bytes": 45773,
+    "sha256": "732fc4bb5ce5fa65f09f8027d037d576071f8fa44e1f4c5fd5b888465711345b"
+  },
+  "SAMA/projects/llava_sam2/evaluation/video_gcg_eval_gemini.py": {
+    "bytes": 34632,
+    "sha256": "5fd1facef149f9d04ea0d985568f6b40040fee05a8a9b754115456cfaf85c751"
+  },
+  "SAMA/projects/llava_sam2/evaluation/video_gcg_eval_video_wise.py": {
+    "bytes": 47822,
+    "sha256": "b69593f98488e4465d9d5e87a9cbfefd20f2ee945e88009db34493b6324737c4"
+  },
+  "SAMA/projects/llava_sam2/evaluation/video_region_cap_eval_video_wise.py": {
+    "bytes": 33803,
+    "sha256": "b06d9272fcfe470500162dcd01503b69277118cd5a988b1f5ccac39c6bd8786e"
+  },
+  "SAMA/projects/llava_sam2/gradio/app.py": {
+    "bytes": 4929,
+    "sha256": "4fa7c599eed77ed4344bf342879562dff85db7b40408b6cae6bf7a283d17b841"
+  },
+  "SAMA/projects/llava_sam2/gradio/app_utils.py": {
+    "bytes": 9610,
+    "sha256": "5825ab2f46bb41a84c13823fdc6fe7e978071d5b75d1cc9ff2346df5f0aa5885"
+  },
+  "SAMA/projects/llava_sam2/hf/convert_to_hf.py": {
+    "bytes": 3780,
+    "sha256": "0b648681d0e48cca95d985152475814cf392bba20ed2a03ffb54eb0f43012c51"
+  },
+  "SAMA/projects/llava_sam2/hf/convert_to_hf_st.py": {
+    "bytes": 3722,
+    "sha256": "86d1b77df71b6333e29872a20979b81464d0b900aea5922fd3b1084302965c42"
+  },
+  "SAMA/projects/llava_sam2/hf/models/configuration_intern_vit.py": {
+    "bytes": 5548,
+    "sha256": "22dd687a5f142985407675fc6b1dc688c2ded93e54192543ecf28ef495a6efa8"
+  },
+  "SAMA/projects/llava_sam2/hf/models/configuration_internlm2.py": {
+    "bytes": 7005,
+    "sha256": "9f9e14d64be7b81068e8421fd27e1c466b3fb6aeb67725ca328e56083c3f7a60"
+  },
+  "SAMA/projects/llava_sam2/hf/models/configuration_phi3.py": {
+    "bytes": 10396,
+    "sha256": "708af17dfd7133bad59f97d5ccc934a98583845ed38b055a055fb02513166e6a"
+  },
+  "SAMA/projects/llava_sam2/hf/models/configuration_sa2va_chat.py": {
+    "bytes": 4351,
+    "sha256": "86a3e05c7fc2f0b4ad766dcdae633eed654e02c6f5c52cf384e5f7aba12d0a4d"
+  },
+  "SAMA/projects/llava_sam2/hf/models/flash_attention.py": {
+    "bytes": 3459,
+    "sha256": "81c4f08c9dc75668b385b410b67c898973b3d8ddb7d248704d4565959e241cbf"
+  },
+  "SAMA/projects/llava_sam2/hf/models/modeling_intern_vit.py": {
+    "bytes": 14906,
+    "sha256": "0d478c7139c8e0a6e62aff5db126c188dfef2f80a7560491487fbc2d096460ff"
+  },
+  "SAMA/projects/llava_sam2/hf/models/modeling_internlm2.py": {
+    "bytes": 61686,
+    "sha256": "a943f61b53ca1bfc006268e109cb9af0de4125bc0f5dc443d5b0f290cc72ee4c"
+  },
+  "SAMA/projects/llava_sam2/hf/models/modeling_phi3.py": {
+    "bytes": 74421,
+    "sha256": "102b0184a7869cba039af52fe650319aa9521af87ea4dcc1a33568b659f9b431"
+  },
+  "SAMA/projects/llava_sam2/hf/models/modeling_sa2va_chat.py": {
+    "bytes": 38647,
+    "sha256": "dcd715352a46913b76770bd96e6e2aeec1372dd17fa5b0d2e9dbb1d27bdff4c8"
+  },
+  "SAMA/projects/llava_sam2/hf/models/modeling_sa2va_chat_all.py": {
+    "bytes": 66207,
+    "sha256": "bc505fc28d871b01b2aca5f5409f79ccea93e372acf3c324424991655d06cad8"
+  },
+  "SAMA/projects/llava_sam2/hf/models/sam2.py": {
+    "bytes": 176476,
+    "sha256": "f9cb4f6075f9a1447ed4ac2fe7ff75ed4ab85ecd8bdcd0b6cf886c72241baa56"
+  },
+  "SAMA/projects/llava_sam2/hf/models/templates.py": {
+    "bytes": 6956,
+    "sha256": "585663d5c3cf9bba1ee095ae45f88af0866129d70436cbc2ef8aefe957db38d2"
+  },
+  "SAMA/projects/llava_sam2/hf/models/tokenization_internlm2.py": {
+    "bytes": 8791,
+    "sha256": "e548dc777a1def2f5339cfe12de8da2d12500d664e3dafa5c585c407e4b806fa"
+  },
+  "SAMA/projects/llava_sam2/hf/models/tokenization_internlm2_fast.py": {
+    "bytes": 7788,
+    "sha256": "b6dc75cb1a276a897190a003b97a65b13b68b948d64646df67e7f18392dfbb34"
+  },
+  "SAMA/projects/llava_sam2/hf/models/utils.py": {
+    "bytes": 2062,
+    "sha256": "dbb091a1d7558ba2a2e5103390ae8099ecd5c097a3da825cbca6da80711ed15c"
+  },
+  "SAMA/projects/llava_sam2/models/__init__.py": {
+    "bytes": 132,
+    "sha256": "367088f20e062408c27ef6bbe75d67b15432e90764c595638ccf63477cd43200"
+  },
+  "SAMA/projects/llava_sam2/models/extension/__init__.py": {
+    "bytes": 32,
+    "sha256": "1cf9d6760714b90c5c9986b016ee0e3224dc5bb8a2c1e3cc3abd8d0ba3bacfda"
+  },
+  "SAMA/projects/llava_sam2/models/extension/sam2_base.py": {
+    "bytes": 13125,
+    "sha256": "5855ae0a545744c513f00f2ca5b412aff19bbe42a3b2dc803fa5cc8847071e4b"
+  },
+  "SAMA/projects/llava_sam2/models/internvl.py": {
+    "bytes": 24162,
+    "sha256": "ae4032e79e78552263023d72dc1b673922cde5094bc7b4e5fa2438933900d293"
+  },
+  "SAMA/projects/llava_sam2/models/internvl_sama.py": {
+    "bytes": 56212,
+    "sha256": "b04c1b4ca66ddf3f787d1195f4c4773b4ec93522732a829c2a0a892a45c9ef16"
+  },
+  "SAMA/projects/llava_sam2/models/lisa.py": {
+    "bytes": 10040,
+    "sha256": "122af95b7b35717a9be8365ee073315a3dd6f3f602049352dca78e2245e20db4"
+  },
+  "SAMA/projects/llava_sam2/models/llava_sam2.py": {
+    "bytes": 39438,
+    "sha256": "17e8a683c7b5d141c961461c8791a9a4dab90388f6ed8830df17e9ca77def74c"
+  },
+  "SAMA/projects/llava_sam2/models/predictor/__init__.py": {
+    "bytes": 47,
+    "sha256": "093dad003a8ead793a423442baf56e0226cd02f5c756c482a8de45a82db38faa"
+  },
+  "SAMA/projects/llava_sam2/models/predictor/sam2_predictor.py": {
+    "bytes": 35359,
+    "sha256": "55165c9d9313eae2eb89315cfd36e5cf2d4b550c8c65d0ed481e4d693938d400"
+  },
+  "SAMA/projects/llava_sam2/models/preprocess/image_resize.py": {
+    "bytes": 492,
+    "sha256": "ba490a81c29a9365d73c56bc799459a67108f384e3b281bfeb22e393a0b23698"
+  },
+  "SAMA/projects/llava_sam2/models/qformer.py": {
+    "bytes": 50559,
+    "sha256": "a66190eb7c8cc050b50256db8d87a9f16cc29b20ccb0ca070ca87e766a9167ef"
+  },
+  "SAMA/projects/llava_sam2/models/sam2.py": {
+    "bytes": 4872,
+    "sha256": "9526652fa1d2abd39de46025bc250aac9588ae7b995f805320883b865e928811"
+  },
+  "SAMA/projects/llava_sam2/models/sam2_train.py": {
+    "bytes": 5786,
+    "sha256": "0e2eb2b6e7d193f2ea981c185617852026cc93719d91f8a26bf10d4bbb507f8d"
+  },
+  "SAMA/projects/llava_sam2/models/utils.py": {
+    "bytes": 3689,
+    "sha256": "9800a3ef98ebfcd924b9f5a6c25ccaf999653b1d86fa92bbc77c4912eeb9c824"
+  },
+  "SAMA/requirements.txt": {
+    "bytes": 117,
+    "sha256": "fca5854be9d70b5b3e700929aef7c7719f248aab8af218847c3ad683bc46ddd1"
+  },
+  "SAMA/resources/grounded_conv.png": {
+    "bytes": 58279487,
+    "sha256": "ee4dfce6ea7625bda57bbbd00a6fc5f84e2dc352a2b30fb27c248cdfade1c4f2"
+  },
+  "SAMA/resources/grounded_description.png": {
+    "bytes": 59034953,
+    "sha256": "e427c134aa55291fe788d6129e3d200ac8fbccef00829367dda9002e96f5612f"
+  },
+  "SAMA/resources/logo.png": {
+    "bytes": 951286,
+    "sha256": "d064786d11e4e2bfb4f787b621633ee755d81b984a877fbe29e073bec76657a4"
+  },
+  "SAMA/resources/region_captioning.png": {
+    "bytes": 48387184,
+    "sha256": "514a5da320aa91bc1e3e4311da4e2b190257776e46a84b7b7f75b73838c1928f"
+  },
+  "SAMA/resources/sama_teaser.png": {
+    "bytes": 9824820,
+    "sha256": "c38927c667da76ef6a178744c241b45794b91a36a7f5eb782e9b51389f42efa9"
+  },
+  "SAMA/resources/sama_vis.png": {
+    "bytes": 7678524,
+    "sha256": "c2830adf33409570a21968275cb9611b9edce706391bbbe2562483e11ea67038"
+  },
+  "SAMA/scripts/inference/compute_sama_bench_c_final.py": {
+    "bytes": 1171,
+    "sha256": "fb886944f1ead3ce4b6dd78756c5c6a4cf4c5dc9696361143068db398fd77b41"
+  },
+  "SAMA/scripts/inference/compute_sama_bench_g_final.py": {
+    "bytes": 1373,
+    "sha256": "7bc08b16ee2642a8f503423275ad75df17e379ea08976e45db56f9c7a3a682b8"
+  },
+  "SAMA/scripts/inference/eval_mevis.sh": {
+    "bytes": 3223,
+    "sha256": "8a698e7bffc3e8b02da4dcf757169c4adc8853d674e57e65db80590251d60ef4"
+  },
+  "SAMA/scripts/inference/eval_refcoco.sh": {
+    "bytes": 560,
+    "sha256": "9f754b34c1e6493148e08922566340684cafb07111b6bebd7e13ca0638e323f3"
+  },
+  "SAMA/scripts/inference/eval_sama_bench_c.sh": {
+    "bytes": 1484,
+    "sha256": "09bd243b141e93625bb701bb61cb14ece5c78870a71ce38138c40acc12475712"
+  },
+  "SAMA/scripts/inference/eval_sama_bench_g.sh": {
+    "bytes": 1654,
+    "sha256": "2d4435d946354bc8073b8a8928af83882a66ab6d2fc44a14dc8eca8a96de57fc"
+  },
+  "SAMA/scripts/model_convert_st.sh": {
+    "bytes": 941,
+    "sha256": "28792a2cb2b8b232a2cfae97a93f6dfb7bcce25ba39858529dfa7f5f4556677e"
+  },
+  "SAMA/scripts/sdp/V5_PREPARATION.txt": {
+    "bytes": 3972,
+    "sha256": "546738c5cc9def2a72de70f49b5ed89d3dccf70615f5399c7e641a05b8886a03"
+  },
+  "SAMA/scripts/sdp/audit_8b_features.py": {
+    "bytes": 2427,
+    "sha256": "d31056c7cb761f947981b695250cfd49f78e25b1d5dc1727e9e1b13165db5a8f"
+  },
+  "SAMA/scripts/sdp/audit_annotation_evidence.py": {
+    "bytes": 5851,
+    "sha256": "27a5a8c18d377a65547f26a7303530c2ec1dcb4ed16fb0061415be193b534a9f"
+  },
+  "SAMA/scripts/sdp/audit_normal_sources_cpu.py": {
+    "bytes": 4454,
+    "sha256": "4cebed88f49d85749c9e149d0b4aca6709d8e5a4747889b0d0fe09de0c5d7be4"
+  },
+  "SAMA/scripts/sdp/batch_sama_masks.py": {
+    "bytes": 16568,
+    "sha256": "c6010d38fa7c7ac27d0a2d201b99274c3bd12b10630375d96be682e2c2708024"
+  },
+  "SAMA/scripts/sdp/compare_original_groundtruth.py": {
+    "bytes": 30021,
+    "sha256": "c81b96a307e152970517972f3c9243ae3eb7d0dfee8fe7129b71f86d7d89c788"
+  },
+  "SAMA/scripts/sdp/compare_sama_pilot.py": {
+    "bytes": 3015,
+    "sha256": "f59773feb503375f56b7f2369df4675a5a9c4b910090e10ddd4e39275a4128ba"
+  },
+  "SAMA/scripts/sdp/control_fans.py": {
+    "bytes": 4297,
+    "sha256": "a9a19f9bdc901c086b093408856b9943429d5a37b6ac8ba6afbfe7dab72866db"
+  },
+  "SAMA/scripts/sdp/diagnose_8b_grounding.py": {
+    "bytes": 6693,
+    "sha256": "ef0618cf0308760a4c545096803a47ca6a3ff31c108e4dbd2c06ec632db2cadf"
+  },
+  "SAMA/scripts/sdp/download_sama_weights.py": {
+    "bytes": 7518,
+    "sha256": "948a5465c4e3ca59b3d978d05689ee49fa3e4d5c06fc3395e8be78d7b5c58a61"
+  },
+  "SAMA/scripts/sdp/evaluate_8b_adapter.py": {
+    "bytes": 6181,
+    "sha256": "5e39d4e9274e690cc865a9e915e7536708a46724473ed4bf7aa4fe899b6b5ebd"
+  },
+  "SAMA/scripts/sdp/evaluate_8b_v3.py": {
+    "bytes": 11035,
+    "sha256": "68710f17598e86e3974348d3ece091951758e0393fcaec84bf9f444a5af45e79"
+  },
+  "SAMA/scripts/sdp/evaluate_8b_v4.py": {
+    "bytes": 16224,
+    "sha256": "e2fdfe65b3779600de0f0422ddbcf9df7e2c0f28291dab82a27dc3224c2c0049"
+  },
+  "SAMA/scripts/sdp/evaluate_8b_v7_checkpoints.py": {
+    "bytes": 11422,
+    "sha256": "58a59d72660f4980da90d8134790250819269242b5add4a7e45eced08da59755"
+  },
+  "SAMA/scripts/sdp/evaluate_detector_guided_dialogue.py": {
+    "bytes": 13224,
+    "sha256": "a08141dd3dfe16f927f78acd701efbda9bf8534d4388f9408d242853cf43148c"
+  },
+  "SAMA/scripts/sdp/export_reviewed_training.py": {
+    "bytes": 2228,
+    "sha256": "1c916f1891dfeee803e454bebb574afbd0dea09adb8c6a7bbcd30cde7e8366f1"
+  },
+  "SAMA/scripts/sdp/export_temporal_reviews.py": {
+    "bytes": 2476,
+    "sha256": "24d3dd604a2fcb17b77ed1952b94dd72c30dcc30c3cfd7750af616b8f20824f6"
+  },
+  "SAMA/scripts/sdp/export_training_reviews.py": {
+    "bytes": 2379,
+    "sha256": "620bb1ecc2c638aa0a7713b05f4c6684b72ecfc9749bc24378efdd0d43290355"
+  },
+  "SAMA/scripts/sdp/finalize_8b_v3.py": {
+    "bytes": 2969,
+    "sha256": "270b8f642970e6456d844a94899658f46e4fc76222323779625ea81c83b4e09c"
+  },
+  "SAMA/scripts/sdp/finetune_8b_v2_pilot.py": {
+    "bytes": 8644,
+    "sha256": "c3b0539dfaf0ef8a462770eacb5c1848c2b8242057a806036eeacb01a0a2188e"
+  },
+  "SAMA/scripts/sdp/finetune_8b_v3.py": {
+    "bytes": 8581,
+    "sha256": "d953d3969905caa85fe38ae8c625924158a255b120fb6ce9cfe8500d4189b628"
+  },
+  "SAMA/scripts/sdp/finetune_8b_v4.py": {
+    "bytes": 12825,
+    "sha256": "2692e040cb05ccc64b9442a2c534af9aec00658be615ba8f89df4932565d5bc6"
+  },
+  "SAMA/scripts/sdp/finetune_8b_v5.py": {
+    "bytes": 10035,
+    "sha256": "fe24cea1b0e3a287fcd4ca3c7dcc1d24f8655bf149e3bd1c46aa81a0bd1d08c6"
+  },
+  "SAMA/scripts/sdp/finetune_8b_v6.py": {
+    "bytes": 17540,
+    "sha256": "c578ddcb59b6497f66e668f199ca57546cf48f811f1996dc28545a8e3922ed5a"
+  },
+  "SAMA/scripts/sdp/finetune_8b_v7.py": {
+    "bytes": 17217,
+    "sha256": "f833c815a870e2d883f94630c8dd8683b1c0e5a03feb8541b7a7c4ab03ecc63d"
+  },
+  "SAMA/scripts/sdp/finetune_sama_8b.py": {
+    "bytes": 18320,
+    "sha256": "83b327dc8ffd853989377cb70ce09c20b5b4c61c2ec7c2c0da9dbdd7e2c2d882"
+  },
+  "SAMA/scripts/sdp/generate_masks.py": {
+    "bytes": 17831,
+    "sha256": "65b483fefa3a9e7819f2f8146f77b45b201522d5d46244d9e4c27d7f3dcd1a60"
+  },
+  "SAMA/scripts/sdp/gpu1_training_fans.py": {
+    "bytes": 4620,
+    "sha256": "e7586215a646e831f5105844c321a870884588a6be71e6f6fbd90b3973cf253b"
+  },
+  "SAMA/scripts/sdp/package_shaheen.py": {
+    "bytes": 2723,
+    "sha256": "a53e10df6f81019bb45487c95945c2fb7fc7ab635a28ff47af88a087d974f303"
+  },
+  "SAMA/scripts/sdp/plot_8b_evaluation.py": {
+    "bytes": 4016,
+    "sha256": "298731f6f12e1f68e96ae2699860dbdcf31b478d354346897b5cfdd9409d3565"
+  },
+  "SAMA/scripts/sdp/prepare_8b_v2.py": {
+    "bytes": 3131,
+    "sha256": "cfff6ac5844e822a0c88d0d2acc3359863aa829a86e6b4c2abe90700405fa497"
+  },
+  "SAMA/scripts/sdp/prepare_8b_v5.py": {
+    "bytes": 10478,
+    "sha256": "77bc059e733ae9734207896df3c378b7a37c3e21587c0430bfe790cbebfd2c82"
+  },
+  "SAMA/scripts/sdp/prepare_8b_v6.py": {
+    "bytes": 8461,
+    "sha256": "b19801c43adf9fc0efd6e4a4a1d1c5b30ae441de372fbc18e1b7e9f9d5ca8c1c"
+  },
+  "SAMA/scripts/sdp/prepare_8b_v7.py": {
+    "bytes": 7629,
+    "sha256": "3e4b650564559ed77bb83112201929536b9366196994d2daf601add928578176"
+  },
+  "SAMA/scripts/sdp/prepare_dataset.py": {
+    "bytes": 9338,
+    "sha256": "092a5c9416f89645bcf8eec571980b9a280212e01312994dac4da51294e02cc1"
+  },
+  "SAMA/scripts/sdp/prepare_multiturn_8b.py": {
+    "bytes": 3545,
+    "sha256": "d18aca823f1beb83fe1d4bd258291d7f07953ccf90e3e434fba8352acf5b06d9"
+  },
+  "SAMA/scripts/sdp/prepare_reviewed_multiturn.py": {
+    "bytes": 8433,
+    "sha256": "38ec98c2860832927e5888c4e18dd3db6c1de6f84227535c8cbfa579e0362c4c"
+  },
+  "SAMA/scripts/sdp/prepare_sama_4b.py": {
+    "bytes": 3286,
+    "sha256": "d869fa0650c57c02142470dfffea7d767ec030019fa68f8de315b9a05a8f224c"
+  },
+  "SAMA/scripts/sdp/prepare_sama_8b.py": {
+    "bytes": 3395,
+    "sha256": "6945fedc27f2bc233a421ff1c5eacde4a16a6eb9e479decfb34a17f6f664b876"
+  },
+  "SAMA/scripts/sdp/prepare_sama_adaptation.py": {
+    "bytes": 4497,
+    "sha256": "03593f08c98f588f503e0e9b5a8e754d1efc31eeab2e5bc104cfaec3004c5608"
+  },
+  "SAMA/scripts/sdp/prepare_sama_inputs.py": {
+    "bytes": 3522,
+    "sha256": "437a4af9d8d83ac6dcedfac13dc52975c3d8eb8230800645adcdb22f43320dc4"
+  },
+  "SAMA/scripts/sdp/prepare_supplied_reference.py": {
+    "bytes": 4061,
+    "sha256": "848276878b4d150bdb37b920441b1583d8e7b9c321be93033fa2214aba334e54"
+  },
+  "SAMA/scripts/sdp/prepare_timestamp_groundtruth.py": {
+    "bytes": 14733,
+    "sha256": "b05b2df25a01b27d17579a625fd16cd05bb6b3e956d340487c2257750cc4692f"
+  },
+  "SAMA/scripts/sdp/probe_8b_categories.py": {
+    "bytes": 7226,
+    "sha256": "7bce90f4fe612c91ce737f5b6c3adf6d5e6c287bae0fc5a9770eae0bdefc1fa0"
+  },
+  "SAMA/scripts/sdp/process_unboxed_video.py": {
+    "bytes": 5265,
+    "sha256": "a99cdc10b89aedf40ff37a12cde607b20513f9b38f4d97894cbf683809cc71da"
+  },
+  "SAMA/scripts/sdp/project_inventory.py": {
+    "bytes": 2885,
+    "sha256": "e4465edc05f69847bb9677d3464d5e2c107f52ac7c6dbc0573beea0f3f56c154"
+  },
+  "SAMA/scripts/sdp/project_report.py": {
+    "bytes": 11578,
+    "sha256": "ae06fe0adb3c1dd9ea5ece9aea5c4176a2423b80bb5a7073ad4988a790ba434e"
+  },
+  "SAMA/scripts/sdp/publish_8b_research_example.py": {
+    "bytes": 3880,
+    "sha256": "ed6d55d51e3b70b3a5024c26b979a81652c2d386d848ab7f545e21eaa2c9807f"
+  },
+  "SAMA/scripts/sdp/region_probe_8b.py": {
+    "bytes": 16263,
+    "sha256": "97013caead5b0d03a770ca44b54566d9835816595c1fe1bf39783d061a211141"
+  },
+  "SAMA/scripts/sdp/report_8b_v2_pilot.py": {
+    "bytes": 4186,
+    "sha256": "46d587a80cf7de5f8bf59c76d032f22c9a490f5df097565dbbc8b3e22b35c260"
+  },
+  "SAMA/scripts/sdp/resume_work.py": {
+    "bytes": 7937,
+    "sha256": "aacbd5f4fe3dc832e4b66fa90323f643df3562387e51437e6638b8ba2c5c596e"
+  },
+  "SAMA/scripts/sdp/run_8b_finetuning.py": {
+    "bytes": 15203,
+    "sha256": "c0ae04b577dd7b25e14f548605e8393dea7bd09838f2f1b0bf06d61840b44d0c"
+  },
+  "SAMA/scripts/sdp/run_sama.py": {
+    "bytes": 13931,
+    "sha256": "58c07d24fb82b536dcdb34499fdf3becc730ada26aadd889fa9e3ffc5e6aba9e"
+  },
+  "SAMA/scripts/sdp/run_sama_8b_pipeline.py": {
+    "bytes": 9203,
+    "sha256": "f8846a429bfc0ca43323206a9eb437e38e9a80a109766ddfaf091088a6be68c8"
+  },
+  "SAMA/scripts/sdp/run_sama_segmentation.py": {
+    "bytes": 9822,
+    "sha256": "6162c8339a361060c75d7fdaf764f75c6a6d3946b127f33c380a080ccae04132"
+  },
+  "SAMA/scripts/sdp/run_sama_stage.py": {
+    "bytes": 8299,
+    "sha256": "443cbfc8c37dd77cfca5dce762f7d8968e7d1c5ef0b5e8daa57df4141deedeb5"
+  },
+  "SAMA/scripts/sdp/sama_full_masks.py": {
+    "bytes": 15698,
+    "sha256": "11a5c340fa488ae3d249dcbc0f04d94ce219c9c7baadfce8848ab5a92762d29b"
+  },
+  "SAMA/scripts/sdp/setup_sama.py": {
+    "bytes": 4150,
+    "sha256": "c1cf6a8dd02249b4c9777b090dae29d398ba4ed7bc2a1053de5f394cbc4cac41"
+  },
+  "SAMA/scripts/sdp/smoke_8b_adapter_runtime.py": {
+    "bytes": 3483,
+    "sha256": "1bf2290c7c033c53750ec4147387d31ede7e2680f5f553ac17549edda149f0a5"
+  },
+  "SAMA/scripts/sdp/smoke_8b_v4_runtime.py": {
+    "bytes": 3643,
+    "sha256": "14425e97fa226c321bdd33e1e6c92a65b679df26dccf3639e794a396786b3793"
+  },
+  "SAMA/scripts/sdp/smoke_8b_v6_runtime.py": {
+    "bytes": 6003,
+    "sha256": "26819f17560de49094ffb5f62439cc93061b9d3406f4c86abd6c2d069974cf8f"
+  },
+  "SAMA/scripts/sdp/start_local_services.py": {
+    "bytes": 3536,
+    "sha256": "7c79d735c433df7301fdc6f81a89fee29f7fce8f7e020f5ff7b671f38904ff33"
+  },
+  "SAMA/scripts/sdp/temporal_probe_8b.py": {
+    "bytes": 5541,
+    "sha256": "a85f14710f7dc3d0eb6293fc3727d93cde7181ad56d25819076775aea2516602"
+  },
+  "SAMA/scripts/sdp/test_annotation_evidence.py": {
+    "bytes": 2991,
+    "sha256": "c6a7b8622f93faa8bda957d4ccfd2ac17b158db820dee18f794aec4782adc06a"
+  },
+  "SAMA/scripts/sdp/test_category_probe.py": {
+    "bytes": 1134,
+    "sha256": "8ddb26fb70a44ed3e2a715ee9b33f3d0dd07fa7ecd0b3ec3fb64008ed74f1482"
+  },
+  "SAMA/scripts/sdp/test_checkpoint_download.py": {
+    "bytes": 3332,
+    "sha256": "adde1c8c56fc3b3bc4cb99d1f6b1053e9f82cde5a74b1da1ae0b4f2fd64c942c"
+  },
+  "SAMA/scripts/sdp/test_detector_guided_dialogue.py": {
+    "bytes": 3432,
+    "sha256": "f4f8d4089978cd972e29e41d8d4f58a37741b991413ddc03d02b2a4ee4727a9a"
+  },
+  "SAMA/scripts/sdp/test_event_head_cpu.py": {
+    "bytes": 2579,
+    "sha256": "6733f441c57aa4bd8e5c60f53239250d87264bd26fb0bd79a845371572efed59"
+  },
+  "SAMA/scripts/sdp/test_groundtruth_comparison.py": {
+    "bytes": 2543,
+    "sha256": "1b0f13def71155e104dcca99939d6cfebd7c97760e48a3e21654ad225e5a4807"
+  },
+  "SAMA/scripts/sdp/test_pipeline.py": {
+    "bytes": 7150,
+    "sha256": "1b40aa536e54c9634ad81035ff9a9b923bd89c8ac3ffc9cb8995591d6975da6f"
+  },
+  "SAMA/scripts/sdp/test_region_probe.py": {
+    "bytes": 2077,
+    "sha256": "89b3b0a0ea9793115d06722da6797311a6a8b66ec74adba5dc1e38eaa7665dcd"
+  },
+  "SAMA/scripts/sdp/test_reviewed_multiturn.py": {
+    "bytes": 3624,
+    "sha256": "990d6bc13dc047ed31fe483ea989039e55847d24a3d7237b3488c05ef2ab286a"
+  },
+  "SAMA/scripts/sdp/test_sama_masks.py": {
+    "bytes": 831,
+    "sha256": "0cdd4c45ae1b19926d2c9c987e511283f509e37ebd1845801b0a2e734fd32797"
+  },
+  "SAMA/scripts/sdp/test_sama_reader.py": {
+    "bytes": 1679,
+    "sha256": "c86c26caf311c66a98cdb9ebc3e2d7cbe5925922bf8bdc4d0038276db8196320"
+  },
+  "SAMA/scripts/sdp/test_sama_videos.py": {
+    "bytes": 16144,
+    "sha256": "d2d84ec9c44e79208a1099ee609aaa310cb1d87b46024c405620a06a99abddc5"
+  },
+  "SAMA/scripts/sdp/test_supplied_reference_index.py": {
+    "bytes": 1439,
+    "sha256": "104305dd7dae550d352807057f5d2868505f00cdc16e553287a79df1e9432996"
+  },
+  "SAMA/scripts/sdp/test_temporal_probe.py": {
+    "bytes": 904,
+    "sha256": "087dd84767fa1e02c60a4e9d4eda799c593d071a7339f6f1741bbef7e015de85"
+  },
+  "SAMA/scripts/sdp/test_timestamp_groundtruth.py": {
+    "bytes": 2600,
+    "sha256": "7ac0d699c0968a136b56887711bdd199cfffa5026583110b5ccc0b5fcfd724e6"
+  },
+  "SAMA/scripts/sdp/test_training_watchdog.py": {
+    "bytes": 6113,
+    "sha256": "417b242037f80f8a95b6ab198d9f9dc93b583176a4c1218a69b452f5f1d45619"
+  },
+  "SAMA/scripts/sdp/test_v2_training_data.py": {
+    "bytes": 2673,
+    "sha256": "7263959e32216a7c201daec0a55aa9f470e48a7a2c2794f7bf721b84ec5f604c"
+  },
+  "SAMA/scripts/sdp/test_v3_training.py": {
+    "bytes": 1799,
+    "sha256": "e6ea56498430dc59a52f77a0f2eeda4dddf7f5b32eae1698d4beba11347e487d"
+  },
+  "SAMA/scripts/sdp/test_v4_training.py": {
+    "bytes": 4249,
+    "sha256": "a4bd83af9d985d77e8a1368645ffa3f829a8c774f6279d690469c1d00f48d70f"
+  },
+  "SAMA/scripts/sdp/test_v5_preparation.py": {
+    "bytes": 8044,
+    "sha256": "a3569a4247eaeb9f3ea8d35307fa9ed514d2f1569597847b02c69b100df82350"
+  },
+  "SAMA/scripts/sdp/test_v6_temporal_pilot.py": {
+    "bytes": 5342,
+    "sha256": "e694f045f31caf6d75f6d17ee489b2d7fa47e8e95529b4a231726fe0f85d060e"
+  },
+  "SAMA/scripts/sdp/test_v7_checkpoint_audit.py": {
+    "bytes": 3781,
+    "sha256": "bf5d2f5eb6d20c9e9afd71abd7c47888b0a03dcad31658d78cb20ddbaa819019"
+  },
+  "SAMA/scripts/sdp/test_v7_repair.py": {
+    "bytes": 6065,
+    "sha256": "c772a16543fe291214588deb713af962bbd7167e4d814659e136749d734be22c"
+  },
+  "SAMA/scripts/sdp/test_video_test_resume.py": {
+    "bytes": 1542,
+    "sha256": "282217e25f0a7ae1f0ade67b8c9afcc727bb7e7a440064e4bf5f446736f68c20"
+  },
+  "SAMA/scripts/sdp/train_event_head_cpu.py": {
+    "bytes": 16358,
+    "sha256": "8f51fbcaf12454274acc42cbcafdc0e39b1961f973de80ee4b3bddb36bf9c7ff"
+  },
+  "SAMA/scripts/sdp/v5_schedule.py": {
+    "bytes": 3774,
+    "sha256": "e97d609592df0a48f5041b5b6096b2ee721afd301774045a1acfc20a649c071d"
+  },
+  "SAMA/scripts/train/run_train_1b.sh": {
+    "bytes": 426,
+    "sha256": "f2fff2c758947edf5043c7067857a7294715ee520306d2158f798ff24f876125"
+  },
+  "SAMA/scripts/train/run_train_4b.sh": {
+    "bytes": 426,
+    "sha256": "49a48fc9f6ec0f247d9acfff84f845a853b71d352a8eaaf840e0fc8a84099a4f"
+  },
+  "SAMA/scripts/train/run_train_8b.sh": {
+    "bytes": 426,
+    "sha256": "d84127f223fd108f880850f8a022a25f5adc6de323b5fd4556a203ae61390451"
+  },
+  "SAMA/third_parts/__init__.py": {
+    "bytes": 34,
+    "sha256": "dd043619fadbb6b0065e92daf7781fda49a711adebc03dd50cc460305d02de0e"
+  },
+  "SAMA/third_parts/mmdet/datasets/refcoco.py": {
+    "bytes": 5589,
+    "sha256": "75e5366c2658fe2d2aa69bbef373e94b3c0faf8c972b09ac8878042d1a99bed2"
+  },
+  "SAMA/third_parts/mmdet/models/losses/__init__.py": {
+    "bytes": 81,
+    "sha256": "01ce055d14b37eea82762139da697f14902cf1e13e350a4f3e930be496c6039d"
+  },
+  "SAMA/third_parts/mmdet/models/losses/accuracy.py": {
+    "bytes": 2953,
+    "sha256": "1bfc7286451f66c7232457081b9b8c8c34720606e79186ac1b6a74646425a797"
+  },
+  "SAMA/third_parts/mmdet/models/losses/cross_entropy_loss.py": {
+    "bytes": 15940,
+    "sha256": "2dfb072fad9f068536213dd886ded62c95c5e51f98195409bfc0dbfa23c29d57"
+  },
+  "SAMA/third_parts/mmdet/models/losses/dice_loss.py": {
+    "bytes": 5333,
+    "sha256": "c9e935ab68d5e80ee9e371efdc3a4733f81b8a6775d28c473b459cfec13607d0"
+  },
+  "SAMA/third_parts/mmdet/models/losses/utils.py": {
+    "bytes": 4256,
+    "sha256": "5979d718814e527fb170cf8f6ebafdec27bc69e968c17ea574481b896b571876"
+  },
+  "SAMA/third_parts/mmdet/models/utils/__init__.py": {
+    "bytes": 69,
+    "sha256": "8a4bf1fd34317c886dd262f1744d490ba3b85a301f66d4ad6c6b470ba000aa0e"
+  },
+  "SAMA/third_parts/mmdet/models/utils/point_sample.py": {
+    "bytes": 3910,
+    "sha256": "3e0c9dae28156f6d5d8b69e3032dd25e4c42a1ef7da031167fc6b8371f02cee4"
+  },
+  "SAMA/third_parts/sam2/__init__.py": {
+    "bytes": 320,
+    "sha256": "53fe21100f6f2547c0674f97a6357925f738b36dc74d537d9a30b5c87202350a"
+  },
+  "SAMA/third_parts/sam2/automatic_mask_generator.py": {
+    "bytes": 17875,
+    "sha256": "1a2efe1df7a3d424ba7b6bafaaa5cca1846605f9017af73051668a932340442c"
+  },
+  "SAMA/third_parts/sam2/build_sam.py": {
+    "bytes": 3273,
+    "sha256": "d8a653ea5fb820beb735457f1c77709db88965ad078414ee12c91c20bb717b16"
+  },
+  "SAMA/third_parts/sam2/csrc/connected_components.cu": {
+    "bytes": 7808,
+    "sha256": "926c277e24f40609622bb4ce49912838d1c799e63edcccc1c75e65e701acd497"
+  },
+  "SAMA/third_parts/sam2/modeling/__init__.py": {
+    "bytes": 197,
+    "sha256": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa"
+  },
+  "SAMA/third_parts/sam2/modeling/backbones/__init__.py": {
+    "bytes": 197,
+    "sha256": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa"
+  },
+  "SAMA/third_parts/sam2/modeling/backbones/hieradet.py": {
+    "bytes": 9155,
+    "sha256": "f23a7f8667fd37751dc4225e288551d913efbf6e0c0b85e7b3182f5223501409"
+  },
+  "SAMA/third_parts/sam2/modeling/backbones/image_encoder.py": {
+    "bytes": 4675,
+    "sha256": "5907591a3ea46e705c908dce8339a2fb76cfdacc853f366b11467fe4aa765398"
+  },
+  "SAMA/third_parts/sam2/modeling/backbones/utils.py": {
+    "bytes": 3053,
+    "sha256": "84bd48cda1ad468fb8c231d0c2eb83ad53386633d6e63ddaa6ed929c5521bdba"
+  },
+  "SAMA/third_parts/sam2/modeling/memory_attention.py": {
+    "bytes": 5533,
+    "sha256": "b3a130152611f9e8b7f137408908479cec16899cafee7aad997451a6ee0fd3cd"
+  },
+  "SAMA/third_parts/sam2/modeling/memory_encoder.py": {
+    "bytes": 5669,
+    "sha256": "6b2092dae3e8db601938519b994d9c33de94002856db3ee1135a62594599ed1e"
+  },
+  "SAMA/third_parts/sam2/modeling/position_encoding.py": {
+    "bytes": 8321,
+    "sha256": "9ba71dd07349911ae47762dbdb581611a808866e149f5118c246cd1dfd106de9"
+  },
+  "SAMA/third_parts/sam2/modeling/sam/__init__.py": {
+    "bytes": 197,
+    "sha256": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa"
+  },
+  "SAMA/third_parts/sam2/modeling/sam/mask_decoder.py": {
+    "bytes": 12915,
+    "sha256": "9205affb0b7af386279be6b7faae4cae29e6f618a3edc110b91b6312f2d20369"
+  },
+  "SAMA/third_parts/sam2/modeling/sam/prompt_encoder.py": {
+    "bytes": 7040,
+    "sha256": "22df39301621b66a1a3d69c4cd455cc10e23ca9797a3b81092c221bca1fceed7"
+  },
+  "SAMA/third_parts/sam2/modeling/sam/transformer.py": {
+    "bytes": 11569,
+    "sha256": "7695423ea07f8416d35083c77d9f0e0e7ed646cc2515e067578493ff24d4643e"
+  },
+  "SAMA/third_parts/sam2/modeling/sam2_base.py": {
+    "bytes": 44308,
+    "sha256": "bee36692d60fd877c6a657d1b96754af7c12da65456ac141da8f5ca435fcd5ca"
+  },
+  "SAMA/third_parts/sam2/modeling/sam2_utils.py": {
+    "bytes": 5727,
+    "sha256": "85f5b9474b382b2ee7e87f6f25db0590ba2b2fb7534bc4ace33f6ea9bc65c143"
+  },
+  "SAMA/third_parts/sam2/sam2_configs/__init__.py": {
+    "bytes": 197,
+    "sha256": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa"
+  },
+  "SAMA/third_parts/sam2/sam2_configs/sam2_hiera_b+.yaml": {
+    "bytes": 3716,
+    "sha256": "7df261534543213a53bcc6d4a5ee4af1dfea1105d7bf0cf91651eebc2eaad8e6"
+  },
+  "SAMA/third_parts/sam2/sam2_configs/sam2_hiera_l.yaml": {
+    "bytes": 3864,
+    "sha256": "feb48fc0c26e0bd74b60c64d917e4cf0aba6bbcbb6140e406bb94887a40e7a2c"
+  },
+  "SAMA/third_parts/sam2/sam2_configs/sam2_hiera_s.yaml": {
+    "bytes": 3827,
+    "sha256": "1b480554469f46011e09145325b83e684fcb1e733f8753bbbbd3c6da339be1e9"
+  },
+  "SAMA/third_parts/sam2/sam2_configs/sam2_hiera_t.yaml": {
+    "bytes": 3921,
+    "sha256": "794dde760964b640927727aaed9d55025f774f414c0c14419177e155398b3f57"
+  },
+  "SAMA/third_parts/sam2/sam2_image_predictor.py": {
+    "bytes": 19241,
+    "sha256": "56c8f5d5377121d1c3691b3ffca2325499345ff0bf866d2d39fbd62ed931ab3a"
+  },
+  "SAMA/third_parts/sam2/sam2_video_predictor.py": {
+    "bytes": 45004,
+    "sha256": "3f028d77b8441234d8343828c9ba89a701e3e55312d12f0e328d5770d086bd33"
+  },
+  "SAMA/third_parts/sam2/utils/__init__.py": {
+    "bytes": 197,
+    "sha256": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa"
+  },
+  "SAMA/third_parts/sam2/utils/amg.py": {
+    "bytes": 12842,
+    "sha256": "b7b33090e2af72e04dbb815c8f32aff41a4ed1abf9668f62b59f1bdd640ca5d8"
+  },
+  "SAMA/third_parts/sam2/utils/misc.py": {
+    "bytes": 9556,
+    "sha256": "09bb16e86dafc4c9741faaf46c7499880efe45278d73285569e4b0526c51af7b"
+  },
+  "SAMA/third_parts/sam2/utils/transforms.py": {
+    "bytes": 4089,
+    "sha256": "c03a27c33d80d24893c774adfef3747f7d9c28a1ebba5c7c59d24691da64a69e"
+  },
+  "SAMA/third_parts/video_io.py": {
+    "bytes": 8483,
+    "sha256": "e7725459a8cb9cd13f03c6e30791f235b2f0cebde80f418a09470ea946e558a2"
+  },
+  "SAMA/tools/compute_sama_caption_final.py": {
+    "bytes": 1405,
+    "sha256": "31c4859b0716116d39c8e742d7ba02459213159a7fe7869e0154b6cf48bd8828"
+  },
+  "SAMA/tools/compute_sama_gcg_final.py": {
+    "bytes": 1642,
+    "sha256": "5c002c1bd61f840ecd576fef902d13ae57e081a863ce99484ba2ab2c03f011b6"
+  },
+  "SAMA/tools/deepspeed_zero2.json": {
+    "bytes": 417,
+    "sha256": "93b3c18c44e0e57662bad1795217efc333503c49d4b5e0abb6efb6b38143bba0"
+  },
+  "SAMA/tools/dist_st.sh": {
+    "bytes": 3716,
+    "sha256": "c743e7d4b31dafc3b5c0a00f2135008903362a79912be382a724b4b3974cbb16"
+  },
+  "SAMA/tools/eval_video_seg/eval_davis17.py": {
+    "bytes": 4838,
+    "sha256": "2e3a1916ea0c03fa71ad7cc150d7967e1308928b8f768bdcd0ee03606e23dbea"
+  },
+  "SAMA/tools/eval_video_seg/eval_mevis.py": {
+    "bytes": 4248,
+    "sha256": "f723e047bc072a040e5dcd366adaf9322944f62c3ff8218a6e402ddb6a311f13"
+  },
+  "SAMA/tools/eval_video_seg/eval_revos.py": {
+    "bytes": 8533,
+    "sha256": "e3102b343de27c321903aa4f761d68fa316c96bb6e3b86aabe3cf239710c216a"
+  },
+  "SAMA/tools/eval_video_seg/generate_foreground_mask.py": {
+    "bytes": 3658,
+    "sha256": "4f59ec50d918f3d938942d58cc285c27c08f9e712c5ae0ff155df20ba567bb47"
+  },
+  "SAMA/tools/eval_video_seg/metrics.py": {
+    "bytes": 8738,
+    "sha256": "bd7eec93f7410734cc2dfd5f9b396c2ee879c2c2f439d9dfb31d7c4935980166"
+  },
+  "SAMA/tools/eval_video_seg/scripts/eval_davis_metrics.sh": {
+    "bytes": 479,
+    "sha256": "f17363e49ada06e97a0238e59e48d85de9d49604cbacfe7590a70b20c5982231"
+  },
+  "SAMA/tools/eval_video_seg/scripts/eval_mevis_metrics.sh": {
+    "bytes": 470,
+    "sha256": "9601e497723e6d067babba3be6f6f360120a816cd8f0a7ce1a8abd90a8aa6a95"
+  },
+  "SAMA/tools/eval_video_seg/scripts/eval_revos_metrics.sh": {
+    "bytes": 659,
+    "sha256": "bebd5b437f83688ae2a13ff8aff292fdfb5a11a9d070fa3ddeb9cb00b5d4f73d"
+  },
+  "SAMA/tools/eval_video_seg/zip_mevis.sh": {
+    "bytes": 185,
+    "sha256": "fcd5fc914f457983f3b03f91ac125ae88882272da548b072e1cfa04b430ba577"
+  },
+  "SAMA/tools/eval_video_seg/zip_mp_mevis.py": {
+    "bytes": 2660,
+    "sha256": "d513e5f301fbc615b462e22bdb0e1c777c43f0d9295a36c3b6f7a01d2eac6090"
+  },
+  "SAMA/tools/eval_video_seg/zip_mp_refytvos.py": {
+    "bytes": 2689,
+    "sha256": "afa095d936b2d8b7ad7baf49c1e0a56079d3a5bd107b4ed5e1499487db493134"
+  },
+  "SAMA/tools/eval_video_seg/zip_refytvos.sh": {
+    "bytes": 439,
+    "sha256": "9c288b7e241a2fb2b5e065b27f6aecd8ec322e97e521cca509f27edd9d49d3ed"
+  },
+  "SAMA/tools/slurm.sh": {
+    "bytes": 897,
+    "sha256": "0a31db0d9e937f0be8467933fa8086ab5dfa9a9681f5d7fd1797e3ce2f2e883d"
+  },
+  "SAMA/tools/test.py": {
+    "bytes": 4304,
+    "sha256": "5b9b1864f7c4fc2f1993abc04a8f78ccf78d95cc80fb572ac03c70b513144165"
+  },
+  "SAMA/tools/train.py": {
+    "bytes": 194,
+    "sha256": "6bb4f0471f37ea03691866ba07e66420739ab84078e2a17e847e5d4fc5435c20"
+  },
+  "SAMA/tools/vidstg_process.py": {
+    "bytes": 3911,
+    "sha256": "fe2b63b1f6033ff1cbb03fbbf6356e7381dad721dd4407d6bd05b5bb95e3d854"
+  },
+  "SAMA/vlm/engine/hooks/dataset_info_hook.py": {
+    "bytes": 1759,
+    "sha256": "71765346f4877e47131303061dd78713780fc8a06b83f82c80506392fc474955"
+  },
+  "SAMA/vlm/engine/runner/__init__.py": {
+    "bytes": 67,
+    "sha256": "e8e4f65c86150eea8f56efa0c6bd92f2471cffd3e66ba9df47c8efde01b02483"
+  },
+  "SAMA/vlm/engine/runner/loops.py": {
+    "bytes": 8299,
+    "sha256": "b07dd436c2e58461ef2c5244d9510b4177d62e3651b7b8e5a4d32486ab9ae34b"
+  },
+  "SAMA/vlm/engine/runner/video_loops.py": {
+    "bytes": 8921,
+    "sha256": "e2fc3a4180cb039c800b50b6aba7f6070492165c04168d4732816fbb375c3966"
+  },
+  "SAMA/vlm/utils/__init__.py": {
+    "bytes": 117,
+    "sha256": "80372662c026a063fc22d7275008f8b7c4b36df9c7d8bd12a9bb8056a3e8d140"
+  },
+  "SAMA/vlm/utils/load_checkpoint.py": {
+    "bytes": 1996,
+    "sha256": "6bc172e376e771894053d9cbbc632e44d1d6b32bdb169a80e9d9f0e20e84dc13"
+  },
+  "SAMA/vlm/utils/modeling_rope_utils.py": {
+    "bytes": 28872,
+    "sha256": "a34844b4630a4f54a9a5be9858dd3eca6ab79612444d3b20b876dd2e620960be"
+  },
+  "SAMA/vlm/utils/video_io.py": {
+    "bytes": 8483,
+    "sha256": "e7725459a8cb9cd13f03c6e30791f235b2f0cebde80f418a09470ea946e558a2"
+  },
+  "delivery/handover.txt": {
+    "bytes": 3062,
+    "sha256": "692b38005ad9e408e6818ddb520a287085d695c0ee8a95b1cb6d649614184ab4"
+  },
+  "delivery/tests.json": {
+    "bytes": 187,
+    "sha256": "8d96e346fe8ac4bdb42d3ff3c893bfe59c2fee5803e3ed1efffe39dc3bddfddb"
+  },
+  "delivery/inventory.json": {
+    "bytes": 626,
+    "sha256": "a14d45bcdedf0e448b147dae7247bc23dc88f6a7ae825a3b2b21824cb84227fe"
+  },
+  "delivery/evaluation_summary.json": {
+    "bytes": 3131,
+    "sha256": "b8581e6ffc7ac6b18abf531838a9c65be918d00e382dc6db8b82134c1e7a4bdf"
+  },
+  "delivery/browser_acceptance.json": {
+    "bytes": 691,
+    "sha256": "a00aa08c8e7b39183f3ea08c38006d9e269c65d8cb3dfec00b10b26f251a2a67"
+  },
+  "delivery/live_acceptance.json": {
+    "bytes": 1254,
+    "sha256": "58831a1e64cb3984563f2b62ae28d78b48f57ebeb4bb47c6da062b4ea82b383c"
+  }
+}

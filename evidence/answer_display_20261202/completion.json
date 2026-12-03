@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-02T06:58:55.940398+04:00",
+  "passed": true,
+  "changes": [
+    "One answer per chat reply; no appended catalog-reference block.",
+    "Inline retrieval/source labels removed from chat bubbles and message captions.",
+    "Old replies and report summaries cleaned when displayed; original records and source metadata retained."
+  ],
+  "application_tests": 66,
+  "legacy_pdf_regression_passed": true,
+  "isolated_browser_check_passed": true,
+  "deployed_browser_check_passed": true,
+  "cuda_jobs_started": 0,
+  "project_records_preserved": true
+}

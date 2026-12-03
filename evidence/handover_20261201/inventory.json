@@ -1,0 +1,27 @@
+{
+  "native_masks": {
+    "4b": {
+      "complete_videos": 171,
+      "source_videos": 171,
+      "targets": 403,
+      "native_mask_pngs": 104823,
+      "problems": []
+    },
+    "8b": {
+      "complete_videos": 171,
+      "source_videos": 171,
+      "targets": 403,
+      "native_mask_pngs": 104823,
+      "problems": []
+    }
+  },
+  "missing_source_ids": [
+    "5.14",
+    "14.11"
+  ],
+  "recovery_candidates": [],
+  "cuda_used": false,
+  "source_files_modified": false,
+  "annotations_modified": false,
+  "note": "File coverage verification only; native segmentation accuracy is not measured against human pixel masks."
+}

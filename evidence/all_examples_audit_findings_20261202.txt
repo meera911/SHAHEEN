@@ -1,0 +1,30 @@
+All-example fixed SAMA-8B audit — 2 December 2026
+
+Complete: 171 available videos, 342 model/video records, 1,710 replies (1,560 fresh and 150 matching reused validation generations).
+Missing source videos: 5.14 and 14.11. No annotation, split, adapter, or SHAHEEN inference default was modified.
+
+Category-ID agreement with supplied reference labels:
+Split | Sources | V6 correct | V8 correct
+train | 122 | 18 | 41
+validation | 15 | 6 | 4
+test | 14 | 3 | 5
+development | 20 | 4 | 5
+
+Training results measure fit to the training pool, not generalization. V6 used a 32-source training subset; V8 covered all 122 fixed training sources. The validation split has been reused for selection; the 14 test sources were used in earlier research. The previously reserved 20 development sources are now consumed by this fixed-checkpoint audit, without training or checkpoint selection.
+
+The most frequent training category is SDP-08 (phone distraction). Always predicting that category scores 4/20 on development, versus V6 4/20 and V8 5/20. This is a nonvisual training-prior diagnostic.
+
+Normal category-ID false positives: V6 9/11, V8 11/11. V8 predicts an event for every one of the 171 sources; 160/160 event recall therefore does not demonstrate discrimination. Binary balanced accuracy is 49.7% for V6 and 50.0% for V8.
+
+In all three natural type-question forms (direct, generic, and genuine follow-up), both models explicitly assert violations on all 11 normal videos. All 66 normal-answer texts were checked by Codex against supplied normal labels, not by a human adjudicator. The footage labels were not independently reassessed. The generic V6 answer for video 19.1 (truck in wrong lane) was a violation claim missed by the automatic heuristic.
+
+Free-answer canonical-name/ID matching is format-sensitive, not semantic accuracy. Unmapped or nonresponsive text is not a correct negative. Phone distraction and unsafe-tire causes have not been independently confirmed as visible. No reference answers, per-video labels, fines, or event times were supplied to generation; the constrained task uses only the same global 20-category menu.
+
+V8 improves category agreement on the broader training/test pools, but remains unsuitable for automatic violation decisions. Its prior validation/normal quality rejection is preserved. Neither checkpoint was selected or deployed from this audit. Native mask coverage is unchanged and does not establish segmentation accuracy.
+
+Safety: physical GPU 1 only, 200 W cap, 75 C guard, 14 GiB host memory limit, 200% CPU quota. Generation took 3,304 seconds; peak allocated GPU memory 8,902 MiB (nvidia-smi around 10,070 MiB). GPU 1 is idle and fans automatic after completion.
+
+Review: http://127.0.0.1:8787/model-evaluation/overview
+Every answer: http://127.0.0.1:8787/model-evaluation/all-examples-v6-v8/report.html
+CSV: http://127.0.0.1:8787/model-evaluation/all-examples-v6-v8/predictions.csv
+Raw, per-class, and provenance files: /home/basit/Downloads/SDP/SDP-sama/all_examples_8b_v8

@@ -1,0 +1,197 @@
+{
+  "updated_at": "2026-12-01T20:07:42.247307+04:00",
+  "application_delivery_complete": true,
+  "delivery_scope": "Reference-assisted local research application",
+  "automatic_violation_recognition_quality_approved": false,
+  "independent_deployment_accuracy_established": false,
+  "url": "http://127.0.0.1:8787",
+  "default_upload_model": "sama-8b",
+  "default_chat_mode": "model",
+  "supplied_reference_chat_enabled": true,
+  "annotation_lookup_initializes_cuda": false,
+  "available_annotation_videos": 171,
+  "missing_source_ids": [
+    "5.14",
+    "14.11"
+  ],
+  "native_masks": {
+    "4b": {
+      "complete_videos": 171,
+      "source_videos": 171,
+      "targets": 403,
+      "native_mask_pngs": 104823,
+      "problems": []
+    },
+    "8b": {
+      "complete_videos": 171,
+      "source_videos": 171,
+      "targets": 403,
+      "native_mask_pngs": 104823,
+      "problems": []
+    }
+  },
+  "v6_runtime_smoke_passed": true,
+  "v6_research_only": true,
+  "tests": {
+    "passed": true,
+    "application": 61,
+    "data_and_training_safety": 59,
+    "total": 120,
+    "isolated_browser_acceptance": "browser_acceptance.json",
+    "production_readonly_acceptance": "live_acceptance.json"
+  },
+  "preservation": {
+    "project_tables_unchanged": true,
+    "annotations_unchanged": true,
+    "input_sha256": {
+      "/home/basit/Downloads/SDP/Annotations/SAMA_MultiTurn_Annotations-2.jsonl": "89a60ac3bdce0fbea9b29786d6c073e3c8a8b18ceb93415c1791151a92085808",
+      "/home/basit/Downloads/SDP/Annotations/ViolationTimestamps.xlsx": "cbd05766804690b025baafedc19fc39872796ff89848caca8c26acca972d6642",
+      "/home/basit/Downloads/SDP/Annotations/Violations.xlsx": "2d38b58b9016ed9f3695f0a6073dfa8c1aa860325f0d2b9f66b5826aee2ef8ed",
+      "/home/basit/Downloads/SDP/SDP-sama/dataset.json": "4022c95bdab4ce9334eb067fbe6fa69a9d73b9e2cd40c232772de2122f8f85b4",
+      "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v2/train.jsonl": "9cabd5e8f9aee20e2c378bbe35737a66fb0f17f68613093fdea67c4aa912029d",
+      "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v2/validation.jsonl": "84f60472d5d8ee27eed550e4a7adf31b3711c35a0581d6497beaf07bab5fd681",
+      "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v2/test.jsonl": "bc9d976328348321869097b33681d2103737cc39835e6c26b97ac0cee9788342",
+      "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v2/development.jsonl": "b27c506568820b08fcb47d56fbccc30acc168545f1fdabe670a7e4de47bcf9af",
+      "/home/basit/Downloads/SDP/SDP-sama/temporal_groundtruth_v1/data_summary.json": "2c4911114176b89b443b2e52a736c907d41c91e64f8f49b4fb650a724dfe69ee",
+      "/home/basit/Downloads/SDP/SDP-sama/temporal_groundtruth_v1/all_annotations.jsonl": "a2269ae7de3ad15ca5470745dd1ca9b02fc91043ee6b094db9e69c371964ea3f",
+      "/home/basit/Downloads/SDP/SDP-sama/temporal_groundtruth_v1/video_timeline_audit.json": "9f0a627950f821b6343e35a3e369f58061845c625e0aedc1f2755f2c7f848fee",
+      "/home/basit/Downloads/SDP/SDP-sama/temporal_groundtruth_v1/decoded_timeline_checks.json": "d7f1536bd0451b5b0040e72fcb0b7731b6cf2b1dbc5e2b2bcdc6fc411a74ca68"
+    },
+    "database_backup": "/home/basit/Downloads/SDP/reports/shaheen/final_delivery_20261201/private_backup/before_deploy.sqlite3"
+  },
+  "safety": {
+    "physical_gpu": 1,
+    "power_limit_w": 200,
+    "temperature_cutoff_c": 75,
+    "model_operations_serialized": true,
+    "cpu_quota_cores": 2,
+    "ram_hard_limit_gib": 14,
+    "gpu_fans": "100% target during compute; automatic at idle",
+    "qa_service_stopped": true
+  },
+  "evaluations": {
+    "scope": "Repeated development validation, not independent deployment accuracy.",
+    "classification": [
+      {
+        "id": "base",
+        "label": "SAMA 8B base",
+        "category_correct": 3,
+        "videos": 15,
+        "normal_false_positives": 2,
+        "normal_videos": 2,
+        "temporal_iou": null,
+        "research_only": false,
+        "quality_approved": false
+      },
+      {
+        "id": "v3",
+        "label": "SAMA 8B v3",
+        "category_correct": 6,
+        "videos": 15,
+        "normal_false_positives": 1,
+        "normal_videos": 2,
+        "temporal_iou": null,
+        "research_only": true,
+        "quality_approved": false
+      },
+      {
+        "id": "v4",
+        "label": "SAMA 8B v4",
+        "category_correct": 6,
+        "videos": 15,
+        "normal_false_positives": 0,
+        "normal_videos": 2,
+        "temporal_iou": null,
+        "research_only": true,
+        "quality_approved": false
+      },
+      {
+        "id": "v6",
+        "label": "SAMA 8B v6",
+        "category_correct": 6,
+        "videos": 15,
+        "normal_false_positives": 1,
+        "normal_videos": 2,
+        "temporal_iou": 0.3169209772790373,
+        "research_only": true,
+        "quality_approved": false,
+        "rejected": false,
+        "event_detections": null,
+        "event_videos": null
+      },
+      {
+        "id": "v7",
+        "label": "SAMA 8B v7",
+        "category_correct": 4,
+        "videos": 15,
+        "normal_false_positives": 0,
+        "normal_videos": 2,
+        "temporal_iou": 0.0,
+        "research_only": true,
+        "quality_approved": false,
+        "rejected": true,
+        "event_detections": 5,
+        "event_videos": 13
+      }
+    ],
+    "fine_tuning_completed": true,
+    "adapter_quality_approved": false,
+    "head": {
+      "event_detections": 12,
+      "event_videos": 13,
+      "normal_false_alarms": 1,
+      "normal_videos": 2,
+      "event_mean_temporal_iou": 0.3250087554064718,
+      "full_clip_event_mean_temporal_iou": 0.5045237440100376,
+      "training_prior_event_mean_temporal_iou": 0.5459408137847593
+    },
+    "dialogue": {
+      "event_videos": 5,
+      "normal_videos": 2,
+      "baseline_exact_type_matches": 0,
+      "guided_exact_type_matches": 0,
+      "baseline_normal_violation_claims": 2,
+      "guided_normal_violation_claims": 0,
+      "guided_event_abstentions": 3
+    },
+    "reference_videos": 171,
+    "missing_source_ids": [
+      "5.14",
+      "14.11"
+    ],
+    "native_masks": {
+      "4b": {
+        "complete_videos": 171,
+        "source_videos": 171,
+        "targets": 403,
+        "native_mask_pngs": 104823,
+        "problems": []
+      },
+      "8b": {
+        "complete_videos": 171,
+        "source_videos": 171,
+        "targets": 403,
+        "native_mask_pngs": 104823,
+        "problems": []
+      }
+    },
+    "full_clip_temporal_iou": 0.504523748294306,
+    "category_count": 20,
+    "normal_validation_videos": 2,
+    "limitations": [
+      "Only 15 fixed validation videos, with two normal clips; they have been reused for model selection.",
+      "Category-ID decoding, open-ended dialogue and binary event detection are different tasks.",
+      "Native mask file coverage does not establish human-ground-truth segmentation accuracy.",
+      "Supplied annotations are references, not fresh model predictions."
+    ]
+  },
+  "limitations": [
+    "V6 matches 6 of 15 supplied categories on reused development validation; no adapter is approved for automatic decisions.",
+    "V6 timing IoU is 31.7%, below the 50.5% full-clip baseline; runtime timing is not enabled.",
+    "Native mask coverage is verified; human-ground-truth mask accuracy is unmeasured.",
+    "Original source videos 5.14 and 14.11 are absent from supplied directories and archive."
+  ],
+  "next_quality_work": "Acquire independent footage with verified visible event labels, intervals, normal examples and human pixel masks; freeze a new blind benchmark before further model selection.",
+  "evidence_directory": "/home/basit/Downloads/SDP/reports/shaheen/final_delivery_20261201",
+  "readme": "/home/basit/Downloads/SDP/SAMA/cctvgpt/README.txt"
+}

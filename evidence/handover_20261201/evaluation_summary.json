@@ -1,0 +1,116 @@
+{
+  "scope": "Repeated development validation, not independent deployment accuracy.",
+  "classification": [
+    {
+      "id": "base",
+      "label": "SAMA 8B base",
+      "category_correct": 3,
+      "videos": 15,
+      "normal_false_positives": 2,
+      "normal_videos": 2,
+      "temporal_iou": null,
+      "research_only": false,
+      "quality_approved": false
+    },
+    {
+      "id": "v3",
+      "label": "SAMA 8B v3",
+      "category_correct": 6,
+      "videos": 15,
+      "normal_false_positives": 1,
+      "normal_videos": 2,
+      "temporal_iou": null,
+      "research_only": true,
+      "quality_approved": false
+    },
+    {
+      "id": "v4",
+      "label": "SAMA 8B v4",
+      "category_correct": 6,
+      "videos": 15,
+      "normal_false_positives": 0,
+      "normal_videos": 2,
+      "temporal_iou": null,
+      "research_only": true,
+      "quality_approved": false
+    },
+    {
+      "id": "v6",
+      "label": "SAMA 8B v6",
+      "category_correct": 6,
+      "videos": 15,
+      "normal_false_positives": 1,
+      "normal_videos": 2,
+      "temporal_iou": 0.3169209772790373,
+      "research_only": true,
+      "quality_approved": false,
+      "rejected": false,
+      "event_detections": null,
+      "event_videos": null
+    },
+    {
+      "id": "v7",
+      "label": "SAMA 8B v7",
+      "category_correct": 4,
+      "videos": 15,
+      "normal_false_positives": 0,
+      "normal_videos": 2,
+      "temporal_iou": 0.0,
+      "research_only": true,
+      "quality_approved": false,
+      "rejected": true,
+      "event_detections": 5,
+      "event_videos": 13
+    }
+  ],
+  "fine_tuning_completed": true,
+  "adapter_quality_approved": false,
+  "head": {
+    "event_detections": 12,
+    "event_videos": 13,
+    "normal_false_alarms": 1,
+    "normal_videos": 2,
+    "event_mean_temporal_iou": 0.3250087554064718,
+    "full_clip_event_mean_temporal_iou": 0.5045237440100376,
+    "training_prior_event_mean_temporal_iou": 0.5459408137847593
+  },
+  "dialogue": {
+    "event_videos": 5,
+    "normal_videos": 2,
+    "baseline_exact_type_matches": 0,
+    "guided_exact_type_matches": 0,
+    "baseline_normal_violation_claims": 2,
+    "guided_normal_violation_claims": 0,
+    "guided_event_abstentions": 3
+  },
+  "reference_videos": 171,
+  "missing_source_ids": [
+    "5.14",
+    "14.11"
+  ],
+  "native_masks": {
+    "4b": {
+      "complete_videos": 171,
+      "source_videos": 171,
+      "targets": 403,
+      "native_mask_pngs": 104823,
+      "problems": []
+    },
+    "8b": {
+      "complete_videos": 171,
+      "source_videos": 171,
+      "targets": 403,
+      "native_mask_pngs": 104823,
+      "problems": []
+    }
+  },
+  "full_clip_temporal_iou": 0.504523748294306,
+  "category_count": 20,
+  "normal_validation_videos": 2,
+  "limitations": [
+    "Only 15 fixed validation videos, with two normal clips; they have been reused for model selection.",
+    "Category-ID decoding, open-ended dialogue and binary event detection are different tasks.",
+    "Native mask file coverage does not establish human-ground-truth segmentation accuracy.",
+    "Supplied annotations are references, not fresh model predictions."
+  ]
+}

@@ -1,0 +1,49 @@
+SHAHEEN delivery — 1 December 2026 (Asia/Dubai)
+
+Open http://127.0.0.1:8787
+Start: cd /home/basit/Downloads/SDP/SAMA && ./cctvgpt/run.sh
+Demo sign-in: demo / DemoCCTV2026!
+
+Delivered: reference-assisted research application, genuine video-model chat,
+optional native masks, exact source-frame evidence, saved reviews, bilingual
+catalog and immutable PDF reports. New uploads default to SAMA-8B. V6 is available
+as an explicit research option. Existing production records were preserved.
+
+For known annotated videos, choose "Supplied annotation lookup · no GPU" above
+chat to retrieve category, fine or timing. The annotation panel and "Open
+annotated interval" use supplied timestamps and the actual source-frame clock.
+Default chat remains genuine SAMA inference. Lookup replies are identified and
+excluded from model history. Model descriptions can still be wrong.
+
+Verified: 61 application tests + 59 data/training-safety tests; isolated browser
+acceptance with three actual single-GPU model operations, 16-frame V6 native
+masks, real follow-up, source evidence, playable overlays, PDF, history, settings,
+Arabic and mobile layout; deployed browser smoke test with zero new GPU jobs.
+All 171 available sources have native masks for 4B and 8B: 403 targets and
+104,823 PNGs per model. Missing original sources: 5.14 and 14.11.
+
+Recognition remains experimental. On 15 reused validation clips, base/V3/V4/V6/V7
+category matches are 3/6/6/6/4. V6 temporal IoU is 31.7% versus a 50.5% full-clip
+baseline. V7 and auxiliary probes were not promoted. The app's About System ->
+Model evaluation gives separate task metrics and limitations. These results do
+not establish independent deployment accuracy or human-pixel mask accuracy.
+
+GPU 1 alone, capped at 200 W; 75 C cutoff; serialized model jobs; two CPU cores;
+14 GiB hard RAM limit. Fan targets are 100% during compute and automatic at idle.
+GPU 0 settings are left alone. Keep the external model/adaptor disk connected.
+The temporary cooling helper may need administrator authentication after reboot;
+run.sh starts it without storing a password. No new training job remains active.
+
+Operational guide: /home/basit/Downloads/SDP/SAMA/cctvgpt/README.txt
+Final evidence: /home/basit/Downloads/SDP/reports/shaheen/final_delivery_20261201
+Database backup: private_backup/before_deploy.sqlite3 (private; not in source zip)
+Browser report: browser_acceptance.json; live preservation: live_acceptance.json
+Native mask inventory: inventory.json; measured stats: evaluation_summary.json
+Source zip and its hashes: source_bundle.json, source_manifest.json
+The source zip excludes datasets, checkpoints, private account data and runtime
+outputs. Preserve the existing external disk and project results separately.
+
+Further reliable model improvement needs independent, verified footage and a new
+blind evaluation set. Keep the current supplied references usable without
+claiming they are newly predicted facts. Original annotations, experiment splits,
+weights, previous evaluations and rejected checkpoints are retained.

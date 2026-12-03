@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "production_workspace": true,
+  "browser_errors": [],
+  "project_tables_unchanged": true,
+  "model_jobs_started": 0,
+  "supplied_reference_enabled": true,
+  "default_upload_model": "sama-8b",
+  "v6_research_only": true,
+  "training_state": "completed",
+  "exact_source_frame": 384,
+  "gpu": {
+    "available": true,
+    "cooling_ready": true,
+    "memory_mb": 6.0,
+    "physical_gpu": 1,
+    "power_limit_w": 200.0,
+    "temperature_c": 34.0
+  },
+  "tables": {
+    "analyses": {
+      "count": 356,
+      "sha256": "ad13b3b260332e42529c0f53dbe544fdd6966ed2e5c61c48539ec287b666744f"
+    },
+    "detections": {
+      "count": 4,
+      "sha256": "862378c1f118a82d189c0f0eb130aa2abd50c1fcdbdf555c370ded211d1f780c"
+    },
+    "messages": {
+      "count": 406,
+      "sha256": "291eb0c5404e4e92079bf7a777bd5f3debdeebb1dbf2f531666817e299d496c3"
+    },
+    "dialogue_reviews": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reports": {
+      "count": 4,
+      "sha256": "11ec15c04dba2bf5474b49a1ce9155d882ee25272e8769c78860f45473ae9a55"
+    },
+    "jobs": {
+      "count": 22,
+      "sha256": "7e353de2d5758bd1088cad9ce565e1877de687bd5513a47e918082d2794798a4"
+    }
+  }
+}
