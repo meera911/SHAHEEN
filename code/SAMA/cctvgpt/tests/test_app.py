@@ -1,0 +1,958 @@
+"""Local API integration: real imported records, auth boundaries, reviews, and PDFs."""
+import hashlib
+import io
+import email
+import email.policy
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from pathlib import Path
+
+WORKSPACE = tempfile.TemporaryDirectory(prefix='cctvgpt-api-test-')
+os.environ['CCTVGPT_DATA_DIR'] = WORKSPACE.name
+os.environ['CCTVGPT_IMPORT_MODELS'] = 'sama-4b'
+os.environ['CCTVGPT_IMPORT_REGULATIONS'] = '0'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app import app
+from store import DATA, db, import_saved_results
+import store
+import models
+from identity import IDENTITY
+
+
+class APITests(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+        with db() as connection:
+            connection.execute('DELETE FROM dialogue_reviews')
+            connection.execute('DELETE FROM detections')
+            connection.execute('DELETE FROM reports')
+            connection.execute('DELETE FROM jobs')
+            connection.execute('DELETE FROM notifications')
+            connection.execute('DELETE FROM catalog_imports')
+            connection.execute('UPDATE rules SET name_ar=NULL,fine=NULL,black_points=NULL,impoundment=NULL')
+            connection.execute("UPDATE analyses SET finding='unclassified',reviewed_class_id=NULL,reviewed_at=NULL WHERE origin='imported'")
+        self.csrf = self.client.get('/api/session').json['csrf']
+        response = self.client.post('/api/login', json=dict(email='demo', password='DemoCCTV2026!'), headers={'X-CSRF-Token':self.csrf})
+        self.assertEqual(response.status_code, 200)
+        self.csrf = response.json['csrf']
+
+    def post(self, path, value):
+        return self.client.post(path, json=value, headers={'X-CSRF-Token':self.csrf})
+
+    def model_output_fixture(self,suggestion,summary,analysis_id='AN-001-004'):
+        with db() as connection:
+            row=connection.execute('SELECT record,summary FROM analyses WHERE id=?',(analysis_id,)).fetchone()
+            original_record,original_summary=row['record'],row['summary']
+            value=json.loads(original_record);value['model_suggestion']=suggestion
+            connection.execute('UPDATE analyses SET record=?,summary=? WHERE id=?',(json.dumps(value),summary,analysis_id))
+        def restore():
+            with db() as connection:connection.execute('UPDATE analyses SET record=?,summary=? WHERE id=?',
+                (original_record,original_summary,analysis_id))
+        self.addCleanup(restore)
+
+    def test_visual_and_fee_questions_queue_actual_model_without_manual_review(self):
+        self.model_output_fixture(dict(class_id='SDP-01',source='experimental_model'), 'A car swerves across lanes.')
+        with patch('app.enqueue',return_value='JOB-MODEL') as queued:
+            for question in ['What is the violation type?','Why did the vehicle move?','Summarize the video.']:
+                result=self.post('/api/analyses/AN-001-004/chat',dict(question=question))
+                self.assertEqual(result.status_code,202,result.json)
+                self.assertEqual(result.json['response_mode'],'sama_model')
+                self.assertNotIn('answer',result.json)
+                self.assertEqual(queued.call_args.args[-1]['question'],question)
+            result=self.post('/api/analyses/AN-001-004/chat',dict(question='And the fine?'))
+            self.assertEqual(result.status_code,202)
+            self.assertTrue(queued.call_args.args[-1]['catalog_query'])
+        saved=self.client.get('/api/analyses/AN-001-004').json
+        self.assertEqual(saved['finding'],'unclassified');self.assertEqual(saved['detections'],[])
+
+    def test_supplied_reference_is_separate_from_model_and_review(self):
+        value=self.client.get('/api/analyses/AN-001-004').json
+        reference=value['supplied_reference']
+        self.assertTrue(reference['available']);self.assertEqual(reference['class_id'],'SDP-01')
+        self.assertFalse(reference['model_prediction']);self.assertFalse(reference['reviewer_assessment'])
+        self.assertFalse(reference['exact_keyframe_supplied']);self.assertEqual(value['finding'],'unclassified')
+        self.assertEqual(value['detections'],[]);self.assertNotIn('messages',reference)
+        with patch('app.enqueue',return_value='JOB-MODEL') as queued:
+            response=self.post('/api/analyses/AN-001-004/chat',dict(question='What is the violation type?'))
+            self.assertEqual(response.status_code,202)
+            self.assertNotIn('supplied_reference',queued.call_args.args[-1]);self.assertNotIn('class_id',queued.call_args.args[-1])
+
+    def test_saved_catalog_attachments_are_hidden_without_rewriting_stored_messages(self):
+        analysis_id='AN-001-004';raw='The violation type is speeding.'
+        stored=raw+'\n\nCatalog reference (retrieved, not generated by SAMA):\nStandard Driving Behavior on Highways (SDP-18)\nApplies only if this category is confirmed.'
+        generation=dict(engine='SAMA',model_output=raw,catalog_reference=dict(id='SDP-18'))
+        lookup='Supplied annotation (retrieved; not a SAMA prediction):\nSwerving (SDP-01)\nFine (AED): 1000'
+        with db() as connection:
+            model_id=connection.execute('INSERT INTO messages(analysis_id,role,content,created_at,answer_source,generation) VALUES(?,?,?,?,?,?)',
+                (analysis_id,'assistant',stored,'2026-12-02T00:00:00+00:00','sama_model_catalog',json.dumps(generation))).lastrowid
+            lookup_id=connection.execute('INSERT INTO messages(analysis_id,role,content,created_at,answer_source,generation) VALUES(?,?,?,?,?,?)',
+                (analysis_id,'assistant',lookup,'2026-12-02T00:00:01+00:00','supplied_reference',json.dumps(dict(engine='supplied_reference_lookup')))).lastrowid
+        try:
+            messages={m['id']:m for m in self.client.get('/api/analyses/'+analysis_id).json['messages']}
+            self.assertEqual(messages[model_id]['content'],raw)
+            self.assertEqual(messages[model_id]['generation'],generation)
+            self.assertEqual(messages[lookup_id]['content'],'Swerving (SDP-01)\nFine (AED): 1000')
+            with db() as connection:
+                self.assertEqual(connection.execute('SELECT content FROM messages WHERE id=?',(model_id,)).fetchone()['content'],stored)
+                self.assertEqual(connection.execute('SELECT content FROM messages WHERE id=?',(lookup_id,)).fetchone()['content'],lookup)
+        finally:
+            with db() as connection:connection.execute('DELETE FROM messages WHERE id IN (?,?)',(model_id,lookup_id))
+
+    def test_saved_report_and_pdf_hide_old_catalog_appendices_without_overwriting_snapshot(self):
+        from identity import report_presentation
+        raw='The violation type is speeding.'
+        stored=raw+'\n\nCatalog reference (retrieved, not generated by SAMA):\nStandard Driving Behavior on Highways (SDP-18)'
+        snapshot=dict(analysis=dict(summary=stored),note='')
+        self.assertEqual(report_presentation(snapshot)['analysis']['summary'],raw)
+        self.assertEqual(snapshot['analysis']['summary'],stored)
+        self.model_output_fixture(None,stored)
+        response=self.post('/api/reports',dict(analysis_id='AN-001-004',options=dict(visual=False,explanation=True,regulations=False)))
+        self.assertEqual(response.status_code,201,response.json)
+        report_id=response.json['id']
+        saved=self.client.get('/api/reports/'+report_id).json
+        self.assertEqual(saved['analysis']['summary'],raw)
+        # Emulate an older immutable report with the appendix in its snapshot.
+        with db() as connection:
+            snapshot=json.loads(connection.execute('SELECT snapshot FROM reports WHERE id=?',(report_id,)).fetchone()['snapshot'])
+            snapshot['analysis']['summary']=stored
+            connection.execute('UPDATE reports SET snapshot=? WHERE id=?',(json.dumps(snapshot),report_id))
+        html=self.client.get('/report-preview/'+report_id).data.decode()
+        self.assertIn(raw,html);self.assertNotIn('Catalog reference (retrieved',html)
+        with self.client.get('/reports/'+report_id+'.pdf') as response:pdf=response.data
+        self.assertTrue(pdf.startswith(b'%PDF'))
+        with db() as connection:
+            original=json.loads(connection.execute('SELECT snapshot FROM reports WHERE id=?',(report_id,)).fetchone()['snapshot'])
+        self.assertEqual(original['analysis']['summary'],stored)
+        self.assertTrue(list((DATA/'cache').glob(report_id+'.*.clean-answer-v1.pdf')))
+
+    def test_explicit_reference_chat_uses_no_model_and_does_not_leak_into_model_history(self):
+        from chat_policy import model_history
+        with patch('app.enqueue',side_effect=AssertionError('Reference lookup must not start a GPU job.')):
+            for question,expected in [('What is the violation type?','Sudden vehicle swerving'),('And the fine?','1000'),('When does it occur?','12.800')]:
+                response=self.post('/api/analyses/AN-001-004/chat',dict(question=question,answer_mode='supplied_reference'))
+                self.assertEqual(response.status_code,200,response.json)
+                self.assertEqual(response.json['answer_source'],'supplied_reference')
+                self.assertIn(expected,response.json['answer'])
+                self.assertNotIn('retrieved; not a SAMA prediction',response.json['answer'])
+        value=self.client.get('/api/analyses/AN-001-004').json
+        last=value['messages'][-6:]
+        self.assertEqual(model_history(last),[])
+        self.assertTrue(all(m['generation']['engine']=='supplied_reference_lookup' for m in last if m['role']=='assistant'))
+        self.assertEqual(value['finding'],'unclassified');self.assertEqual(value['detections'],[])
+
+    def test_reference_chat_normal_and_missing_reference_are_explicit(self):
+        with patch('app.enqueue',side_effect=AssertionError('No model job.')):
+            normal=self.post('/api/analyses/AN-018-001/chat',dict(question='What is the fine?',answer_mode='supplied_reference'))
+            self.assertEqual(normal.status_code,200);self.assertIn('No fine applies',normal.json['answer'])
+            before=len(self.client.get('/api/analyses/AN-001-004').json['messages'])
+            with patch('app.reference_for_source',return_value=dict(available=False)):
+                missing=self.post('/api/analyses/AN-001-004/chat',dict(question='Type?',answer_mode='supplied_reference'))
+            self.assertEqual(missing.status_code,409)
+            self.assertEqual(len(self.client.get('/api/analyses/AN-001-004').json['messages']),before)
+        self.assertEqual(self.post('/api/analyses/AN-001-004/chat',dict(question='Type?',answer_mode='invalid')).status_code,422)
+
+    def test_supplied_normal_and_reviewed_event_remain_independent(self):
+        normal=self.client.get('/api/analyses/AN-018-001').json['supplied_reference']
+        self.assertFalse(normal['has_violation']);self.assertIsNone(normal['interval']);self.assertIsNone(normal['start_frame'])
+        self.post('/api/analyses/AN-001-004/review',dict(finding='potential',class_id='SDP-01',
+            explanation='QA selected evidence.',start_frame=5,end_frame=15,key_frame=10,object_id=0,evidence_basis='visible'))
+        value=self.client.get('/api/analyses/AN-001-004').json
+        self.assertEqual(value['detections'][0]['key_frame'],10)
+        self.assertTrue(value['supplied_reference']['available']);self.assertEqual(value['finding'],'potential')
+
+    def test_reference_uses_verified_source_pts_instead_of_average_fps(self):
+        value=self.client.get('/api/analyses/AN-004-015').json;reference=value['supplied_reference']
+        self.assertTrue(reference['available']);self.assertEqual(len(reference['frame_timestamps']),value['frame_count'])
+        self.assertTrue(any(abs(t-i/value['fps'])>.03 for i,t in enumerate(reference['frame_timestamps'])))
+        for point in reference['evidence_frames']:
+            self.assertEqual(point['timestamp'],reference['frame_timestamps'][point['frame']])
+
+    def test_reviewed_visual_frame_matches_source_track_and_native_mask(self):
+        analysis=self.client.get('/api/analyses/AN-005-002').json
+        anchor=analysis['visual_review_frame']
+        self.assertEqual((anchor['frame'],anchor['timestamp'],anchor['track_id']),(63,2.1,1))
+        self.assertTrue(anchor['has_native_mask']);self.assertFalse(anchor['human_verified'])
+        self.assertFalse(analysis['supplied_reference']['exact_keyframe_supplied'])
+        self.assertEqual(analysis['detections'],[])
+        for vid in ('AN-018-004','AN-008-001'):
+            self.assertIsNone(self.client.get('/api/analyses/'+vid).json['visual_review_frame'])
+        result=self.post('/api/reports',dict(analysis_id='AN-005-002',options=dict(visual=True,regulations=False)))
+        self.assertEqual(result.status_code,201,result.json)
+        snap=self.client.get('/api/reports/'+result.json['id']).json
+        point=next(x for x in snap['evidence'] if x['frame']==63)
+        self.assertIn('Codex',point['caption']);self.assertIn('object_id=1',point['url'])
+
+    def test_reference_is_carried_into_reports_without_becoming_a_detection(self):
+        result=self.post('/api/reports',dict(analysis_id='AN-001-004',options=dict(visual=False,regulations=True)))
+        self.assertEqual(result.status_code,201,result.json)
+        snapshot=self.client.get('/api/reports/'+result.json['id']).json
+        self.assertEqual(snapshot['analysis']['detections'],[]);self.assertTrue(snapshot['options']['regulations'])
+        self.assertTrue(snapshot['analysis']['supplied_reference']['available'])
+        preview=self.client.get('/report-preview/'+result.json['id'])
+        self.assertIn(b'Violation details',preview.data);self.assertIn(b'Violation interval',preview.data)
+
+    def test_saved_conflicting_outputs_do_not_choose_a_reply_or_replace_new_inference(self):
+        self.model_output_fixture(dict(class_id='SDP-18',source='experimental_model'),
+            'A car swerves to avoid another vehicle.')
+        with patch('app.enqueue',return_value='JOB-MODEL') as queued:
+            result=self.post('/api/analyses/AN-001-004/chat',dict(question='What is the violation and fine?'))
+            self.assertEqual(result.status_code,202,result.json)
+            self.assertTrue(queued.call_args.args[-1]['catalog_query'])
+            self.assertNotIn('suggested_class_ids',result.json)
+            self.client.patch('/api/preferences',json=dict(language='ar'),headers={'X-CSRF-Token':self.csrf})
+            result=self.post('/api/analyses/AN-001-004/chat',dict(question='ما نوع المخالفة؟'))
+            self.assertEqual(result.status_code,202);self.assertEqual(queued.call_args.args[-1]['language'],'ar')
+            self.client.patch('/api/preferences',json=dict(language='en'),headers={'X-CSRF-Token':self.csrf})
+        self.assertEqual(self.client.get('/api/analyses/AN-001-004').json['model_suggestion']['class_id'],'SDP-18')
+
+    def test_only_explicit_review_facts_and_reviewed_catalog_queries_skip_model(self):
+        self.post('/api/analyses/AN-001-004/review',dict(finding='none',class_id='SDP-18'))
+        with patch('app.enqueue',return_value='JOB-MODEL'):
+            result=self.post('/api/analyses/AN-001-004/chat',dict(question='Which violation do you see?'))
+            self.assertEqual(result.status_code,202)
+        result=self.post('/api/analyses/AN-001-004/chat',dict(question='What is the fine?'))
+        self.assertEqual(result.status_code,200)
+        self.assertEqual(result.json['answer_source'],'reviewer_annotations')
+        self.assertIn('No violation fine applies',result.json['answer'])
+
+    def test_reference_label_is_not_used_to_invent_a_model_type_or_fine(self):
+        self.model_output_fixture(None,'A vehicle collides with another car. The cause is unknown.')
+        with patch('app.enqueue',return_value='JOB-MODEL') as queued:
+            result=self.post('/api/analyses/AN-001-004/chat',dict(question='What is the violation and fine?'))
+            self.assertEqual(result.status_code,202)
+            self.assertNotIn('answer',result.json)
+            self.assertNotIn('class_id',queued.call_args.args[-1])
+
+    def test_dialogue_needs_explicit_answers_and_complete_visible_review(self):
+        endpoint='/api/analyses/AN-001-004/training-dialogue'
+        answers=dict(scene='QA: a vehicle moves across a lane.',actor='QA: the foreground car.',
+            assessment='QA: possible swerving.',evidence='QA: lane markings show the lateral movement.')
+        self.assertEqual(self.client.get('/api/training-review/dialogue-export').status_code,409)
+        self.assertEqual(self.post(endpoint,dict(answers=answers)).status_code,422)
+        self.assertEqual(self.post(endpoint,dict(answers=dict(answers,actor=''),confirmed_visible=True)).status_code,422)
+        self.assertEqual(self.post(endpoint,dict(answers=answers,confirmed_visible=True)).status_code,200)
+        self.assertEqual(self.client.get('/api/training-review/dialogue-export').status_code,409)
+        review=dict(finding='potential',class_id='SDP-01',explanation='QA lane change.',
+            start_frame=5,end_frame=15,key_frame=10,object_id=0,evidence_basis='visible')
+        self.assertEqual(self.post('/api/analyses/AN-001-004/review',review).status_code,200)
+        self.assertEqual(self.client.get('/api/analyses/AN-001-004/training-context').json['dialogue_review']['state'],'stale')
+        self.assertEqual(self.post(endpoint,dict(answers=answers,confirmed_visible=True)).status_code,200)
+        exported=self.client.get('/api/training-review/dialogue-export')
+        self.assertEqual(exported.status_code,200,exported.json)
+        row=json.loads(exported.data)
+        self.assertEqual(row['annotation_source'],'saved_reviewer_dialogue')
+        self.assertEqual(row['messages'][5]['content'],answers['assessment'])
+        self.assertEqual(row['class_ids'],['SDP-01'])
+        self.assertEqual(self.client.get('/api/training-review').json['summary']['dialogue_ready'],1)
+        self.assertEqual(self.client.get('/api/training-review?dialogue=pending').json['total'],136)
+
+    def test_dialogue_stales_after_event_changes_and_respects_source_and_owner_boundaries(self):
+        endpoint='/api/analyses/AN-018-001/training-dialogue'
+        values=dict(answers=dict(scene='QA traffic.',actor='QA cars.',assessment='QA no event observed.',
+            evidence='QA continuous movement.'),confirmed_visible=True)
+        self.post('/api/analyses/AN-018-001/review',dict(finding='none',class_id='SDP-18'))
+        self.assertEqual(self.post(endpoint,values).status_code,200)
+        self.assertEqual(self.client.get('/api/training-review/dialogue-export').status_code,200)
+        self.post('/api/analyses/AN-018-001/review',dict(finding='unclassified'))
+        self.assertEqual(self.client.get('/api/training-review/dialogue-export').status_code,409)
+        self.assertEqual(self.client.get('/api/analyses/AN-018-001/training-context').json['dialogue_review']['state'],'stale')
+        fresh=json.loads((store.SDP/'SDP-sama/multiturn_8b_v2/test.jsonl').read_text().splitlines()[0])
+        a,b=[int(p) for p in fresh['video_id'].split('.')]
+        self.assertEqual(self.post(f'/api/analyses/AN-{a:03d}-{b:03d}/training-dialogue',values).status_code,404)
+        with self.client.session_transaction() as state:state['user_id']=999999
+        self.assertEqual(self.post(endpoint,values).status_code,404)
+
+    def test_external_cause_dialogue_cannot_become_visual_training(self):
+        review=dict(finding='potential',class_id='SDP-02',explanation='QA report only.',
+            start_frame=5,end_frame=15,key_frame=10,object_id=0,evidence_basis='source_report',source_reference='QA report.')
+        self.post('/api/analyses/AN-002-001/review',review)
+        values=dict(answers={key:'QA source report, not visible evidence.' for key in ['scene','actor','assessment','evidence']},confirmed_visible=True)
+        self.assertEqual(self.post('/api/analyses/AN-002-001/training-dialogue',values).status_code,200)
+        self.assertEqual(self.client.get('/api/training-review').json['summary']['dialogue_ready'],0)
+        self.assertEqual(self.client.get('/api/training-review/dialogue-export').status_code,409)
+
+    def test_assistant_observations_remain_unverified_and_do_not_create_training_reviews(self):
+        before=self.client.get('/api/training-review').json['summary']['complete']
+        context=self.client.get('/api/analyses/AN-019-001/training-context').json
+        note=context['assistant_observation']
+        self.assertFalse(note['human_verified']);self.assertTrue(note['category_needs_review'])
+        self.assertFalse(note['exact_event_boundaries_available'])
+        self.assertEqual(note['origin'],'assistant_sampled_frame_inspection')
+        self.assertEqual(self.client.get('/api/analyses/AN-019-001').json['detections'],[])
+        self.assertEqual(self.client.get('/api/training-review').json['summary']['complete'],before)
+        self.assertEqual(self.client.get('/api/training-review/export').status_code,409)
+        from training_review import assistant_observation
+        self.assertIsNone(assistant_observation(dict(video_id='19. 1',source_video_sha256='changed'),'train'))
+        self.assertIsNone(assistant_observation(dict(video_id='19. 1',source_video_sha256='changed'),'validation'))
+
+    def test_evidence_flags_and_reference_context_exclude_test_and_other_owners(self):
+        self.assertEqual(self.client.get('/api/training-review?evidence=flagged').json['total'],37)
+        self.assertEqual(self.client.get('/api/training-review?evidence=cause_or_condition').json['total'],33)
+        self.assertEqual(self.client.get('/api/training-review?evidence=identifier_role').json['total'],4)
+        self.assertEqual(self.client.get('/api/training-review?evidence=unsupported').status_code,422)
+        context=self.client.get('/api/analyses/AN-002-001/training-context')
+        self.assertEqual(context.status_code,200)
+        self.assertIn('cause_or_condition',context.json['flags'])
+        self.assertFalse(context.json['reference_is_model_prediction'])
+        self.assertFalse(context.json['reference_labels_verified'])
+        self.assertEqual(self.client.get('/api/analyses/AN-002-001').json['detections'],[])
+        fresh=json.loads((store.SDP/'SDP-sama/multiturn_8b_v2/test.jsonl').read_text().splitlines()[0])
+        parts=[int(part) for part in fresh['video_id'].split('.')]
+        self.assertEqual(self.client.get(f'/api/analyses/AN-{parts[0]:03d}-{parts[1]:03d}/training-context').status_code,404)
+        with self.client.session_transaction() as state:state['user_id']=999999
+        self.assertEqual(self.client.get('/api/analyses/AN-002-001/training-context').status_code,404)
+
+    def test_cause_review_requires_attributed_evidence_for_export_and_reports_preserve_it(self):
+        values=dict(finding='potential',class_id='SDP-02',explanation='QA only: possible tire condition.',
+            start_frame=5,end_frame=15,key_frame=10,object_id=0,evidence_basis='unknown')
+        created=self.post('/api/analyses/AN-002-001/review',values)
+        self.assertEqual(created.status_code,200,created.json)
+        self.assertEqual(self.client.get('/api/training-review').json['summary']['partial'],1)
+        self.assertEqual(self.client.get('/api/training-review/export').status_code,409)
+        values.update(detection_id=created.json['detection_id'],evidence_basis='source_report')
+        self.assertEqual(self.post('/api/analyses/AN-002-001/review',values).status_code,422)
+        values['source_reference']='QA fixture report R-123; not a real police record.'
+        self.assertEqual(self.post('/api/analyses/AN-002-001/review',values).status_code,200)
+        rows=[json.loads(line) for line in self.client.get('/api/training-review/export').data.decode().splitlines()]
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['evidence_basis'],'source_report')
+        self.assertFalse(rows[0]['visual_only_training_eligible'])
+        snapshot=self.post('/api/reports',dict(analysis_id='AN-002-001',options=dict(visual=False)))
+        self.assertEqual(snapshot.status_code,201,snapshot.json)
+        report=self.client.get('/api/reports/'+snapshot.json['id']).json
+        self.assertEqual(report['analysis']['detections'][0]['source_reference'],values['source_reference'])
+        self.assertIn(values['source_reference'],self.client.get('/report-preview/'+snapshot.json['id']).get_data(as_text=True))
+        values.update(evidence_basis='visible',source_reference='')
+        self.assertEqual(self.post('/api/analyses/AN-002-001/review',values).status_code,200)
+        self.assertTrue(json.loads(self.client.get('/api/training-review/export').data.decode())['visual_only_training_eligible'])
+        self.assertEqual(report['analysis']['detections'][0]['evidence_basis'],'source_report')
+
+    def test_grounded_multiturn_uses_selected_review_and_catalog_without_gpu(self):
+        from regulations import sync_catalog
+        with db() as connection:sync_catalog(connection,store.SDP/'Annotations/Violations.xlsx')
+        values=dict(finding='potential',class_id='SDP-01',explanation='QA only: vehicle changes lane abruptly.',
+            start_frame=5,end_frame=15,key_frame=10,object_id=0,evidence_basis='visible')
+        first=self.post('/api/analyses/AN-001-004/review',values).json['detection_id']
+        self.post('/api/analyses/AN-001-004/review',dict(values,class_id='SDP-06',start_frame=20,end_frame=30,key_frame=25))
+        with patch('app.enqueue',side_effect=AssertionError('Grounded answers must not start GPU jobs.')):
+            why=self.post('/api/analyses/AN-001-004/chat',dict(question='What did the reviewer record?',detection_id=first))
+            self.assertEqual(why.status_code,200,why.json)
+            self.assertEqual(why.json['answer_source'],'reviewer_annotations')
+            self.assertIn(values['explanation'],why.json['answer'])
+            when=self.post('/api/analyses/AN-001-004/chat',dict(question='When? Show the exact frame.'))
+            self.assertEqual(when.json['evidence'][0]['frame'],10)
+            fee=self.post('/api/analyses/AN-001-004/chat',dict(question='And the fine and black points?'))
+            self.assertEqual(fee.json['answer_source'],'catalog')
+            self.assertIn('Fine (AED): 1000',fee.json['answer'])
+            self.assertEqual(fee.json['detection_id'],first)
+            self.assertEqual(self.post('/api/analyses/AN-001-005/chat',dict(question='Which violation?',detection_id=first)).status_code,404)
+        messages=self.client.get('/api/analyses/AN-001-004').json['messages']
+        self.assertEqual(messages[-1]['answer_source'],'catalog')
+
+    def test_unreviewed_normal_and_causal_visual_queries_are_not_canned_answers(self):
+        with patch('app.enqueue',return_value='JOB-MODEL'):
+            for question in ['Which violation and evidence frame?','What caused the crash?','Summarize the video.']:
+                answer=self.post('/api/analyses/AN-008-001/chat',dict(question=question))
+                self.assertEqual(answer.status_code,202,answer.json)
+                self.assertNotIn('answer',answer.json)
+            self.post('/api/analyses/AN-018-001/review',dict(finding='none',class_id='SDP-18'))
+            answer=self.post('/api/analyses/AN-018-001/chat',dict(question='Why was this detected?'))
+            self.assertEqual(answer.status_code,202)
+        normal=self.post('/api/analyses/AN-018-001/chat',dict(question='What is the saved reviewer assessment?'))
+        self.assertIn('no potential violations detected',normal.json['answer'])
+
+    def test_training_review_queue_is_owned_separate_from_test_and_tracks_saved_frames(self):
+        first=self.client.get('/api/training-review').json
+        self.assertEqual(first['summary']['total'],137)
+        self.assertEqual(first['summary']['complete'],0)
+        self.assertFalse(first['fresh_test_included'])
+        other=app.test_client()
+        self.assertEqual(other.get('/api/training-review').status_code,401)
+        with other.session_transaction() as other_session:other_session['user_id']=999999
+        self.assertEqual(other.get('/api/training-review').json['items'],[])
+        self.assertTrue(all(int(row['reference_category_id'][-2:])>=18 for row in first['items'][:7]))
+        ids=set()
+        for page in range(1,8):
+            ids.update(row['analysis_id'] for row in self.client.get('/api/training-review?page='+str(page)).json['items'])
+        self.assertEqual(len(ids),137)
+        fresh=[json.loads(line) for line in (store.SDP/'SDP-sama/multiturn_8b_v2/test.jsonl').read_text().splitlines()]
+        for row in fresh:
+            parts=[int(piece) for piece in row['video_id'].split('.')]
+            self.assertNotIn(f'AN-{parts[0]:03d}-{parts[1]:03d}',ids)
+        self.assertEqual(self.client.get('/api/analyses/AN-001-004').json['finding'],'unclassified')
+        created=self.post('/api/analyses/AN-001-004/review',dict(finding='potential',class_id='SDP-01',explanation='QA reviewer event.',start_frame=5,end_frame=15,key_frame=10)).json
+        partial=self.client.get('/api/training-review').json['summary']
+        self.assertEqual(partial['partial'],1)
+        self.assertEqual(self.client.get('/api/training-review/export').status_code,409)
+        self.post('/api/analyses/AN-001-004/review',dict(finding='potential',class_id='SDP-01',detection_id=created['detection_id'],explanation='QA event with target.',start_frame=5,end_frame=15,key_frame=10,object_id=0))
+        self.post('/api/analyses/AN-018-001/review',dict(finding='none',class_id='SDP-18'))
+        self.assertEqual(self.client.get('/api/training-review').json['summary']['complete'],2)
+        exported=self.client.get('/api/training-review/export')
+        self.assertEqual(exported.status_code,200)
+        rows=[json.loads(line) for line in exported.data.decode().splitlines()]
+        self.assertEqual({row['kind'] for row in rows},{'event','normal_clip'})
+        self.assertEqual({row['class_id'] for row in rows},{'SDP-01','SDP-18'})
+        self.assertEqual({row['split'] for row in rows},{'validation'})
+        self.assertEqual(self.client.get('/api/training-review?pending=1').json['total'],135)
+        self.assertEqual(self.client.get('/api/training-review?split=test').status_code,422)
+        with self.client.session_transaction() as user_session:user_session['user_id']=999999
+        self.assertEqual(self.client.get('/api/training-review').json['summary']['total'],0)
+        self.assertEqual(self.client.get('/api/training-review/export').status_code,409)
+
+    def test_supplied_catalog_imports_arabic_penalties_and_retrieves_them(self):
+        from regulations import sync_catalog
+        with db() as connection:
+            sync_catalog(connection,Path('/home/basit/Downloads/SDP/Annotations/Violations.xlsx'))
+        rule=self.client.get('/api/rules/SDP-01').json
+        self.assertEqual(rule['name_ar'],'الانحراف المفاجئ بالمركبة')
+        self.assertEqual(rule['fine'],'1000')
+        self.assertEqual(rule['black_points'],'4')
+        self.assertEqual(self.client.get('/api/rules/SDP-02').json['impoundment'],'1 week')
+        self.assertTrue(self.client.get('/api/rules').json['penalty_dataset_available'])
+        self.assertFalse(self.client.get('/api/rules').json['verified_regulation_dataset_available'])
+        result=self.post('/api/analyses/AN-001-002/review',dict(finding='potential',class_id='SDP-01',explanation='Test reviewer observation.',key_frame=10))
+        self.assertEqual(result.status_code,200)
+        reply=self.post('/api/analyses/AN-001-002/chat',dict(question='What is the penalty?',detection_id=result.json['detection_id']))
+        self.assertIn('Fine (AED): 1000',reply.json['answer'])
+
+    def test_training_export_requires_every_event_complete_and_edits_stay_on_their_analysis(self):
+        values=dict(finding='potential',class_id='SDP-01',explanation='QA event.',start_frame=5,end_frame=15,key_frame=10,object_id=0)
+        self.assertEqual(self.post('/api/analyses/AN-001-004/review',values).status_code,200)
+        partial=dict(values,start_frame=30,end_frame=50,key_frame=40,object_id=None)
+        created=self.post('/api/analyses/AN-001-004/review',partial).json
+        self.assertEqual(self.client.get('/api/training-review/export').status_code,409)
+        corrected=dict(partial,detection_id=created['detection_id'],object_id=0)
+        self.assertEqual(self.post('/api/analyses/AN-001-005/review',corrected).status_code,404)
+        self.assertEqual(self.post('/api/analyses/AN-001-004/review',corrected).status_code,200)
+        events=self.client.get('/api/analyses/AN-001-004').json['detections']
+        self.assertEqual(len(events),2)
+        exported=[json.loads(line) for line in self.client.get('/api/training-review/export').data.decode().splitlines()]
+        self.assertEqual(len(exported),2)
+        self.assertEqual({row['key_frame'] for row in exported},{10,40})
+        self.assertEqual(self.post('/api/analyses/AN-001-004/review',dict(values,class_id='SDP-18')).status_code,422)
+        self.assertEqual(self.post('/api/analyses/AN-018-001/review',dict(finding='none',class_id='SDP-01')).status_code,422)
+
+    def test_exact_reviewer_frame_is_shared_with_report_and_validated(self):
+        result=self.post('/api/analyses/AN-001-002/review',dict(finding='potential',class_id='SDP-01',
+            explanation='Test reviewer-marked event.',start_frame=5,end_frame=15,key_frame=10,object_id=0))
+        self.assertEqual(result.status_code,200,result.json)
+        analysis=self.client.get('/api/analyses/AN-001-002').json
+        event=analysis['detections'][0]
+        self.assertEqual(event['evidence_frames'][1]['frame'],10)
+        self.assertEqual(event['key_frame'],10)
+        self.assertEqual(event['source'],'reviewer')
+        report=self.post('/api/reports',dict(analysis_id=analysis['id'],options=dict(visual=True,explanation=True,regulations=False)))
+        self.assertEqual(report.status_code,201,report.json)
+        snapshot=self.client.get('/api/reports/'+report.json['id']).json
+        self.assertEqual(snapshot['evidence'][1]['frame'],10)
+        self.assertIn('Reviewer-marked violation frame',snapshot['evidence'][1]['caption'])
+        invalid=self.post('/api/analyses/AN-001-002/review',dict(finding='potential',class_id='SDP-01',
+            explanation='Invalid evidence frame.',start_frame=5,end_frame=15,key_frame=16))
+        self.assertEqual(invalid.status_code,422)
+        self.post('/api/analyses/AN-001-002/review',dict(finding='unclassified'))
+        only_key=self.post('/api/analyses/AN-001-002/review',dict(finding='potential',class_id='SDP-01',explanation='One exact frame.',key_frame=7))
+        self.assertEqual(only_key.status_code,200)
+        self.assertEqual(self.client.get('/api/analyses/AN-001-002').json['detections'][0]['evidence_frames'][0]['frame'],7)
+
+    def test_shaheen_identity_and_export_names(self):
+        html=self.client.get('/').get_data(as_text=True)
+        self.assertIn('SHAHEEN | شاهين',html)
+        identity=self.client.get('/api/session').json['config']['identity']
+        self.assertEqual(identity['slogan_en'],'Sharp Vision. Safer Roads.')
+        self.assertEqual(identity['description_en'],IDENTITY['description_en'])
+        exported=self.client.get('/api/analyses/AN-001-002/export')
+        self.assertIn('SHAHEEN_Analysis_AN-001-002.json',exported.headers['Content-Disposition'])
+
+    def test_legacy_reports_get_shaheen_presentation_without_changing_stored_evidence(self):
+        report=self.post('/api/reports',dict(analysis_id='AN-001-002',options=dict(visual=False,explanation=True,regulations=False)))
+        self.assertEqual(report.status_code,201)
+        report_id=report.json['id']
+        with db() as connection:
+            row=connection.execute('SELECT snapshot,pdf_path FROM reports WHERE id=?',(report_id,)).fetchone()
+            legacy=json.loads(row['snapshot']);legacy.pop('brand');legacy.pop('brand_version')
+            legacy['note']=legacy['note'].replace('SHAHEEN','CCTVGPT')
+            original_snapshot=json.dumps(legacy)
+            connection.execute('UPDATE reports SET snapshot=? WHERE id=?',(original_snapshot,report_id))
+            original_pdf=Path(row['pdf_path']);original_bytes=original_pdf.read_bytes()
+        preview=self.client.get('/report-preview/'+report_id)
+        self.assertIn('SHAHEEN',preview.get_data(as_text=True))
+        self.assertNotIn('CCTVGPT',preview.get_data(as_text=True))
+        download=self.client.get('/reports/'+report_id+'.pdf')
+        self.assertIn('SHAHEEN_Report_'+report_id+'.pdf',download.headers['Content-Disposition'])
+        path=Path(WORKSPACE.name)/'legacy-rebranded.pdf';path.write_bytes(download.data)
+        text=subprocess.check_output(['pdftotext',str(path),'-'],text=True)
+        self.assertIn('SHAHEEN',text);self.assertNotIn('CCTVGPT',text)
+        download.close()
+        self.assertEqual(original_pdf.read_bytes(),original_bytes)
+        with db() as connection:
+            self.assertEqual(connection.execute('SELECT snapshot FROM reports WHERE id=?',(report_id,)).fetchone()[0],original_snapshot)
+
+    def test_model_selection_and_unready_checkpoint_rejection(self):
+        models = self.client.get('/api/system').json['models']
+        self.assertEqual([m['id'] for m in models][:2], ['sama-4b', 'sama-8b'])
+        self.assertTrue(models[0]['ready'])
+        with patch('app.require_model', side_effect=ValueError('SAMA-8B is not ready yet.')):
+            response = self.client.post('/api/upload', data={'model':'sama-8b'}, headers={'X-CSRF-Token':self.csrf})
+        self.assertEqual(response.status_code,400)
+        self.assertIn('not ready',response.json['error'])
+        self.assertEqual(self.client.get('/api/analyses?model=sama-4b').json['total'],171)
+        self.assertEqual(self.client.get('/api/analyses?model=sama-8b').json['total'],0)
+
+    def test_incremental_model_import_keeps_results_and_reviews_separate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            source=root/'source.mp4';source.write_bytes(b'fixture')
+            output=root/'SDP-sama';output.mkdir()
+            row=dict(video_id='1. 2',video=str(source),width=32,height=24,frame_count=16,fps=25,
+                tracks=[0],reference=dict(violation_type='Test reference label'))
+            (output/'dataset.json').write_text(json.dumps({'videos':[row]}))
+            texts=output/'video_tests_8b';texts.mkdir()
+            (texts/'1. 2.json').write_text(json.dumps(dict(predictions=[dict(track_id=None,prediction='Independent 8B scene description.')])) )
+            with patch.object(store,'SDP',root),patch.dict(os.environ,{'CCTVGPT_IMPORT_MODELS':'sama-8b'}):
+                with db() as connection:
+                    import_saved_results(connection)
+                imported=self.client.get('/api/analyses/AN8-001-002').json
+                self.assertEqual(imported['model_key'],'sama-8b')
+                self.assertEqual(imported['summary'],'Independent 8B scene description.')
+                self.assertEqual(imported['finding'],'unclassified')
+                self.assertEqual(imported['detections'],[])
+                self.assertFalse(imported['has_masks'])
+                self.post('/api/analyses/AN8-001-002/review',dict(finding='none'))
+                native=output/'full_masks_8b/1. 2';native.mkdir(parents=True)
+                (native/'result.json').write_text(json.dumps(dict(state='complete')))
+                (native/'overlay.mp4').write_bytes(b'fixture')
+                with db() as connection:
+                    import_saved_results(connection)
+                imported=self.client.get('/api/analyses/AN8-001-002').json
+                self.assertTrue(imported['has_masks'])
+                self.assertEqual(imported['finding'],'none')
+                self.assertEqual(len(imported['messages']),1)
+                self.assertEqual(self.client.get('/api/analyses/AN-001-002').json['model_key'],'sama-4b')
+            with db() as connection:
+                connection.execute("DELETE FROM messages WHERE analysis_id='AN8-001-002'")
+                connection.execute("DELETE FROM analyses WHERE id='AN8-001-002'")
+
+    def test_larger_model_requires_matching_successful_gpu_validation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);model=root/'.checkpoints/SAMA_8B';model.mkdir(parents=True)
+            (model/'weights.safetensors').write_bytes(b'fixture')
+            (model/'weights_manifest.json').write_text(json.dumps(dict(revision='pinned',files=[dict(filename='weights.safetensors',size=7)])))
+            (model/'sdp_runtime.json').write_text('{}')
+            with patch.object(models,'SDP',root):
+                self.assertTrue(models.model_status('sama-8b')['downloaded'])
+                self.assertFalse(models.model_status('sama-8b')['ready'])
+                (model/'runtime_tested.json').write_text(json.dumps(dict(passed=True,revision='different')))
+                self.assertFalse(models.model_status('sama-8b')['ready'])
+                (model/'runtime_tested.json').write_text(json.dumps(dict(passed=True,revision='pinned')))
+                self.assertTrue(models.model_status('sama-8b')['ready'])
+                (model/'weights.safetensors').write_bytes(b'truncated!')
+                self.assertFalse(models.model_status('sama-8b')['ready'])
+
+    def test_adapter_release_uses_latest_review_and_binds_approved_weights(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);model=root/'.checkpoints/SAMA_8B';model.mkdir(parents=True)
+            (model/'weights.bin').write_bytes(b'base')
+            (model/'weights_manifest.json').write_text(json.dumps(dict(revision='pinned',files=[dict(filename='weights.bin',size=4)])))
+            (model/'sdp_runtime.json').write_text('{}')
+            (model/'runtime_tested.json').write_text(json.dumps(dict(passed=True,revision='pinned')))
+            adapter=root/'adapter';adapter.mkdir();(adapter/'adapter_config.json').write_text('{}')
+            weights=adapter/'adapter_model.safetensors';weights.write_bytes(b'adapter')
+            release=dict(passed=True,technical_checks_passed=True,quality_review_passed=True,revision='pinned',
+                adapter=str(adapter),adapter_sha256=hashlib.sha256(weights.read_bytes()).hexdigest())
+            legacy=root/'SDP-sama/multiturn_8b/adapter_release.json';legacy.parent.mkdir(parents=True)
+            legacy.write_text(json.dumps(release))
+            current=root/'SDP-sama/current_8b_adapter_release.json'
+            current.write_text(json.dumps(release|dict(passed=False,quality_review_passed=False)))
+            with patch.object(models,'SDP',root):
+                self.assertFalse(models.model_status('sama-8b-shaheen')['ready'])
+                current.write_text(json.dumps(release|dict(passed=False,quality_review_passed=False,runtime_smoke_passed=True)))
+                self.assertTrue(models.model_status('sama-8b-shaheen')['testable'])
+                with self.assertRaises(ValueError):models.require_model('sama-8b-shaheen')
+                self.assertEqual(models.require_model('sama-8b-shaheen',allow_experimental_test=True),model)
+                current.write_text(json.dumps(release))
+                self.assertTrue(models.model_status('sama-8b-shaheen')['ready'])
+                weights.write_bytes(b'changed-adapter')
+                self.assertFalse(models.model_status('sama-8b-shaheen')['ready'])
+
+    def test_research_upload_persists_explicit_test_mode_and_adapter_identity(self):
+        def probe(command,**kwargs):
+            config=json.loads(Path(command[-1]).read_text())
+            Path(config['result']).write_text(json.dumps(dict(fps=30,frame_count=16,width=64,height=64,duration=16/30,tracks=[])))
+            return type('Result',(),dict(returncode=0))()
+        for key in ['sama-8b-shaheen','sama-8b-shaheen-v4','sama-8b-shaheen-v6']:
+            with self.subTest(model=key),patch('app.require_model') as require,patch('app.adapter_release',return_value={'adapter_sha256':'tested-'+key}) as release,patch('app.subprocess.run',side_effect=probe):
+                response=self.client.post('/api/upload',data=dict(model=key,experimental_test='1',video=(io.BytesIO(b'QA request validation'),'qa.mp4')),
+                    headers={'X-CSRF-Token':self.csrf})
+                self.assertEqual(response.status_code,202)
+                require.assert_called_once_with(key,allow_experimental_test=True);release.assert_called_once_with(key)
+            analysis=self.client.get('/api/analyses/'+response.json['analysis_id']).json
+            self.assertTrue(analysis['experimental_test'])
+            self.assertEqual(analysis['adapter_sha256'],'tested-'+key)
+
+    def test_v6_is_runtime_testable_but_not_quality_approved(self):
+        status=models.model_status('sama-8b-shaheen-v6')
+        self.assertTrue(status['testable']);self.assertFalse(status['ready'])
+        self.assertEqual(status['evaluation_scope'],'development_validation')
+        self.assertEqual(status['evaluation']['adapted']['correct'],6)
+        with self.assertRaises(ValueError):models.require_model('sama-8b-shaheen-v6')
+        self.assertTrue(models.require_model('sama-8b-shaheen-v6',allow_experimental_test=True).is_dir())
+
+    def test_evaluation_reports_different_tasks_and_completed_state_truthfully(self):
+        system=self.client.get('/api/system').json
+        self.assertTrue(system['fine_tuned'])
+        scores=system['evaluation']['classification'];v6=next(r for r in scores if r['id']=='v6')
+        self.assertEqual((v6['category_correct'],v6['videos']),(6,15))
+        self.assertFalse(v6['quality_approved'])
+        page=self.client.get('/model-evaluation/overview')
+        self.assertEqual(page.status_code,200)
+        self.assertIn(b'not 20-category classification',page.data)
+        self.assertIn(b'not independent deployment accuracy',page.data)
+
+    def test_per_video_shoulder_check_validates_and_owns_results(self):
+        from store import DATA
+        analysis='AN-001-004'
+        page='/analyses/'+analysis+'/shoulder'
+        api='/api'+page
+        self.assertEqual(self.client.get(page).status_code,200)
+        self.assertEqual(self.post(api,dict(edge=[])).status_code,422)
+        calibration=dict(side='left',direction='up',edge=[[.3,.1],[.5,.9]],outer=[[0,.1],[.1,.9]])
+        invalid=dict(calibration,side='right')
+        self.assertEqual(self.post(api,invalid).status_code,422)
+        response=self.post(api,calibration)
+        self.assertEqual(response.status_code,202)
+        job=response.json['job_id']
+        self.addCleanup(self.remove_shoulder_job,job)
+        self.assertEqual(self.post(api,calibration).status_code,409)
+        result=dict(state='shoulder_occupancy',incursions=[dict(actor=4,first=12,last=24)],passes=[],aligned=3,samples=3,fps=30,images=[12])
+        with db() as connection:
+            connection.execute("UPDATE jobs SET status='completed',result=? WHERE id=?",(json.dumps(result),job))
+        folder=DATA/'jobs'/job
+        folder.mkdir(exist_ok=True)
+        (folder/'evidence-12.jpg').write_bytes(b'frame')
+        self.assertIn(b'Shoulder occupancy observed',self.client.get(page).data)
+        frame=f'{page}/{job}/frame/12'
+        with self.client.get(frame) as response:self.assertEqual(response.data,b'frame')
+        self.assertEqual(self.client.get(f'{page}/{job}/frame/13').status_code,404)
+        with self.client.session_transaction() as user_session:user_session['user_id']=999999
+        self.assertEqual(self.client.get(frame).status_code,404)
+        self.assertEqual(self.client.get(page).status_code,404)
+
+    def test_region_evidence_is_scoped_to_the_saved_job_region_and_event(self):
+        analysis='AN-001-004'
+        page='/analyses/'+analysis+'/shoulder'
+        api='/api'+page
+        edge=dict(name='Ramp',kind='shoulder',side='left',direction='up',edge=[[.3,0],[.4,1]],outer=[[0,0],[.1,1]])
+        self.assertEqual(self.post(api,dict(regions=[edge,edge])).status_code,422)
+        island=dict(edge,name='Hatching',kind='island')
+        response=self.post(api,dict(regions=[edge,island]))
+        self.assertEqual(response.status_code,202)
+        job=response.json['job_id']
+        self.addCleanup(self.remove_shoulder_job,job)
+        folder=DATA/'jobs'/job;folder.mkdir(exist_ok=True)
+        arr=[dict(name='Ramp',kind='shoulder',state='no_pass_observed',incursions=[],examples=[dict(images=[12])]),
+             dict(name='Hatching',kind='island',state='island_occupancy',incursions=[{}],examples=[dict(actor=3,first=6,last=18,images=[12])])]
+        result=dict(state='no_pass_observed',passes=[],incursions=[],islands=[{}],regions=arr,fps=30,samples=4,aligned=4,images=[12])
+        with db() as connection:connection.execute("UPDATE jobs SET status='completed',result=? WHERE id=?",(json.dumps(result),job))
+        for i in (0,1):
+            f=folder/f'region-{i}-event-0-frame-12.jpg';f.write_bytes(bytes([i]));self.addCleanup(f.unlink)
+            with self.client.get(f'{page}/{job}/region/{i}/event/0/frame/12') as got:self.assertEqual(got.data,bytes([i]))
+        self.assertIn(b'Painted island occupied',self.client.get(page).data)
+        arr[1]['examples'][0]['evidence']=12
+        with db() as connection:connection.execute("UPDATE jobs SET result=? WHERE id=?",(json.dumps(result),job))
+        selector=dict(job_id=job,region=1,event=0)
+        call=lambda seq,**extra:self.post('/api/analyses/'+analysis+'/chat',dict(question='Which road user moves?',shoulder_sequence=seq,**extra))
+        self.assertEqual(call(dict(selector,event=2)).status_code,422)
+        self.assertEqual(call(dict(selector,region=0)).status_code,422)
+        self.assertEqual(call(dict(selector,job_id='different-job')).status_code,422)
+        self.assertEqual(call(selector,answer_mode='supplied_reference').status_code,422)
+        scoped=call(selector)
+        self.assertEqual(scoped.status_code,202)
+        chat_id=scoped.json['job_id']
+        with db() as connection:
+            saved=json.loads(connection.execute('SELECT payload FROM jobs WHERE id=?',(chat_id,)).fetchone()[0])
+            self.assertEqual(saved['visual_window'],dict(first=6,last=18,key_frame=12,region=1,event=0,job_id=job,source='shoulder_geometry'))
+            self.assertIsNone(saved.get('detection_id'));self.assertIsNone(saved.get('object_id'))
+            connection.execute('DELETE FROM jobs WHERE id=?',(chat_id,))
+            connection.execute('DELETE FROM messages WHERE id=(SELECT MAX(id) FROM messages WHERE analysis_id=? AND content=?)',(analysis,'Which road user moves?'))
+        self.assertEqual(self.client.get(f'{page}/{job}/region/1/event/1/frame/12').status_code,404)
+        self.assertEqual(self.client.get(f'{page}/{job}/region/1/event/0/frame/13').status_code,404)
+        with self.client.session_transaction() as sess:sess['user_id']=999999
+        self.assertEqual(self.client.get(f'{page}/{job}/region/1/event/0/frame/12').status_code,404)
+
+    def remove_shoulder_job(self,job):
+        from store import DATA
+        with db() as connection:connection.execute('DELETE FROM jobs WHERE id=?',(job,))
+        folder=DATA/'jobs'/job
+        if (folder/'evidence-12.jpg').exists():(folder/'evidence-12.jpg').unlink()
+        if folder.exists():folder.rmdir()
+
+    def test_shoulder_comparison_is_published_after_scoring(self):
+        from project_metrics import evaluation_summary
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);report=root/'SDP-sama/shoulder_multiturn_8b_v1';report.mkdir(parents=True)
+            (report/'report.html').write_text('Shoulder review')
+            url='/model-evaluation/shoulder-multiturn/report.html'
+            with patch('app.SDP',root),patch('app.evaluation_summary',lambda:evaluation_summary(root)):
+                self.assertEqual(self.client.get(url).status_code,404)
+                self.assertNotIn(b'id="shoulder-multiturn"',self.client.get('/model-evaluation/overview').data)
+                counts=dict(total=6,direct=4,dialogue=5,normal=3,direct_accusations=0,dialogue_accusations=1)
+                scores={m:{s:counts for s in ('reserve','regression')} for m in ('parent','candidate')}
+                (report/'results.json').write_text(json.dumps(dict(completed=True,gate_passed=False,scores=scores)))
+                self.assertIn(b'4/6',self.client.get('/model-evaluation/overview').data)
+                with self.client.get(url) as response:self.assertEqual(response.data,b'Shoulder review')
+                paired=root/'SDP-sama/shoulder_camera_pairs_8b_v2';paired.mkdir()
+                paired_url='/model-evaluation/camera-paired-shoulders/report.html'
+                self.assertEqual(self.client.get(paired_url).status_code,404)
+                (paired/'report.html').write_text('Paired views')
+                reserved=dict(direct_shoulder=1,dialogue_shoulder=2,shoulders=2,ordinary=2,direct_accusations=0,dialogue_accusations=0)
+                (paired/'results.json').write_text(json.dumps(dict(completed=True,gate_passed=False,
+                    scores={m:dict(reserved=reserved) for m in ('parent','candidate')})))
+                self.assertIn(paired_url.encode(),self.client.get('/model-evaluation/overview').data)
+                with self.client.get(paired_url) as response:self.assertEqual(response.data,b'Paired views')
+                edge=root/'SDP-sama/road_edge_localization_8b_v1';edge.mkdir()
+                edge_url='/model-evaluation/road-edge-localization/report.html'
+                self.assertEqual(self.client.get(edge_url).status_code,404)
+                (edge/'report.html').write_text('Road-edge evidence')
+                score=dict(correct=2,total=4)
+                (edge/'results.json').write_text(json.dumps(dict(completed=True,scores=dict(candidate=dict(zoom=dict(middle=score,incursion=score))))))
+                self.assertIn(edge_url.encode(),self.client.get('/model-evaluation/overview').data)
+                with self.client.get(edge_url) as response:self.assertEqual(response.data,b'Road-edge evidence')
+                with self.client.session_transaction() as user_session:user_session['user_id']=999999
+                self.assertEqual(self.client.get(url).status_code,403)
+                self.assertEqual(self.client.get(paired_url).status_code,403)
+                self.assertEqual(self.client.get(edge_url).status_code,403)
+                self.assertNotIn(edge_url.encode(),self.client.get('/model-evaluation/overview').data)
+                self.assertNotIn(url.encode(),self.client.get('/model-evaluation/overview').data)
+
+    def test_all_example_report_is_owned_and_only_review_files_are_exposed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);report=root/'SDP-sama/all_examples_8b_v8';report.mkdir(parents=True)
+            (report/'report.html').write_text('All fixed-model answers')
+            (report/'predictions.csv').write_text('video_id,variant\n1.1,v6\n')
+            (report/'filter.js').write_text('document.querySelector("#search");')
+            with patch('app.SDP',root):
+                with self.client.get('/model-evaluation/all-examples-v6-v8/report.html') as response:
+                    self.assertEqual(response.status_code,200);self.assertIn(b'fixed-model',response.data)
+                with self.client.get('/model-evaluation/all-examples-v6-v8/predictions.csv') as response:
+                    self.assertEqual(response.status_code,200);self.assertIn('attachment',response.headers['Content-Disposition'])
+                with self.client.get('/model-evaluation/all-examples-v6-v8/filter.js') as response:
+                    self.assertEqual(response.status_code,200);self.assertIn('javascript',response.content_type)
+                self.assertEqual(self.client.get('/model-evaluation/all-examples-v6-v8/references.json').status_code,404)
+                with self.client.session_transaction() as session:session['user_id']=2
+                self.assertEqual(self.client.get('/model-evaluation/all-examples-v6-v8/report.html').status_code,403)
+
+    def test_all_example_summary_retains_split_metrics_and_holdout_disclosure(self):
+        from project_metrics import evaluation_summary
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);report=root/'SDP-sama/all_examples_8b_v8';report.mkdir(parents=True)
+            value=dict(technical_checks_passed=True,metrics={'train':{'v8':{'category_correct':30,'videos':122}}},
+                       heldout_disclosure='Reserved development audit consumed; no checkpoint selection.',
+                       fresh_model_replies=1560,reused_model_replies=150,production_approved=False)
+            (report/'summary.json').write_text(json.dumps(value))
+            self.assertEqual(evaluation_summary(root)['all_examples'],value)
+            from project_metrics import evaluation_summary as current_summary
+            full=current_summary()
+            metric=dict(category_correct=1,videos=15,normal_category_false_positives=1,normal_videos=2,
+                        direct_exact_category_matches=0,generic_exact_category_matches=1,followup_exact_category_matches=0)
+            rendered=dict(value,metrics={s:{v:dict(metric) for v in ['v6','v8']}
+                for s in ['train','validation','test','development','all_pooled']},
+                normal_answer_text_review=dict(replies=66,false_claims={'v6':{'direct':11},'v8':{'direct':11}}))
+            full['all_examples']=rendered
+            with patch('app.evaluation_summary',return_value=full):
+                response=self.client.get('/model-evaluation/overview')
+                self.assertEqual(response.status_code,200)
+                self.assertIn(b'id="all-examples"',response.data)
+                self.assertIn(b'not human adjudication',response.data)
+            value['technical_checks_passed']=False;(report/'summary.json').write_text(json.dumps(value))
+            self.assertIsNone(evaluation_summary(root)['all_examples'])
+
+    def test_v8_failure_is_reported_without_exposing_the_adapter_for_inference(self):
+        system=self.client.get('/api/system').json
+        value=next(r for r in system['evaluation']['classification'] if r['id']=='v8')
+        self.assertEqual((value['category_correct'],value['videos'],value['normal_false_positives']),(4,15,2))
+        self.assertTrue(value['rejected']);self.assertFalse(value['quality_approved'])
+        self.assertEqual(system['evaluation']['v8']['optimizer_updates'],122)
+        self.assertFalse(system['evaluation']['v8']['deployed'])
+        self.assertNotIn('sama-8b-shaheen-v8',[r['id'] for r in system['models']])
+        page=self.client.get('/model-evaluation/overview')
+        self.assertIn(b'V8 training outcome',page.data);self.assertIn(b'not deployed',page.data)
+
+    def test_v8_raw_report_is_owned_and_only_html_is_exposed(self):
+        with self.client.get('/model-evaluation/sama-8b-shaheen-v8/evaluation.html') as response:
+            self.assertEqual(response.status_code,200)
+        self.assertEqual(self.client.get('/model-evaluation/sama-8b-shaheen-v8/evaluation.json').status_code,404)
+        with self.client.session_transaction() as saved:saved['user_id']=999999
+        self.assertEqual(self.client.get('/model-evaluation/sama-8b-shaheen-v8/evaluation.html').status_code,403)
+
+    def test_v4_release_has_independent_identity_and_requires_runtime_and_quality_gates(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);base=root/'.checkpoints/SAMA_8B';base.mkdir(parents=True)
+            (base/'weights.bin').write_bytes(b'base');(base/'sdp_runtime.json').write_text('{}')
+            (base/'weights_manifest.json').write_text(json.dumps(dict(revision='pinned',files=[dict(filename='weights.bin',size=4)])))
+            (base/'runtime_tested.json').write_text(json.dumps(dict(passed=True,revision='pinned')))
+            releases={}
+            for version in ['v3','v4']:
+                directory=root/version;directory.mkdir();(directory/'adapter_config.json').write_text('{}')
+                weights=directory/'adapter_model.safetensors';weights.write_bytes(version.encode())
+                releases[version]=dict(passed=False,technical_checks_passed=True,quality_review_passed=False,
+                    runtime_smoke_passed=version=='v3',revision='pinned',adapter=str(directory),
+                    adapter_sha256=hashlib.sha256(weights.read_bytes()).hexdigest())
+            current=root/'SDP-sama/current_8b_adapter_release.json';current.parent.mkdir(parents=True);current.write_text(json.dumps(releases['v3']))
+            candidate=root/'SDP-sama/multiturn_8b_v4/adapter_release.json';candidate.parent.mkdir();candidate.write_text(json.dumps(releases['v4']))
+            with patch.object(models,'SDP',root):
+                self.assertTrue(models.model_status('sama-8b-shaheen')['testable'])
+                self.assertFalse(models.model_status('sama-8b-shaheen-v4')['testable'])
+                candidate.write_text(json.dumps(releases['v4']|dict(runtime_smoke_passed=True,evaluation_scope='development_validation')))
+                self.assertTrue(models.model_status('sama-8b-shaheen-v4')['testable'])
+                self.assertFalse(models.model_status('sama-8b-shaheen-v4')['ready'])
+                with self.assertRaises(ValueError):models.require_model('sama-8b-shaheen-v4')
+                self.assertEqual(models.adapter_release()['adapter_sha256'],releases['v3']['adapter_sha256'])
+                (root/'v4/adapter_model.safetensors').write_bytes(b'changed')
+                self.assertFalse(models.model_status('sama-8b-shaheen-v4')['testable'])
+                self.assertTrue(models.model_status('sama-8b-shaheen')['testable'])
+
+    def test_v4_evaluation_is_owner_only_and_serves_only_report_assets(self):
+        import app as application
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);report=root/'SDP-sama/multiturn_8b_v4';report.mkdir(parents=True)
+            (report/'evaluation.html').write_text('Development validation only.')
+            with patch.object(application,'SDP',root):
+                response=self.client.get('/model-evaluation/sama-8b-shaheen-v4/evaluation.html')
+                self.assertEqual(response.status_code,200);response.close()
+                self.assertEqual(self.client.get('/model-evaluation/sama-8b-shaheen-v4/adapter_release.json').status_code,404)
+                with self.client.session_transaction() as state:state['user_id']=999999
+                self.assertEqual(self.client.get('/model-evaluation/sama-8b-shaheen-v4/evaluation.html').status_code,403)
+
+    def test_experimental_category_suggestion_is_distinct_from_a_reviewed_event(self):
+        with db() as connection:
+            row=connection.execute("SELECT record FROM analyses WHERE id='AN-001-004'").fetchone()
+            record=json.loads(row['record']);record['model_suggestion']=dict(class_id='SDP-01',name_en='Sudden vehicle swerving',
+                source='experimental_model',suggested_finding='potential',confidence=None,review_confirmed=False,event_interval_available=False)
+            connection.execute("UPDATE analyses SET record=? WHERE id='AN-001-004'",(json.dumps(record),))
+        analysis=self.client.get('/api/analyses/AN-001-004').json
+        self.assertTrue(analysis['class_predictions_available'])
+        self.assertEqual(analysis['model_suggestion']['class_id'],'SDP-01')
+        self.assertEqual(analysis['finding'],'unclassified')
+        self.assertEqual(analysis['detections'],[])
+        self.assertFalse(analysis['model_confidence_available'])
+
+    def test_evaluation_report_is_owned_and_filename_allowlisted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);folder=root/'SDP-sama/multiturn_8b_v3';folder.mkdir(parents=True)
+            (folder/'evaluation.html').write_text('<p>QA evaluation</p>')
+            with patch('app.SDP',root):
+                response=self.client.get('/model-evaluation/sama-8b-shaheen/evaluation.html')
+                self.assertEqual(response.status_code,200);response.close()
+                self.assertEqual(self.client.get('/model-evaluation/sama-8b-shaheen/private.json').status_code,404)
+                with self.client.session_transaction() as user_session:user_session['user_id']=999999
+                self.assertEqual(self.client.get('/model-evaluation/sama-8b-shaheen/evaluation.html').status_code,403)
+
+    def test_imported_reference_labels_are_not_promoted_to_detections(self):
+        dashboard = self.client.get('/api/dashboard').json
+        self.assertEqual(dashboard['total_completed'], 171)
+        self.assertEqual(dashboard['unclassified'], 171)
+        self.assertIsNone(dashboard['potential_events'])
+        self.assertIsNone(dashboard['no_violations'])
+        result = self.client.get('/api/analyses/AN-001-002').json
+        self.assertEqual(result['detections'], [])
+        self.assertFalse(result['class_predictions_available'])
+        self.assertFalse(result['model_confidence_available'])
+        self.assertTrue(result['has_masks'])
+        rule = self.client.get('/api/rules/SDP-01').json
+        self.assertIsNone(rule['fine'])
+        self.assertIsNone(rule['verified_at'])
+
+    def test_auth_csrf_and_cross_user_media_access(self):
+        anonymous = app.test_client()
+        self.assertEqual(anonymous.get('/api/dashboard').status_code, 401)
+        self.assertEqual(self.client.post('/api/logout').status_code, 403)
+        token = anonymous.get('/api/session').json['csrf']
+        email = 'reviewer-'+os.urandom(4).hex()+'@example.test'
+        headers={'X-CSRF-Token':token}
+        result = anonymous.post('/api/register', json=dict(name='Another Reviewer',email=email,
+            password='AnotherSafe2026!',confirm='AnotherSafe2026!',role='Administrator'),headers=headers)
+        self.assertEqual(result.status_code, 201)
+        login = anonymous.post('/api/login',json=dict(email=email,password='AnotherSafe2026!'),headers=headers)
+        self.assertEqual(login.json['user']['role'],'Reviewer')
+        self.assertEqual(anonymous.get('/api/analyses/AN-001-002').status_code,404)
+        self.assertEqual(anonymous.get('/media/AN-001-002/source').status_code,404)
+        self.assertEqual(anonymous.get('/api/dashboard').json['total_completed'],0)
+        self.assertEqual(anonymous.get('/api/dashboard').json['no_violations'],0)
+
+    def test_search_filters_dates_and_completed_choices(self):
+        response=self.client.get('/api/analyses',query_string=dict(q='1. 2.mp4',status='completed'))
+        self.assertIn('AN-001-002',[r['id'] for r in response.json['items']])
+        exact=self.client.get('/api/analyses',query_string=dict(q='AN-001-002',status='completed'))
+        self.assertEqual(exact.json['total'],1)
+        self.assertEqual(self.client.get('/api/analyses?start=2026-11-28&end=2026-11-27').status_code,400)
+        self.assertEqual(len(self.client.get('/api/completed').json['items']),171)
+        self.assertFalse(self.client.get('/api/analyses?page=2').json['items'][0]['id']==self.client.get('/api/analyses').json['items'][0]['id'])
+
+    def test_review_provenance_penalty_retrieval_and_report_snapshot(self):
+        response=self.post('/api/analyses/AN-001-002/review',dict(finding='potential',class_id='SDP-01',
+            explanation='A reviewer observed a change of direction.',start_time=1,end_time=2,object_id=0,confidence=.99))
+        self.assertEqual(response.status_code,200)
+        analysis=self.client.get('/api/analyses/AN-001-002').json
+        event=analysis['detections'][0]
+        self.assertEqual(event['source'],'reviewer')
+        self.assertIsNone(event['confidence'])
+        self.assertEqual(self.client.get('/api/dashboard').json['potential_events'],1)
+        reply=self.post('/api/analyses/AN-001-002/chat',dict(question='What is the penalty?',detection_id=event['id']))
+        self.assertEqual(reply.status_code,200)
+        self.assertIn('Fine (AED): Not listed',reply.json['answer'])
+        self.assertNotIn('job_id',reply.json)
+        report=self.post('/api/reports',dict(analysis_id=analysis['id'],options=dict(visual=False,explanation=False,regulations=True)))
+        self.assertEqual(report.status_code,201,report.json)
+        report_id=report.json['id']
+        download=self.client.get('/reports/'+report_id+'.pdf')
+        self.assertTrue(download.data.startswith(b'%PDF'))
+        pdf=Path(WORKSPACE.name)/'download.pdf';pdf.write_bytes(download.data)
+        text=subprocess.check_output(['pdftotext',str(pdf),'-'],text=True)
+        self.assertIn('SHAHEEN',text)
+        self.assertIn('Not listed',text)
+        self.assertNotIn('A reviewer observed a change of direction.',text)
+        self.assertIn('authorized human review',' '.join(text.split()))
+        download.close()
+        self.assertEqual(self.client.get('/api/reports').json['stats']['total'],1)
+        self.assertEqual(self.client.get('/report-preview/'+report_id).status_code,200)
+        self.post('/api/analyses/AN-001-002/review',dict(finding='none'))
+        snapshot=self.client.get('/api/reports/'+report_id).json
+        self.assertEqual(snapshot['analysis']['finding'],'potential')
+
+    def test_recovery_token_not_disclosed_and_only_usable_once(self):
+        with db() as connection:
+            original=connection.execute('SELECT password_hash FROM users WHERE id=1').fetchone()[0]
+        before=set((DATA/'outbox').glob('*.eml'))
+        try:
+            known=self.post('/api/recover',dict(email='demo@cctvgpt.local'))
+            unknown=self.post('/api/recover',dict(email='missing@example.test'))
+            self.assertEqual(known.json,unknown.json)
+            message=email.message_from_bytes((set((DATA/'outbox').glob('*.eml'))-before).pop().read_bytes(),policy=email.policy.default)
+            token=re.search(r'token=([\w-]+)',message.get_content()).group(1)
+            self.assertNotIn(token,known.get_data(as_text=True))
+            payload=dict(token=token,password='NewPassword2026!',confirm='NewPassword2026!')
+            self.assertEqual(self.post('/api/reset',payload).status_code,200)
+            self.assertEqual(self.post('/api/reset',payload).status_code,400)
+        finally:
+            with db() as connection: connection.execute('UPDATE users SET password_hash=? WHERE id=1',(original,))
+
+    def test_video_range_and_preview_deduplication(self):
+        response=self.client.get('/media/AN-001-002/overlay',headers={'Range':'bytes=0-99'})
+        self.assertEqual(response.status_code,206)
+        self.assertEqual(len(response.data),100)
+        response.close()
+        flags=dict(masks=True,boxes=True,ids=True)
+        first=self.post('/api/analyses/AN-001-002/preview',flags)
+        second=self.post('/api/analyses/AN-001-002/preview',flags)
+        self.assertEqual(first.status_code,202)
+        self.assertEqual(first.json['job_id'],second.json['job_id'])
+
+
+if __name__=='__main__':
+    unittest.main()

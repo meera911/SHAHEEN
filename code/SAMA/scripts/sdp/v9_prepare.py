@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""CPU-only preparation and validation for SAMA-8B V9. Writes multiturn_8b_v9/design.json."""
+import collections
+import json
+import sys
+
+import v9_common as v9
+
+
+def main():
+    cat = v9.catalog()
+    records = v9.videos()
+    problems, notes = [], []
+    splits = collections.Counter(r['split'] for r in records)
+    if dict(splits) != {'train': 122, 'validation': 15, 'development': 20, 'test': 14}:
+        problems.append(f'Unexpected split sizes: {dict(splits)}')
+
+    # 1. Conversations follow the supplied five-turn structure.
+    for r in records:
+        c = r['conversation']
+        if len(c) != 10 or any(m['role'] != ('user' if i % 2 == 0 else 'assistant') or not m['content'] for i, m in enumerate(c)):
+            problems.append(f"{r['video_id']}: conversation is not 5 complete turns")
+            continue
+        expected_penalty = v9.PENALTY_NEUTRAL if cat[r['class_id']]['normal'] else v9.PENALTY
+        if [c[0]['content'], c[2]['content'], c[4]['content'], c[8]['content']] != [v9.SCENE, v9.ACTOR, v9.VIOLATION, expected_penalty]:
+            problems.append(f"{r['video_id']}: unexpected standard question wording")
+
+    # 2. Cached V3 visual tokens belong to the same video and question text.
+    for r in records:
+        for t in range(4):
+            path = v9.v3_feature_path(r, t)
+            if not path.exists():
+                problems.append(f"{r['video_id']}: missing cached feature turn {t}")
+            elif not v9.check_feature(v9.feature_metadata(path), r, r['conversation'][2 * t]['content']):
+                problems.append(f"{r['video_id']}: cached feature turn {t} does not match question/source/recipe")
+
+    # 3. Supplied penalty answers agree with the catalog.
+    penalty_mismatch = []
+    for r in records:
+        question, answer = r['conversation'][8]['content'], r['conversation'][9]['content']
+        reference = v9.catalog_answer(question, cat[r['class_id']])
+        if answer != reference:
+            penalty_mismatch.append(dict(video_id=r['video_id'], class_id=r['class_id'], supplied=answer, catalog=reference))
+    if penalty_mismatch:
+        notes.append(f'{len(penalty_mismatch)} supplied penalty answers differ in wording or values from the catalog template')
+
+    # 4. Scoring rules reproduce the supplied ground truth.
+    mapping_errors = [dict(video_id=r['video_id'], class_id=r['class_id'], answer=r['conversation'][5]['content'],
+                           mapped=v9.map_category(r['conversation'][5]['content']))
+                      for r in records if v9.map_category(r['conversation'][5]['content']) != r['class_id']]
+    amount_errors = []
+    for r in records:
+        e, got = cat[r['class_id']], v9.amounts(r['conversation'][9]['content'])
+        want = dict(fine=0 if e['normal'] else e['fine'], points=0 if e['normal'] else (e['points'] or 0))
+        if got != want:
+            amount_errors.append(dict(video_id=r['video_id'], answer=r['conversation'][9]['content'], parsed=got, expected=want))
+    for key, entry in cat.items():
+        for question in v9.CATALOG_QUESTIONS:
+            answer = v9.catalog_answer(question, entry)
+            got = v9.amounts(answer)
+            if question in (v9.PENALTY, v9.PENALTY_NEUTRAL, v9.FINE) and got['fine'] != (0 if entry['normal'] else entry['fine']):
+                amount_errors.append(dict(template=key, question=question, answer=answer, parsed=got))
+    canon = v9.canonical_violation_answers(records)
+    for key, answer in canon.items():
+        if v9.map_category(answer) != key:
+            mapping_errors.append(dict(canonical=key, answer=answer, mapped=v9.map_category(answer)))
+
+    # 5. New visual tokens needed: catalog questions for every available video.
+    needed = [(r['video_id'], q) for r in records for q in v9.CATALOG_QUESTIONS if not v9.feature_source(r, q).exists()]
+
+    design = dict(
+        name='SAMA-8B V9 multi-turn violation dialogue', recipe=v9.RECIPE, seed=20261202, balance_power=0.5,
+        probabilities=dict(violation_in_dialogue=.5, history_swap=.5, scene=.5, actor=.35, detail=.25, catalog_counterfactual=.3),
+        epochs=4, accumulation=8, learning_rate=1e-4, warmup_updates=10, min_lr_ratio=.1, weight_decay=.01, max_grad_norm=1.,
+        lora=dict(r=8, alpha=16, dropout=.05, targets=v9.LORA_TARGETS),
+        initialization=dict(adapter=str(v9.V6_ADAPTER), sha256=v9.sha256_file(v9.V6_ADAPTER / 'adapter_model.safetensors')),
+        inputs=dict(annotations=v9.sha256_file(v9.ANNOTATIONS), catalog=v9.sha256_file(v9.CATALOG_XLSX),
+                    **{f'split_{s}': v9.sha256_file(v9.GROUND / f'{s}.jsonl') for s in v9.SPLITS}),
+        splits={s: sorted((r['video_id'] for r in records if r['split'] == s), key=lambda x: [int(p) for p in x.split('.')])
+                for s in v9.SPLITS},
+        evaluation=dict(development=['validation', 'development'], reserved_test='test', turns=v9.EVAL_TURNS,
+                        history='each answer generated by the evaluated model; no supplied answers, IDs or timing',
+                        also=['direct violation question without history', 'constrained category ID']),
+        catalog_questions=v9.CATALOG_QUESTIONS, feature_jobs=len(needed),
+    )
+    plan = v9.epoch_plan(design, records, cat, 0)
+    summary = dict(
+        problems=problems, notes=notes, penalty_wording_differences=penalty_mismatch[:12],
+        penalty_wording_difference_count=len(penalty_mismatch), mapping_errors=mapping_errors, amount_errors=amount_errors,
+        split_sizes=dict(splits),
+        train_class_counts=dict(sorted(collections.Counter(r['class_id'] for r in records if r['split'] == 'train').items())),
+        epoch0_tasks=dict(collections.Counter(e['task'] for e in plan)), epoch0_examples=len(plan),
+        epoch0_category_draws=dict(sorted(collections.Counter(e['answer'] for e in plan if e['task'] == 'category_id').items())),
+        new_feature_files=len(needed), new_feature_videos=len({v for v, _ in needed}),
+    )
+    v9.save_json(v9.OUT / 'prepare_summary.json', summary)
+    print(json.dumps({k: v for k, v in summary.items() if k != 'penalty_wording_differences'}, indent=1, ensure_ascii=False)[:6000])
+    if problems or mapping_errors or amount_errors:
+        print('\nPREPARATION FAILED: fix the issues above before any GPU stage.')
+        sys.exit(1)
+    design_path = v9.OUT / 'design.json'
+    if design_path.exists() and json.loads(design_path.read_text()) != design:
+        print('\nA different design.json already exists; refusing to overwrite. Remove it deliberately to change the design.')
+        sys.exit(1)
+    v9.save_json(design_path, design)
+    print('\nOK: design written to', design_path)
+
+
+if __name__ == '__main__':
+    main()

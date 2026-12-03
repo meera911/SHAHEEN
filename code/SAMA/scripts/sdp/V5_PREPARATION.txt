@@ -1,0 +1,66 @@
+SHAHEEN / SAMA-8B V5 preparation
+
+This version fixes source/question coverage and adds explicit reviewed targets
+for the four questions used by the interface. It does not approve an adapter.
+
+Review workflow
+1. Open http://127.0.0.1:8787/#/training-review?dialogue=pending
+2. Open a clip, watch the relevant footage and record its normal/event review.
+   For an event, mark source start/end/key frames, select the actor track, and
+   confirm visible evidence. Report-only or unknown support is excluded from
+   visual-only V5 training.
+3. Expand "Review conversation answers". Enter short scene, actor, assessment
+   and evidence answers, including ordinary driving or uncertainty as needed.
+   Check the footage-confirmation box and save.
+4. After changing the underlying finding/event, recheck and resave the answers.
+   The interface retains draft text across a review refresh; it never checks the
+   confirmation box automatically or copies AI notes into reviewed answers.
+
+Normal and visible-event examples are required in BOTH the existing training
+and validation groups. Four reviewed sources (one of each kind in each split)
+only unlock a tiny technical pilot; they do not establish model reliability.
+Prefer a diverse 30–50-source first reviewed pilot and expand independent normal
+and event evaluation before drawing accuracy conclusions. Historical test and
+development clips are excluded from this review/export workflow.
+
+Preparation (CPU only; no fans or GPU settings changed):
+  /home/basit/Downloads/SDP/.envs/cctvgpt/bin/python \
+    /home/basit/Downloads/SDP/SAMA/scripts/sdp/prepare_8b_v5.py --require-ready
+
+Output:
+  /home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v5/
+  data_summary.json       readiness reasons and input fingerprints
+  review_checklist.json   137 source-deduplicated review candidates
+  train.jsonl            reviewed training examples only
+  validation.jsonl       reviewed validation examples only
+  context_required.jsonl excluded report/unknown visual support
+  planned_schedule.jsonl created only when readiness checks pass
+  coverage_control.json  CPU control on historical provisional v4 pool sizes
+
+The default reviewed V5 plan uses one category and three natural-language
+examples per optimizer update. It covers every explicit source/question pair
+before checkpoint selection; evaluation timing scales with dataset size. The
+v4-control schedule retains three category slots and one natural-language slot.
+Both are deterministic and prevent repeated samples hiding missing tasks.
+
+No v4 files, supplied annotations, current adapter releases, or existing model
+outputs are rewritten. Feature caches must be rebuilt for V5 questions and
+source identities. No generated-history targets or automatic temporal localizer
+are claimed. After reviews exist, the V5 pilot entry point checks source hashes,
+split assignments and complete task coverage before any model loading:
+  /home/basit/Downloads/SDP/.envs/sama/bin/python \
+    /home/basit/Downloads/SDP/SAMA/scripts/sdp/finetune_8b_v5.py --stage check
+
+The existing guarded run_8b_finetuning.py controller accepts --v5 and runs cache
+and training as separate exited processes. Start it using the existing limited
+training service and fan watcher, never as an unguarded second GPU process.
+Training is still a research pilot: checkpoints use reviewed-answer token loss,
+and generated validation conversations are saved for manual factual grading.
+Reference assistant answers are removed before free-running generation. No V5
+adapter is registered in SHAHEEN or approved automatically. GPU execution has
+not been validated on the empty reviewed dataset; CPU readiness tests pass.
+
+GPU work must retain physical GPU 1 only, 200 W, 75 C thermal stop, two CPU
+threads and the existing 14 GiB/no-swap limits. Require fan targets 100% before
+GPU work, restore automatic mode afterward, and fully exit one GPU process
+before loading the next. Do not launch a second model on GPU 0.
