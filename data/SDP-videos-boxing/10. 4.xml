@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <job>
+      <id>4541933</id>
+      <size>154</size>
+      <mode>interpolation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-10-03 23:31:11.936989+00:00</created>
+      <updated>2026-10-03 23:39:57.402498+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>153</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>4539168</id>
+          <start>0</start>
+          <stop>153</stop>
+          <url>https://app.cvat.ai/api/jobs/4541933/dataset/export/api/jobs/4541933</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>soghahalkaabi</username>
+        <email>soghahalkaabi@gmail.com</email>
+      </owner>
+      <assignee></assignee>
+      <labels>
+        <label>
+          <name>vehicle</name>
+          <color>#3df53d</color>
+          <type>any</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>crossroads triangle</name>
+          <color>#fa3253</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+      </labels>
+    </job>
+    <dumped>2026-10-03 23:40:22.388457+00:00</dumped>
+    <original_size>
+      <width>1920</width>
+      <height>1080</height>
+    </original_size>
+  </meta>
+  <track id="0" label="crossroads triangle" source="manual">
+    <polygon frame="0" keyframe="1" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="1" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="2" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="3" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="4" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="5" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="6" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="7" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="8" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="9" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="10" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="11" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="12" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="13" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="14" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="15" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="16" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="17" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="18" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="19" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="20" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="21" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="22" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="23" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="24" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="25" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="26" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="27" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="28" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="29" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="30" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="31" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="32" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="33" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="34" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="35" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="36" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="37" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="38" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="39" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="40" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="41" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="42" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="43" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="44" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="45" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="46" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="47" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="48" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="49" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="50" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="51" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="52" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="53" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="54" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="55" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="56" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="57" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="58" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="59" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="60" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="61" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="62" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="63" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="64" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="65" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="66" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="67" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="68" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="69" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="70" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="71" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="72" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="73" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="74" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="75" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="76" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="77" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="78" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="79" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="80" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="81" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="82" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="83" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="84" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="85" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="86" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="87" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="88" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="89" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="90" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="91" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="92" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="93" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="94" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="95" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="96" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="97" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="98" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="99" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="100" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="101" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="102" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="103" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="104" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="105" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="106" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="107" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="108" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="109" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="110" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="111" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="112" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="113" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="114" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="115" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="116" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="117" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="118" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="119" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="120" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="121" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="122" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="123" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="124" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="125" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="126" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="127" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="128" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="129" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="130" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="131" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="132" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="133" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="134" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="135" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="136" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="137" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="138" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="139" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="140" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="141" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="142" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="143" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="144" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="145" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="146" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="147" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="148" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="149" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="150" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="151" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="152" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+    <polygon frame="153" keyframe="0" outside="0" occluded="0" points="942.47,245.38;70.52,1075.25;1920.00,1075.25;1920.00,1071.62" z_order="0">
+    </polygon>
+  </track>
+  <track id="1" label="vehicle" source="semi-auto">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="334.68" ytl="164.03" xbr="659.61" ybr="495.97" z_order="0">
+    </box>
+    <box frame="1" keyframe="0" outside="0" occluded="0" xtl="336.72" ytl="164.03" xbr="661.66" ybr="495.97" z_order="0">
+    </box>
+    <box frame="2" keyframe="0" outside="0" occluded="0" xtl="338.77" ytl="164.03" xbr="663.70" ybr="495.97" z_order="0">
+    </box>
+    <box frame="3" keyframe="0" outside="0" occluded="0" xtl="340.81" ytl="164.03" xbr="665.75" ybr="495.97" z_order="0">
+    </box>
+    <box frame="4" keyframe="0" outside="0" occluded="0" xtl="342.86" ytl="164.03" xbr="667.79" ybr="495.97" z_order="0">
+    </box>
+    <box frame="5" keyframe="0" outside="0" occluded="0" xtl="344.90" ytl="164.03" xbr="669.84" ybr="495.97" z_order="0">
+    </box>
+    <box frame="6" keyframe="0" outside="0" occluded="0" xtl="346.95" ytl="164.03" xbr="671.88" ybr="495.97" z_order="0">
+    </box>
+    <box frame="7" keyframe="0" outside="0" occluded="0" xtl="348.99" ytl="164.03" xbr="673.93" ybr="495.97" z_order="0">
+    </box>
+    <box frame="8" keyframe="1" outside="0" occluded="0" xtl="351.04" ytl="164.03" xbr="675.97" ybr="495.97" z_order="0">
+    </box>
+    <box frame="9" keyframe="0" outside="0" occluded="0" xtl="353.64" ytl="165.07" xbr="678.57" ybr="497.01" z_order="0">
+    </box>
+    <box frame="10" keyframe="0" outside="0" occluded="0" xtl="356.23" ytl="166.10" xbr="681.17" ybr="498.05" z_order="0">
+    </box>
+    <box frame="11" keyframe="0" outside="0" occluded="0" xtl="358.83" ytl="167.14" xbr="683.77" ybr="499.09" z_order="0">
+    </box>
+    <box frame="12" keyframe="0" outside="0" occluded="0" xtl="361.43" ytl="168.18" xbr="686.36" ybr="500.13" z_order="0">
+    </box>
+    <box frame="13" keyframe="0" outside="0" occluded="0" xtl="364.03" ytl="169.22" xbr="688.96" ybr="501.17" z_order="0">
+    </box>
+    <box frame="14" keyframe="0" outside="0" occluded="0" xtl="366.62" ytl="170.26" xbr="691.56" ybr="502.21" z_order="0">
+    </box>
+    <box frame="15" keyframe="0" outside="0" occluded="0" xtl="369.22" ytl="171.30" xbr="694.16" ybr="503.25" z_order="0">
+    </box>
+    <box frame="16" keyframe="0" outside="0" occluded="0" xtl="371.82" ytl="172.34" xbr="696.75" ybr="504.29" z_order="0">
+    </box>
+    <box frame="17" keyframe="1" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="699.35" ybr="505.33" z_order="0">
+    </box>
+    <box frame="18" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="701.69" ybr="505.33" z_order="0">
+    </box>
+    <box frame="19" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="704.02" ybr="505.33" z_order="0">
+    </box>
+    <box frame="20" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="706.36" ybr="505.33" z_order="0">
+    </box>
+    <box frame="21" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="708.69" ybr="505.33" z_order="0">
+    </box>
+    <box frame="22" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="711.03" ybr="505.33" z_order="0">
+    </box>
+    <box frame="23" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="713.36" ybr="505.33" z_order="0">
+    </box>
+    <box frame="24" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="715.70" ybr="505.33" z_order="0">
+    </box>
+    <box frame="25" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="718.03" ybr="505.33" z_order="0">
+    </box>
+    <box frame="26" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="720.37" ybr="505.33" z_order="0">
+    </box>
+    <box frame="27" keyframe="1" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="722.70" ybr="505.33" z_order="0">
+    </box>
+    <box frame="28" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="727.38" ybr="505.33" z_order="0">
+    </box>
+    <box frame="29" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="732.06" ybr="505.33" z_order="0">
+    </box>
+    <box frame="30" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="736.74" ybr="505.33" z_order="0">
+    </box>
+    <box frame="31" keyframe="0" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="741.42" ybr="505.33" z_order="0">
+    </box>
+    <box frame="32" keyframe="1" outside="0" occluded="0" xtl="374.42" ytl="173.38" xbr="746.10" ybr="505.33" z_order="0">
+    </box>
+    <box frame="33" keyframe="0" outside="0" occluded="0" xtl="378.16" ytl="173.84" xbr="749.84" ybr="505.79" z_order="0">
+    </box>
+    <box frame="34" keyframe="0" outside="0" occluded="0" xtl="381.90" ytl="174.31" xbr="753.58" ybr="506.26" z_order="0">
+    </box>
+    <box frame="35" keyframe="0" outside="0" occluded="0" xtl="385.64" ytl="174.78" xbr="757.32" ybr="506.73" z_order="0">
+    </box>
+    <box frame="36" keyframe="0" outside="0" occluded="0" xtl="389.38" ytl="175.25" xbr="761.06" ybr="507.20" z_order="0">
+    </box>
+    <box frame="37" keyframe="1" outside="0" occluded="0" xtl="393.12" ytl="175.71" xbr="764.80" ybr="507.66" z_order="0">
+    </box>
+    <box frame="38" keyframe="1" outside="0" occluded="0" xtl="393.12" ytl="175.71" xbr="790.50" ybr="507.66" z_order="0">
+    </box>
+    <box frame="39" keyframe="1" outside="0" occluded="0" xtl="390.80" ytl="182.73" xbr="830.24" ybr="514.68" z_order="0">
+    </box>
+    <box frame="40" keyframe="1" outside="0" occluded="0" xtl="393.14" ytl="182.73" xbr="888.70" ybr="514.67" z_order="0">
+    </box>
+    <box frame="41" keyframe="1" outside="0" occluded="0" xtl="421.19" ytl="196.75" xbr="916.75" ybr="528.70" z_order="0">
+    </box>
+    <box frame="42" keyframe="1" outside="0" occluded="0" xtl="453.92" ytl="203.77" xbr="949.48" ybr="535.71" z_order="0">
+    </box>
+    <box frame="43" keyframe="0" outside="0" occluded="0" xtl="446.91" ytl="208.44" xbr="970.52" ybr="540.39" z_order="0">
+    </box>
+    <box frame="44" keyframe="1" outside="0" occluded="0" xtl="439.90" ytl="213.12" xbr="991.56" ybr="545.06" z_order="0">
+    </box>
+    <box frame="45" keyframe="1" outside="0" occluded="0" xtl="498.34" ytl="229.48" xbr="1050.00" ybr="561.43" z_order="0">
+    </box>
+    <box frame="46" keyframe="1" outside="0" occluded="0" xtl="482.00" ytl="229.48" xbr="1101.40" ybr="561.43" z_order="0">
+    </box>
+    <box frame="47" keyframe="0" outside="0" occluded="0" xtl="517.06" ytl="232.99" xbr="1136.46" ybr="564.93" z_order="0">
+    </box>
+    <box frame="48" keyframe="1" outside="0" occluded="0" xtl="552.13" ytl="236.49" xbr="1171.53" ybr="568.44" z_order="0">
+    </box>
+    <box frame="49" keyframe="0" outside="0" occluded="0" xtl="548.61" ytl="226.00" xbr="1198.41" ybr="575.45" z_order="0">
+    </box>
+    <box frame="50" keyframe="1" outside="0" occluded="0" xtl="545.10" ytl="215.50" xbr="1225.30" ybr="582.47" z_order="0">
+    </box>
+    <box frame="51" keyframe="1" outside="0" occluded="0" xtl="591.85" ytl="234.20" xbr="1272.05" ybr="601.17" z_order="0">
+    </box>
+    <box frame="52" keyframe="1" outside="0" occluded="0" xtl="575.50" ytl="217.80" xbr="1353.87" ybr="617.53" z_order="0">
+    </box>
+    <box frame="53" keyframe="1" outside="0" occluded="0" xtl="603.55" ytl="241.18" xbr="1381.92" ybr="640.91" z_order="0">
+    </box>
+    <box frame="54" keyframe="1" outside="0" occluded="0" xtl="664.33" ytl="241.18" xbr="1442.70" ybr="640.91" z_order="0">
+    </box>
+    <box frame="55" keyframe="0" outside="0" occluded="0" xtl="664.33" ytl="241.18" xbr="1481.25" ybr="692.36" z_order="0">
+    </box>
+    <box frame="56" keyframe="1" outside="0" occluded="0" xtl="664.33" ytl="241.18" xbr="1519.80" ybr="743.80" z_order="0">
+    </box>
+    <box frame="57" keyframe="1" outside="0" occluded="0" xtl="729.79" ytl="266.89" xbr="1585.25" ybr="769.51" z_order="0">
+    </box>
+    <box frame="58" keyframe="1" outside="0" occluded="0" xtl="774.20" ytl="213.10" xbr="1709.15" ybr="809.26" z_order="0">
+    </box>
+    <box frame="59" keyframe="0" outside="0" occluded="0" xtl="781.99" ytl="217.78" xbr="1716.94" ybr="813.93" z_order="0">
+    </box>
+    <box frame="60" keyframe="0" outside="0" occluded="0" xtl="789.78" ytl="222.45" xbr="1724.74" ybr="818.61" z_order="0">
+    </box>
+    <box frame="61" keyframe="1" outside="0" occluded="0" xtl="797.58" ytl="227.13" xbr="1732.53" ybr="823.28" z_order="0">
+    </box>
+    <box frame="62" keyframe="0" outside="0" occluded="0" xtl="812.77" ytl="234.14" xbr="1747.72" ybr="830.29" z_order="0">
+    </box>
+    <box frame="63" keyframe="0" outside="0" occluded="0" xtl="827.97" ytl="241.15" xbr="1762.92" ybr="837.31" z_order="0">
+    </box>
+    <box frame="64" keyframe="0" outside="0" occluded="0" xtl="843.16" ytl="248.17" xbr="1778.11" ybr="844.32" z_order="0">
+    </box>
+    <box frame="65" keyframe="1" outside="0" occluded="0" xtl="858.36" ytl="255.18" xbr="1793.31" ybr="851.33" z_order="0">
+    </box>
+    <box frame="66" keyframe="0" outside="0" occluded="0" xtl="849.59" ytl="251.08" xbr="1799.74" ybr="858.35" z_order="0">
+    </box>
+    <box frame="67" keyframe="0" outside="0" occluded="0" xtl="840.83" ytl="246.99" xbr="1806.16" ybr="865.36" z_order="0">
+    </box>
+    <box frame="68" keyframe="0" outside="0" occluded="0" xtl="832.06" ytl="242.89" xbr="1812.59" ybr="872.37" z_order="0">
+    </box>
+    <box frame="69" keyframe="1" outside="0" occluded="0" xtl="823.30" ytl="238.80" xbr="1819.02" ybr="879.39" z_order="0">
+    </box>
+    <box frame="70" keyframe="0" outside="0" occluded="0" xtl="832.65" ytl="249.71" xbr="1828.37" ybr="890.29" z_order="0">
+    </box>
+    <box frame="71" keyframe="0" outside="0" occluded="0" xtl="842.00" ytl="260.62" xbr="1837.72" ybr="901.20" z_order="0">
+    </box>
+    <box frame="72" keyframe="1" outside="0" occluded="0" xtl="851.35" ytl="271.53" xbr="1847.07" ybr="912.11" z_order="0">
+    </box>
+    <box frame="73" keyframe="0" outside="0" occluded="0" xtl="861.87" ytl="272.11" xbr="1857.59" ybr="912.70" z_order="0">
+    </box>
+    <box frame="74" keyframe="0" outside="0" occluded="0" xtl="872.39" ytl="272.70" xbr="1868.11" ybr="913.28" z_order="0">
+    </box>
+    <box frame="75" keyframe="0" outside="0" occluded="0" xtl="882.91" ytl="273.28" xbr="1878.63" ybr="913.87" z_order="0">
+    </box>
+    <box frame="76" keyframe="1" outside="0" occluded="0" xtl="893.43" ytl="273.86" xbr="1889.15" ybr="914.45" z_order="0">
+    </box>
+    <box frame="77" keyframe="0" outside="0" occluded="0" xtl="898.49" ytl="273.86" xbr="1894.22" ybr="914.45" z_order="0">
+    </box>
+    <box frame="78" keyframe="0" outside="0" occluded="0" xtl="903.56" ytl="273.86" xbr="1899.28" ybr="914.45" z_order="0">
+    </box>
+    <box frame="79" keyframe="0" outside="0" occluded="0" xtl="908.62" ytl="273.86" xbr="1904.35" ybr="914.45" z_order="0">
+    </box>
+    <box frame="80" keyframe="0" outside="0" occluded="0" xtl="913.69" ytl="273.86" xbr="1909.41" ybr="914.45" z_order="0">
+    </box>
+    <box frame="81" keyframe="0" outside="0" occluded="0" xtl="918.75" ytl="273.86" xbr="1914.48" ybr="914.45" z_order="0">
+    </box>
+    <box frame="82" keyframe="1" outside="0" occluded="0" xtl="923.82" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="83" keyframe="0" outside="0" occluded="0" xtl="926.90" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="84" keyframe="0" outside="0" occluded="0" xtl="929.98" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="85" keyframe="0" outside="0" occluded="0" xtl="933.05" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="86" keyframe="0" outside="0" occluded="0" xtl="936.13" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="87" keyframe="0" outside="0" occluded="0" xtl="939.21" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="88" keyframe="0" outside="0" occluded="0" xtl="942.29" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="89" keyframe="0" outside="0" occluded="0" xtl="945.36" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="90" keyframe="0" outside="0" occluded="0" xtl="948.44" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="91" keyframe="0" outside="0" occluded="0" xtl="951.52" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="92" keyframe="0" outside="0" occluded="0" xtl="954.60" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="93" keyframe="0" outside="0" occluded="0" xtl="957.68" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="94" keyframe="0" outside="0" occluded="0" xtl="960.75" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="95" keyframe="0" outside="0" occluded="0" xtl="963.83" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="96" keyframe="0" outside="0" occluded="0" xtl="966.91" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="97" keyframe="0" outside="0" occluded="0" xtl="969.99" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="98" keyframe="0" outside="0" occluded="0" xtl="973.07" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="99" keyframe="0" outside="0" occluded="0" xtl="976.14" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="100" keyframe="0" outside="0" occluded="0" xtl="979.22" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="101" keyframe="1" outside="0" occluded="0" xtl="982.30" ytl="273.86" xbr="1919.54" ybr="914.45" z_order="0">
+    </box>
+    <box frame="102" keyframe="0" outside="0" occluded="0" xtl="996.61" ytl="273.86" xbr="1919.54" ybr="935.14" z_order="0">
+    </box>
+    <box frame="103" keyframe="0" outside="0" occluded="0" xtl="1010.92" ytl="273.86" xbr="1919.54" ybr="955.84" z_order="0">
+    </box>
+    <box frame="104" keyframe="0" outside="0" occluded="0" xtl="1025.24" ytl="273.86" xbr="1919.54" ybr="976.53" z_order="0">
+    </box>
+    <box frame="105" keyframe="0" outside="0" occluded="0" xtl="1039.55" ytl="273.86" xbr="1919.54" ybr="997.22" z_order="0">
+    </box>
+    <box frame="106" keyframe="0" outside="0" occluded="0" xtl="1053.86" ytl="273.86" xbr="1919.54" ybr="1017.92" z_order="0">
+    </box>
+    <box frame="107" keyframe="0" outside="0" occluded="0" xtl="1068.17" ytl="273.86" xbr="1919.54" ybr="1038.61" z_order="0">
+    </box>
+    <box frame="108" keyframe="0" outside="0" occluded="0" xtl="1082.49" ytl="273.86" xbr="1919.54" ybr="1059.31" z_order="0">
+    </box>
+    <box frame="109" keyframe="1" outside="0" occluded="0" xtl="1096.80" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="110" keyframe="0" outside="0" occluded="0" xtl="1098.36" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="111" keyframe="0" outside="0" occluded="0" xtl="1099.92" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="112" keyframe="0" outside="0" occluded="0" xtl="1101.48" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="113" keyframe="0" outside="0" occluded="0" xtl="1103.04" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="114" keyframe="0" outside="0" occluded="0" xtl="1104.61" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="115" keyframe="0" outside="0" occluded="0" xtl="1106.17" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="116" keyframe="0" outside="0" occluded="0" xtl="1107.73" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="117" keyframe="0" outside="0" occluded="0" xtl="1109.29" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="118" keyframe="0" outside="0" occluded="0" xtl="1110.85" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="119" keyframe="0" outside="0" occluded="0" xtl="1112.41" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="120" keyframe="0" outside="0" occluded="0" xtl="1113.97" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="121" keyframe="0" outside="0" occluded="0" xtl="1115.53" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="122" keyframe="0" outside="0" occluded="0" xtl="1117.09" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="123" keyframe="0" outside="0" occluded="0" xtl="1118.66" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="124" keyframe="0" outside="0" occluded="0" xtl="1120.22" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="125" keyframe="0" outside="0" occluded="0" xtl="1121.78" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="126" keyframe="0" outside="0" occluded="0" xtl="1123.34" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="127" keyframe="1" outside="0" occluded="0" xtl="1124.90" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="128" keyframe="0" outside="0" occluded="0" xtl="1130.85" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="129" keyframe="0" outside="0" occluded="0" xtl="1136.81" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="130" keyframe="0" outside="0" occluded="0" xtl="1142.76" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="131" keyframe="0" outside="0" occluded="0" xtl="1148.72" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="132" keyframe="0" outside="0" occluded="0" xtl="1154.67" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="133" keyframe="0" outside="0" occluded="0" xtl="1160.63" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="134" keyframe="0" outside="0" occluded="0" xtl="1166.58" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="135" keyframe="0" outside="0" occluded="0" xtl="1172.54" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="136" keyframe="0" outside="0" occluded="0" xtl="1178.49" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="137" keyframe="0" outside="0" occluded="0" xtl="1184.45" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="138" keyframe="1" outside="0" occluded="0" xtl="1190.40" ytl="273.86" xbr="1919.54" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="139" keyframe="0" outside="0" occluded="0" xtl="1199.98" ytl="278.07" xbr="1919.59" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="140" keyframe="0" outside="0" occluded="0" xtl="1209.57" ytl="282.28" xbr="1919.63" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="141" keyframe="0" outside="0" occluded="0" xtl="1219.15" ytl="286.49" xbr="1919.68" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="142" keyframe="0" outside="0" occluded="0" xtl="1228.74" ytl="290.70" xbr="1919.72" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="143" keyframe="0" outside="0" occluded="0" xtl="1238.32" ytl="294.90" xbr="1919.77" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="144" keyframe="0" outside="0" occluded="0" xtl="1247.91" ytl="299.11" xbr="1919.82" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="145" keyframe="0" outside="0" occluded="0" xtl="1257.49" ytl="303.32" xbr="1919.86" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="146" keyframe="0" outside="0" occluded="0" xtl="1267.08" ytl="307.53" xbr="1919.91" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="147" keyframe="0" outside="0" occluded="0" xtl="1276.66" ytl="311.73" xbr="1919.95" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="148" keyframe="1" outside="0" occluded="0" xtl="1286.24" ytl="315.94" xbr="1920.00" ybr="1080.00" z_order="0">
+    </box>
+    <box frame="149" keyframe="0" outside="0" occluded="0" xtl="1102.04" ytl="280.41" xbr="1670.80" ybr="964.06" z_order="0">
+    </box>
+    <box frame="150" keyframe="0" outside="0" occluded="0" xtl="917.83" ytl="244.89" xbr="1421.60" ybr="848.12" z_order="0">
+    </box>
+    <box frame="151" keyframe="0" outside="0" occluded="0" xtl="733.62" ytl="209.36" xbr="1172.40" ybr="732.18" z_order="0">
+    </box>
+    <box frame="152" keyframe="0" outside="0" occluded="0" xtl="549.41" ytl="173.83" xbr="923.20" ybr="616.24" z_order="0">
+    </box>
+    <box frame="153" keyframe="1" outside="0" occluded="0" xtl="365.20" ytl="138.30" xbr="674.00" ybr="500.30" z_order="0">
+    </box>
+  </track>
+</annotations>
