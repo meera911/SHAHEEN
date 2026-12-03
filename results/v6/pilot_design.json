@@ -1,0 +1,48 @@
+{
+  "schema": "sama-8b-v6-temporal-text-pilot",
+  "prepared_sha256": "126e16b5930ae86d1253b168f82dee80dfff21c214ca31d6c107addb0ad0a7b3",
+  "recipe": "native-question-conditioned-visual-tokens-v1-32frames-dense5",
+  "base_revision": "27839f36cb2111a45beae1047684eb95bacb5b93",
+  "initialization": "Original SAMA 8B, no earlier adapter",
+  "learning_rate": 3e-05,
+  "lora_rank": 8,
+  "lora_targets": [
+    "wqkv",
+    "wo",
+    "w1",
+    "w2",
+    "w3"
+  ],
+  "optimizer_steps": 64,
+  "evaluation_every": 64,
+  "first_selection_coverage": {
+    "optimizer_steps": 64,
+    "supervised_examples": 256,
+    "category_sources_seen": 32,
+    "category_sources_available": 32,
+    "natural_pairs_seen": 160,
+    "natural_pairs_available": 160,
+    "missing_category_sources": [],
+    "missing_natural_pairs": [],
+    "natural_examples_by_turn": {
+      "0": 35,
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 41
+    },
+    "complete": true
+  },
+  "reference_history_in_generation": false,
+  "reference_history_in_training": "Deterministic 50% source mix, clean supplied history versus independent questions.",
+  "generated_history_training": false,
+  "full_clip_sampling": true,
+  "temporal_text_supervision": true,
+  "selection": "category accuracy - 0.25 normal category FP rate + 0.5 event mean tIoU + 0.25 normal null-timestamp accuracy; NLL breaks ties.",
+  "max_prefix_tokens": 1888,
+  "max_total_tokens": 2048,
+  "penalty_supervision": false,
+  "exact_keyframe_supervision": false,
+  "pixel_mask_supervision": false,
+  "production_approved": false
+}

@@ -1,0 +1,163 @@
+{
+  "conversations": [
+    {
+      "video_id": "18.1",
+      "reference_category": "SDP-18",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving in both directions."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle or road user involved in the behavior is the white car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The white car is changing lanes without signaling."
+        },
+        {
+          "question": "Where does this driving take place?",
+          "answer": "The driving takes place on a busy highway."
+        },
+        {
+          "question": "When does the traffic violation occur? Return only JSON with \"start_seconds\" and \"end_seconds\". Use null values if no violation occurs.\nClip duration: 2.033333 seconds. Uniform sampled-frame times (seconds): [0.0,0.067,0.133,0.2,0.267,0.333,0.4,0.467,0.5,0.567,0.633,0.7,0.767,0.833,0.9,0.967,1.033,1.1,1.167,1.233,1.3,1.367,1.433,1.5,1.533,1.6,1.667,1.733,1.8,1.867,1.933,2.0]. Dense-frame times (seconds): [0.0,0.5,1.033,1.5,2.0].",
+          "answer": "{\"start_seconds\":0.5,\"end_seconds\":1.5}"
+        }
+      ]
+    },
+    {
+      "video_id": "19.4",
+      "reference_category": "SDP-19",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A car drives down a road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The car runs a red light."
+        },
+        {
+          "question": "How do the vehicles respond to pedestrians?",
+          "answer": "The vehicles do not yield to the pedestrians."
+        },
+        {
+          "question": "When does the traffic violation occur? Return only JSON with \"start_seconds\" and \"end_seconds\". Use null values if no violation occurs.\nClip duration: 4.57 seconds. Uniform sampled-frame times (seconds): [0.0,0.167,0.292,0.459,0.584,0.751,0.876,1.043,1.168,1.335,1.46,1.627,1.752,1.919,2.044,2.211,2.336,2.502,2.628,2.794,2.92,3.086,3.212,3.378,3.503,3.67,3.795,3.962,4.087,4.254,4.379,4.546]. Dense-frame times (seconds): [0.0,1.168,2.336,3.378,4.546].",
+          "answer": "{\"start_seconds\":1.168,\"end_seconds\":3.378}"
+        }
+      ]
+    },
+    {
+      "video_id": "1.4",
+      "reference_category": "SDP-01",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car accident on the highway."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is the white car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The white car is involved in a traffic violation."
+        },
+        {
+          "question": "What makes that maneuver sudden or unsafe?",
+          "answer": "The maneuver is sudden and unsafe because the white car changes lanes abruptly, which can lead to accidents or collisions with other vehicles."
+        },
+        {
+          "question": "When does the traffic violation occur? Return only JSON with \"start_seconds\" and \"end_seconds\". Use null values if no violation occurs.\nClip duration: 25.0 seconds. Uniform sampled-frame times (seconds): [0.0,0.8,1.6,2.4,3.233,4.033,4.833,5.633,6.433,7.233,8.067,8.867,9.667,10.467,11.267,12.067,12.9,13.7,14.5,15.3,16.1,16.9,17.733,18.533,19.333,20.133,20.933,21.733,22.567,23.367,24.167,24.967]. Dense-frame times (seconds): [0.0,6.433,12.9,18.533,24.967].",
+          "answer": "{\"start_seconds\": 0.0, \"end_seconds\": 6.433}"
+        }
+      ]
+    },
+    {
+      "video_id": "2.9",
+      "reference_category": "SDP-02",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving on a highway."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is the car with the brake lights on."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The car with the brake lights on is speeding."
+        },
+        {
+          "question": "What causes the vehicle to lose control?",
+          "answer": "The vehicle loses control due to the driver's sudden braking."
+        },
+        {
+          "question": "When does the traffic violation occur? Return only JSON with \"start_seconds\" and \"end_seconds\". Use null values if no violation occurs.\nClip duration: 9.0 seconds. Uniform sampled-frame times (seconds): [0.0,0.3,0.567,0.867,1.167,1.433,1.733,2.033,2.3,2.6,2.9,3.167,3.467,3.767,4.033,4.333,4.633,4.933,5.2,5.5,5.8,6.067,6.367,6.667,6.933,7.233,7.533,7.8,8.1,8.4,8.667,8.967]. Dense-frame times (seconds): [0.0,2.3,4.633,6.667,8.967].",
+          "answer": "{\"start_seconds\":0.0,\"end_seconds\":9.0}"
+        }
+      ]
+    },
+    {
+      "video_id": "3.5",
+      "reference_category": "SDP-03",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car crashing into a pedestrian crossing the street."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is the white car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The traffic violation that occurs is the pedestrian crossing the street without obeying the traffic light."
+        },
+        {
+          "question": "Which road user does it fail to give priority to?",
+          "answer": "The pedestrian."
+        },
+        {
+          "question": "When does the traffic violation occur? Return only JSON with \"start_seconds\" and \"end_seconds\". Use null values if no violation occurs.\nClip duration: 9.566667 seconds. Uniform sampled-frame times (seconds): [0.0,0.3,0.6,0.933,1.233,1.533,1.833,2.167,2.467,2.767,3.067,3.367,3.7,4.0,4.3,4.6,4.933,5.233,5.533,5.833,6.167,6.467,6.767,7.067,7.367,7.7,8.0,8.3,8.6,8.933,9.233,9.533]. Dense-frame times (seconds): [0.0,2.467,4.933,7.067,9.533].",
+          "answer": "{\"start_seconds\":0.0,\"end_seconds\":9.233}"
+        }
+      ]
+    },
+    {
+      "video_id": "4.16",
+      "reference_category": "SDP-04",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car accident on a busy highway with multiple cars involved."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is the car that is driving on the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The traffic violation that occurs is a car changing lanes without signaling."
+        },
+        {
+          "question": "What happens after that stop?",
+          "answer": "The car changes lanes without signaling."
+        },
+        {
+          "question": "When does the traffic violation occur? Return only JSON with \"start_seconds\" and \"end_seconds\". Use null values if no violation occurs.\nClip duration: 5.672333 seconds. Uniform sampled-frame times (seconds): [0.0,0.167,0.375,0.542,0.709,0.918,1.084,1.251,1.46,1.627,1.835,2.002,2.169,2.377,2.544,2.711,2.92,3.086,3.253,3.462,3.629,3.795,4.004,4.171,4.379,4.546,4.713,4.922,5.088,5.255,5.464,5.631]. Dense-frame times (seconds): [0.0,1.46,2.92,4.171,5.631].",
+          "answer": "{\"start_seconds\":1.46,\"end_seconds\":2.92}"
+        }
+      ]
+    }
+  ],
+  "generated_history": true,
+  "reference_answers_supplied": false,
+  "manual_factual_grading_required": true
+}

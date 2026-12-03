@@ -1,0 +1,27 @@
+{
+  "model_key": "sama-8b-shaheen-v11",
+  "adapter": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V11/adapter",
+  "adapter_sha256": "85b8bf70751e01784a9e7413ee29de1c18351717233986d356bbc48f5712d1bd",
+  "revision": "27839f36cb2111a45beae1047684eb95bacb5b93",
+  "technical_checks_passed": true,
+  "passed": false,
+  "quality_review_passed": false,
+  "runtime_smoke_passed": true,
+  "native_catalog": true,
+  "evaluation_scope": "development_validation",
+  "metrics": {
+    "adapted": {
+      "correct": 15,
+      "videos": 35,
+      "direct": "11/35",
+      "category_id": "11/35",
+      "normal_false_positives": 4,
+      "normal_videos": 4,
+      "penalty_consistent_with_own_answer": "33/35",
+      "points_consistent_with_own_answer": "33/35"
+    }
+  },
+  "runtime_event_timing_enabled": false,
+  "reason": "Research only: violation named correctly in 15/35 development-validation conversations; the penalty matched its own stated violation in 33/35. Normal clips are often reported as violations (4/4).",
+  "evaluation_file": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v11/score_dev.json"
+}

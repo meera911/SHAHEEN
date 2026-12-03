@@ -1,0 +1,21 @@
+{
+  "stage": "pilot",
+  "passed": true,
+  "optimizer_steps": 4,
+  "planned_optimizer_steps": 4,
+  "stopped_early": false,
+  "learning_rate": 3e-05,
+  "adapter": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V6/pilot_adapter",
+  "initial_validation_loss": 1.2099394453199286,
+  "validation_loss": 1.0896479581531726,
+  "weight_change_l1": 2.440288543701172,
+  "peak_gpu_mb": 8582,
+  "seconds": 61,
+  "human_review_required": true,
+  "trained_for_temporal_localization": false,
+  "baseline_quality": null,
+  "validation_quality": null,
+  "temporal_text_supervision": true,
+  "production_approved": false,
+  "design_sha256": "d5761ad41dac58a9b647c94fc9e357e93c715f08b36f4a85a5e55f217ed1ebcf"
+}

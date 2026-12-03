@@ -1,0 +1,80 @@
+{
+  "epochs": [
+    {
+      "epoch": 1,
+      "examples": 550,
+      "updates": 69,
+      "mean_loss": {
+        "history_swap": 1.10346,
+        "detail": 0.79641,
+        "category_id": 2.70142,
+        "catalog": 0.54122,
+        "scene": 1.90104,
+        "actor": 0.6078,
+        "violation": 0.68486,
+        "catalog_counterfactual": 0.64229
+      },
+      "seconds": 1979
+    },
+    {
+      "epoch": 2,
+      "examples": 560,
+      "updates": 70,
+      "mean_loss": {
+        "history_swap": 0.32003,
+        "catalog": 0.19481,
+        "violation": 0.18602,
+        "scene": 1.22759,
+        "actor": 0.26969,
+        "category_id": 1.97748,
+        "catalog_counterfactual": 0.18776,
+        "detail": 0.61261
+      },
+      "seconds": 3913
+    },
+    {
+      "epoch": 3,
+      "examples": 575,
+      "updates": 72,
+      "mean_loss": {
+        "history_swap": 0.18249,
+        "category_id": 1.54713,
+        "actor": 0.22278,
+        "violation": 0.09606,
+        "scene": 0.92493,
+        "detail": 0.27412,
+        "catalog": 0.14682,
+        "catalog_counterfactual": 0.16078
+      },
+      "seconds": 5895
+    },
+    {
+      "epoch": 4,
+      "examples": 555,
+      "updates": 70,
+      "mean_loss": {
+        "catalog": 0.12814,
+        "scene": 0.54155,
+        "category_id": 0.80799,
+        "detail": 0.16249,
+        "violation": 0.05419,
+        "actor": 0.1017,
+        "history_swap": 0.12751,
+        "catalog_counterfactual": 0.13088
+      },
+      "seconds": 7794
+    }
+  ],
+  "updates": 281,
+  "total_updates": 281,
+  "adapter": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V9/adapter",
+  "adapter_sha256": "1338fbb225c3c584bc1f16d023469bff88a7c4c540640b987a05fea937b8fde0",
+  "probe": "base_model.model.model.layers.0.attention.wqkv.lora_B.default.weight",
+  "probe_change_l1_this_run": 38.243446350097656,
+  "trainable_parameters": 18874368,
+  "peak_mib": 8565,
+  "completed": true,
+  "design": "ff42d9b33134f370eabdf807cddfbf546d387a048f32753f020cf97afa37a774",
+  "peak_gpu_mib": 8565,
+  "finished_at": "2026-12-02 17:49:59"
+}

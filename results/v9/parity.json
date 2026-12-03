@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "comparisons": [
+    {
+      "video_id": "1.5",
+      "shape": [
+        1312,
+        4096
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cached_abs_mean": 0.29161253571510315,
+      "cached_abs_max": 11.8515625,
+      "encode_seconds": 1.9
+    },
+    {
+      "video_id": "1.4",
+      "shape": [
+        1312,
+        4096
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cached_abs_mean": 0.28854861855506897,
+      "cached_abs_max": 12.03125,
+      "encode_seconds": 2.2
+    }
+  ],
+  "completed": true,
+  "design": "ff42d9b33134f370eabdf807cddfbf546d387a048f32753f020cf97afa37a774",
+  "peak_gpu_mib": 6908,
+  "finished_at": "2026-12-02 15:24:04"
+}

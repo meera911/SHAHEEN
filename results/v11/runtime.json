@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "model_key": "sama-8b-shaheen-v11",
+  "adapter_sha256": "85b8bf70751e01784a9e7413ee29de1c18351717233986d356bbc48f5712d1bd",
+  "scope": "Runtime integration only, not accuracy approval",
+  "real_source_frames": 16,
+  "native_masks": 16,
+  "analysis_answer": "The scene is a busy highway with heavy traffic. The white SUV uses the hard shoulder to overtake other vehicles.",
+  "followups": [
+    {
+      "question": "Which traffic violation, if any, occurs?",
+      "answer": "The violation is overtaking from the hard shoulder.",
+      "history_messages_used": 2
+    },
+    {
+      "question": "What is the penalty for this violation?",
+      "answer": "The penalty is a fine of AED 1,000, 6 black points, and no vehicle impoundment.",
+      "history_messages_used": 4
+    }
+  ],
+  "injected_catalog_facts": false,
+  "production_database_modified": false,
+  "completed": true
+}

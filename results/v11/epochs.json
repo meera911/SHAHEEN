@@ -1,0 +1,44 @@
+[
+  {
+    "epoch": 1,
+    "examples": 691,
+    "updates": 87,
+    "mean_loss": {
+      "catalog_counterfactual": 0.00985,
+      "catalog_drill": 0.02243,
+      "category_id": 0.38341,
+      "catalog_chain": 0.00543,
+      "normal_pre": 0.26191,
+      "violation": 0.10617,
+      "catalog": 0.02605,
+      "normal_pre_penalty": 0.00299,
+      "history_swap": 0.18989,
+      "scene": 0.50003,
+      "detail": 0.11153,
+      "actor": 0.06146,
+      "normal_boost": 0.07699
+    },
+    "seconds": 2385
+  },
+  {
+    "epoch": 2,
+    "examples": 713,
+    "updates": 90,
+    "mean_loss": {
+      "catalog_drill": 0.00843,
+      "category_id": 0.25398,
+      "violation": 0.04919,
+      "catalog_chain": 0.00065,
+      "detail": 0.11258,
+      "actor": 0.06769,
+      "history_swap": 0.06318,
+      "normal_pre_penalty": 0.0001,
+      "catalog": 0.01162,
+      "scene": 0.39992,
+      "normal_pre": 0.08689,
+      "normal_boost": 0.13124,
+      "catalog_counterfactual": 0.00305
+    },
+    "seconds": 4793
+  }
+]

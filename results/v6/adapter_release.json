@@ -1,0 +1,27 @@
+{
+  "model_key": "sama-8b-shaheen-v6",
+  "adapter": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V6/adapter",
+  "adapter_sha256": "94d34aa0290601226d1af03e5ccdd9bdfab69f8feae886b692df8744813cd10c",
+  "revision": "27839f36cb2111a45beae1047684eb95bacb5b93",
+  "technical_checks_passed": true,
+  "passed": false,
+  "quality_review_passed": false,
+  "runtime_smoke_passed": true,
+  "evaluation_scope": "development_validation",
+  "metrics": {
+    "base": {
+      "correct": 3,
+      "videos": 15
+    },
+    "adapted": {
+      "correct": 6,
+      "videos": 15,
+      "normal_false_positives": 1,
+      "normal_videos": 2,
+      "event_mean_temporal_iou": 0.3169209772790373
+    }
+  },
+  "runtime_event_timing_enabled": false,
+  "reason": "Research only: 6/15 reused validation categories matched; open-ended chat and event timing remain unreliable.",
+  "evaluation_file": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v6/evaluation.json"
+}

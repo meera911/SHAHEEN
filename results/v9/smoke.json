@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "task": "actor",
+      "video_id": "1.10",
+      "question": "Which vehicle or road user is involved in that behavior?",
+      "loss": 1.238127589225769,
+      "history_turns": 1,
+      "seconds": 3.88
+    },
+    {
+      "task": "catalog",
+      "video_id": "10.9",
+      "question": "Is there a penalty for this behavior?",
+      "loss": 1.7279977798461914,
+      "history_turns": 3,
+      "seconds": 3.8
+    },
+    {
+      "task": "catalog_counterfactual",
+      "video_id": "13.2",
+      "question": "What is the penalty for this violation?",
+      "loss": 2.3937230110168457,
+      "history_turns": 1,
+      "seconds": 3.55
+    },
+    {
+      "task": "category_id",
+      "video_id": "5.9",
+      "question": "Which traffic violation, if any, occurs?",
+      "loss": 2.3840901851654053,
+      "history_turns": 0,
+      "seconds": 4.47
+    },
+    {
+      "task": "detail",
+      "video_id": "4.13",
+      "question": "How do the other vehicles respond?",
+      "loss": 0.8647615909576416,
+      "history_turns": 3,
+      "seconds": 3.6
+    },
+    {
+      "task": "history_swap",
+      "video_id": "10.9",
+      "question": "Which traffic violation, if any, occurs?",
+      "loss": 3.7757225036621094,
+      "history_turns": 2,
+      "seconds": 4.65
+    },
+    {
+      "task": "scene",
+      "video_id": "14.4",
+      "question": "What happens in this video?",
+      "loss": 2.4526498317718506,
+      "history_turns": 0,
+      "seconds": 4.46
+    },
+    {
+      "task": "violation",
+      "video_id": "7.15",
+      "question": "Which traffic violation, if any, occurs?",
+      "loss": 0.6658360958099365,
+      "history_turns": 2,
+      "seconds": 4.0
+    }
+  ],
+  "seconds_per_example": 4.08,
+  "peak_mib": 8421,
+  "completed": true,
+  "design": "ff42d9b33134f370eabdf807cddfbf546d387a048f32753f020cf97afa37a774",
+  "peak_gpu_mib": 8421,
+  "finished_at": "2026-12-02 15:39:23"
+}

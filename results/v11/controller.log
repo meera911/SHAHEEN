@@ -1,0 +1,18 @@
+2026-12-03 08:33:32 START features (run v11; page cache released for 1710 feature files)
+2026-12-03 08:36:47 DONE features (peak 42 C)
+2026-12-03 08:36:55 START train (run v11; page cache released for 1773 feature files)
+2026-12-03 09:57:51 DONE train (peak 55 C)
+2026-12-03 09:57:52 START eval=v11,v11-e1@dev (run v11; page cache released for 1773 feature files)
+2026-12-03 10:16:38 DONE eval=v11,v11-e1@dev (peak 55 C)
+2026-12-03 10:16:38 All requested stages finished; GPU 1 released (fans return to automatic when idle).
+2026-12-03 10:17:34 START runtime (run v11; page cache released for 1773 feature files)
+2026-12-03 10:18:41 DONE runtime (peak 49 C)
+2026-12-03 10:18:41 All requested stages finished; GPU 1 released (fans return to automatic when idle).
+2026-12-03 10:19:23 START eval=v11,v10,v6@test (run v11; page cache released for 1773 feature files)
+2026-12-03 10:27:54 DONE eval=v11,v10,v6@test (peak 54 C)
+2026-12-03 10:27:54 All requested stages finished; GPU 1 released (fans return to automatic when idle).
+2026-12-03 11:30:18 START eval=base@dev (run v11; page cache released for 1773 feature files)
+2026-12-03 11:39:03 DONE eval=base@dev (peak 52 C)
+2026-12-03 11:39:03 START eval=base@test (run v11; page cache released for 1773 feature files)
+2026-12-03 11:42:34 DONE eval=base@test (peak 53 C)
+2026-12-03 11:42:34 All requested stages finished; GPU 1 released (fans return to automatic when idle).

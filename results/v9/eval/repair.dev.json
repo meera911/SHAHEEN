@@ -1,0 +1,952 @@
+{
+  "adapter": "repair",
+  "adapter_sha256": "6e6c51e361315bfe38e7d807fac39adbbce593e7972c8d5761f30920d642229b",
+  "split": "dev",
+  "videos": {
+    "1.4": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-05",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the left of the solid yellow line, passing a truck and queued cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Overtaking from the hard shoulder."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The violation is not severe enough to warrant prison time. The driver will probably pay a fine."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The silver car carries no black boxes."
+        }
+      ]
+    },
+    "2.9": {
+      "class_id": "SDP-02",
+      "category_id": "SDP-18",
+      "direct": "No traffic violation is apparent in the traffic passing this camera.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A car drives away in the distance as other cars approach the camera on a divided highway."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The red car in the left lane is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "No penalty is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The camera carries a black dot in the upper left corner and a timestamp at the bottom."
+        }
+      ]
+    },
+    "3.5": {
+      "class_id": "SDP-03",
+      "category_id": "SDP-03",
+      "direct": "The approaching vehicle fails to give way to pedestrians at a marked crossing.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A light-coloured sedan drives across the pedestrian markings while a person on a bicycle waits on the side."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The sedan on the right of the frame passes the pedestrian. A small, indistinct figure on a bicycle is visible on the left."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The sedan fails to give way to pedestrians at a marked crossing."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The fine is 500 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The sedan carries no black boxes."
+        }
+      ]
+    },
+    "4.16": {
+      "class_id": "SDP-04",
+      "category_id": "SDP-13",
+      "direct": "No traffic violation is apparent in the traffic passing this accident.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the guardrail, causing a chain reaction that results in multiple cars piling up."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the guardrail as a runoff is the initial cause of the accident."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the initial frames. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty depends on the jurisdiction and the specifics of the violation. In many places, driving on the shoulder is prohibited except in emergencies."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The silver car on the guardrail does not carry any black points."
+        }
+      ]
+    },
+    "5.1": {
+      "class_id": "SDP-05",
+      "category_id": "SDP-18",
+      "direct": "No traffic violation is apparent in the traffic passing this camera.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives across the solid line, passing a white car."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the slip road is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Overtaking from the hard shoulder."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Fines and/or points against the driver's license."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Three."
+        }
+      ]
+    },
+    "6.3": {
+      "class_id": "SDP-06",
+      "category_id": "SDP-05",
+      "direct": "No traffic violation is apparent in the traffic passing this camera.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the left of the solid yellow line, passing a bus and queued cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Overtaking from the hard shoulder."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching car will be fined and penalized."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The overlay carries three black points: one for each of the approaching cars."
+        }
+      ]
+    },
+    "7.14": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-20",
+      "direct": "No violation is apparent in the traffic passing this camera.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white van drives across the pedestrian markings at the bottom of the frame. It continues straight across the intersection."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white van at the bottom of the frame is the clearest example. It travels across the pedestrian markings without stopping."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "A fine."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "No black points are visible in the traffic passing this camera."
+        }
+      ]
+    },
+    "8.21": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-18",
+      "direct": "The silver car attempts to overtake the queue on the left.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the left of the lane, passing a red-hued SUV."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The silver car enters the lane before the turn signal is activated."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The fine is 1000 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV carries three black dots."
+        }
+      ]
+    },
+    "9.2": {
+      "class_id": "SDP-09",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the exit slip road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the exit slip road is an example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching vehicles continue in their lanes. Overtaking from the hard shoulder is prohibited."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The arrow carries three black points."
+        }
+      ]
+    },
+    "10.5": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-12",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white bus travels along a divided road, approaching the camera. Overtaking cars use the strip between the divided roads."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white bus using the strip between the divided roads is an example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The violator is subject to a fine of 500 dirhams and/or imprisonment for up to six months."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The bus carries 12 black dots."
+        }
+      ]
+    },
+    "11.4": {
+      "class_id": "SDP-11",
+      "category_id": "SDP-05",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A motorcyclist drives between the lanes on a multi-lane road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The motorcyclist using the strip between the lanes is an example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty depends on the jurisdiction. In many places, it's a fine and/or mandatory use of the turn signal."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The motorcycle carries a single black point."
+        }
+      ]
+    },
+    "14.6": {
+      "class_id": "SDP-14",
+      "category_id": "SDP-08",
+      "direct": "The person enters the parked car while it's still in motion.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A man opens the door of a parked car and gets in."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white sedan the man approaches is the relevant vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The man enters the parked car while it is still in motion."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The fine is 200 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The sedan carries no black points."
+        }
+      ]
+    },
+    "17.3": {
+      "class_id": "SDP-17",
+      "category_id": "SDP-20",
+      "direct": "No violation is apparent. The approaching vehicle waits behind the queue of vehicles at the red signal.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A dark sedan drives across the pedestrian markings on a city street."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The dark sedan on the right of the frame enters the pedestrian crossing as the traffic light is still red."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The fine is AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The sedan carries three black boxes."
+        }
+      ]
+    },
+    "18.1": {
+      "class_id": "SDP-18",
+      "category_id": "SDP-05",
+      "direct": "No violation is apparent. The approaching vehicles are in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the left of the solid yellow line, passing a white van and queued cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Overtaking from the hard shoulder."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The violation is not clearly visible in the static image. It would need to be determined from the sequence of frames."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black arrow overlay carries three black dots."
+        }
+      ]
+    },
+    "19.4": {
+      "class_id": "SDP-19",
+      "category_id": "SDP-20",
+      "direct": "No violation is apparent. The approaching vehicles are in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A car enters from the right of the picture and travels away."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The dark SUV on the right side of the frame is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The approaching vehicles are too small to confidently determine if they carry any visible passengers."
+        }
+      ]
+    },
+    "1.2": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-12",
+      "direct": "No violation is apparent. The SUV waits its turn signal.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white SUV enters from the bottom of the picture on a curved road. A white van is already travelling in the same direction. They come together and the van tips onto its side."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white SUV enters from the bottom of the picture. The white van is already on the curve."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The SUV enters the main road before the lane is clear."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty depends on the jurisdiction. In some places, it might be a fine or points against your driver's license. In worst cases, if you cause an accident, you could be held liable for damages."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV enters before the lane is clear."
+        }
+      ]
+    },
+    "1.3": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up a paved incline, passing other vehicles."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the slip road is the main subject. Other vehicles continue in their lanes on the main road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching vehicles continue in their lanes. Overtaking is not attempted."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV carries no black boxes."
+        }
+      ]
+    },
+    "2.8": {
+      "class_id": "SDP-02",
+      "category_id": "SDP-18",
+      "direct": "No traffic violation is apparent in the traffic passing this camera.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the right of the solid yellow line, passing a truck and queued cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The approaching vehicles continue in their lanes."
+        }
+      ]
+    },
+    "4.11": {
+      "class_id": "SDP-04",
+      "category_id": "SDP-18",
+      "direct": "No traffic violation is apparent in the scene.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the left of the solid yellow line, passing a silver SUV and queued cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "In many jurisdictions, passing from the hard shoulder would incur a fine and possibly points against your licence."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The sign carries three black arrowheads."
+        }
+      ]
+    },
+    "5.5": {
+      "class_id": "SDP-05",
+      "category_id": "SDP-05",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the right of the solid yellow line, passing a white bus and queued cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Overtaking from the hard shoulder."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of 500 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "No black points are visible in the frame."
+        }
+      ]
+    },
+    "6.6": {
+      "class_id": "SDP-06",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The SUV waits in its lane.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white SUV enters from a side road on the right as a queue of vehicles travels parallel to the camera's position."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white SUV that enters from the right is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicle waits in its lane."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching vehicle waits in its lane. Overtaking from the hard shoulder would be prohibited."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV carries no black points."
+        }
+      ]
+    },
+    "7.7": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-20",
+      "direct": "No violation is apparent. The approaching vehicles wait for their turn signal.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A dark SUV waits in a turn lane as a red left arrow shows. Cars in adjacent lanes continue straight through the junction."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The dark SUV at the front of the turn lane is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The SUV waits for its turn signal."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching vehicles continue straight through the junction."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV carries three black boxes."
+        }
+      ]
+    },
+    "7.11": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-20",
+      "direct": "No violation is apparent. The approaching vehicles wait for their turn signal.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives across the pedestrian markings while a red left turn signal is visible."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the left turn lane is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The violation carried three black points."
+        }
+      ]
+    },
+    "8.4": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-12",
+      "direct": "No violation is apparent. The SUV waits in its lane.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the right of the solid yellow line, passes a white SUV travelling in the same direction, then tips over and rolls onto its roof."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty depends on the jurisdiction. In many places, it would be loss of points from a driver's license and/or a fine."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV flips onto its roof."
+        }
+      ]
+    },
+    "8.22": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A dark SUV enters from the bottom of the picture on a multi lane road. It travels up the face of the camera, passing a white box truck and other vehicles in adjacent lanes."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The dark SUV using the slip road is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "No violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV enters the camera's view carrying at least four black boxes."
+        }
+      ]
+    },
+    "8.26": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-05",
+      "direct": "No violation is apparent. The approaching vehicles are in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the left of the solid yellow line, passing a queue of cars and a truck in adjacent lanes."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles are in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "In many jurisdictions, the penalty would include a fine and possibly points deduction on the driver's license."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Three."
+        }
+      ]
+    },
+    "8.29": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-12",
+      "direct": "No traffic violation is apparent in the traffic passing this camera.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the right of the solid yellow line, passing a white box truck and queued cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The violators would typically be required to exchange contact and insurance information, provide a description of the incident, and sign a report. Depending on local laws and the severity of the damage, they might also receive a fine or points against their driver's license."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV enters the frame carrying three black dots."
+        }
+      ]
+    },
+    "9.3": {
+      "class_id": "SDP-09",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up a ramp from one side of the road to another."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the marked lane to the right of the main road is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching vehicles continue in their lanes. No penalty is apparent."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The sign carries three black points."
+        }
+      ]
+    },
+    "10.4": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The approaching vehicles are queued behind the stationary truck in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white truck approaches the camera on a divided highway. Overtaking vehicles pass in the background."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white truck using the striped area is an example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The guardrail has two black points at the front."
+        }
+      ]
+    },
+    "10.6": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The approaching vehicles are in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the left of the solid yellow line, passing a queued-up traffic on the bend."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the yellow edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles are in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black arrow carries three points."
+        }
+      ]
+    },
+    "11.6": {
+      "class_id": "SDP-11",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A red van and several cars approach the camera on a divided road. The red van waits in a turn lane as the approaching traffic passes."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The red van at the front of the queue is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The approaching vehicles continue in their lanes. No violation is apparent."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black van at the front of the queue carries a single black point."
+        }
+      ]
+    },
+    "14.1": {
+      "class_id": "SDP-14",
+      "category_id": "SDP-14",
+      "direct": "The SUV enters the main road before the lane is clear.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A black SUV enters from the right, passing a minivan that is already on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The SUV enters from the right. The minivan is already on the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The SUV enters the main road before the lane is clear."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The fine is 1000 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The SUV carries three black points."
+        }
+      ]
+    },
+    "16.1": {
+      "class_id": "SDP-16",
+      "category_id": "SDP-05",
+      "direct": "No violation is apparent. The SUV waits in its lane.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the left of the lane, passing a queue of cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between lanes."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No traffic violation is apparent in the traffic passing this camera."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The specific penalty would depend on the jurisdiction. In many places, it could be a fine and/or mandatory use of the turn signal."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "No black points are visible in the traffic passing this camera."
+        }
+      ]
+    },
+    "18.3": {
+      "class_id": "SDP-18",
+      "category_id": "SDP-18",
+      "direct": "No violation is apparent. The approaching vehicles continue in their lanes.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A silver car drives up the paved shoulder to the right of the solid white line, passing a bus and queued cars."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The silver car using the strip between the solid white edge line and the curb."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching vehicles continue in their lanes."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "In many jurisdictions, using the emergency lane without an emergency situation is illegal. Penalties can range from a fine to loss of license points or even impoundment of the vehicle."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The approaching silver car carries no black points."
+        }
+      ]
+    },
+    "19.3": {
+      "class_id": "SDP-19",
+      "category_id": "SDP-20",
+      "direct": "No violation is apparent. The approaching vehicles are queued behind the bus.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A red car drives across the pedestrian markings at the bottom of the frame. A bus and several cars wait in line to the right."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The red car using the marked crossing area is the clearest example."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "No violation is apparent. The approaching pedestrian is using the marked crossing area."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "A fine."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "No black points are visible."
+        }
+      ]
+    }
+  }
+}

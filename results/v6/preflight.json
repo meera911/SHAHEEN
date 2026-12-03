@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "source_video_hashes_reverified": true,
+  "coverage": {
+    "optimizer_steps": 64,
+    "supervised_examples": 256,
+    "category_sources_seen": 32,
+    "category_sources_available": 32,
+    "natural_pairs_seen": 160,
+    "natural_pairs_available": 160,
+    "missing_category_sources": [],
+    "missing_natural_pairs": [],
+    "natural_examples_by_turn": {
+      "0": 35,
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 41
+    },
+    "complete": true
+  },
+  "gpu_used": false
+}

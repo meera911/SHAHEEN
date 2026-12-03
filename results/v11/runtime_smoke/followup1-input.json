@@ -1,0 +1,77 @@
+{
+  "source": "/home/basit/Downloads/SDP/SAMA/cctvgpt/var/uploads/AN8R-01BC7F8031C8/source.mp4",
+  "directory": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V11/runtime_smoke",
+  "runtime_validation": true,
+  "detections": [],
+  "progress": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V11/runtime_smoke/progress.json",
+  "kind": "chat",
+  "record": {
+    "fps": 30.0,
+    "frame_count": 16,
+    "width": 1920,
+    "height": 1080,
+    "duration": 0.5333333333333333,
+    "tracks": [
+      0
+    ],
+    "thumbnail": "/tmp/cctvgpt-interface-qa/uploads/AN-1523EEC9E81B/thumbnail.jpg",
+    "size_bytes": 257973,
+    "instruction": "Describe the white SUV and its motion.",
+    "target": "the white SUV",
+    "model": "SAMA-8B v11 (research) / NF4 language model",
+    "model_fine_tuned": true,
+    "evidence_source": "SAMA text-conditioned integrated SAM2 decoder; no input boxes or masks",
+    "sample_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "model_key": "sama-8b-shaheen-v11",
+    "experimental_test": true,
+    "adapter_sha256": "85b8bf70751e01784a9e7413ee29de1c18351717233986d356bbc48f5712d1bd",
+    "runtime_test_clip": true,
+    "source_description": "Real 16-frame runtime-integration clip; not a full benchmark video.",
+    "source_sha256": "8c2a0a3669f828c8be63720ce30157d6632cf4362d95d21da92295e045c02376",
+    "model_suggestion": {
+      "class_id": "SDP-14",
+      "name_en": "The disposal of waste from vehicles on a public road",
+      "suggested_finding": "potential",
+      "source": "experimental_model",
+      "confidence": null,
+      "review_confirmed": false,
+      "event_interval_available": false,
+      "output_format_constrained": true,
+      "adapter_sha256": "85b8bf70751e01784a9e7413ee29de1c18351717233986d356bbc48f5712d1bd",
+      "conversation_context": ""
+    },
+    "mask_root": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V11/runtime_smoke/masks",
+    "preview_path": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V11/runtime_smoke/preview.mp4",
+    "overlay_path": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V11/runtime_smoke/overlay.mp4"
+  },
+  "target": "",
+  "question": "Which traffic violation, if any, occurs?",
+  "history": [
+    {
+      "role": "user",
+      "content": "Describe the visible road scene and the white SUV."
+    },
+    {
+      "role": "assistant",
+      "content": "The scene is a busy highway with heavy traffic. The white SUV uses the hard shoulder to overtake other vehicles."
+    }
+  ],
+  "result": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V11/runtime_smoke/followup1.json"
+}

@@ -1,0 +1,58 @@
+{
+  "epochs": [
+    {
+      "epoch": 1,
+      "examples": 691,
+      "updates": 87,
+      "mean_loss": {
+        "catalog_counterfactual": 0.00985,
+        "catalog_drill": 0.02243,
+        "category_id": 0.38341,
+        "catalog_chain": 0.00543,
+        "normal_pre": 0.26191,
+        "violation": 0.10617,
+        "catalog": 0.02605,
+        "normal_pre_penalty": 0.00299,
+        "history_swap": 0.18989,
+        "scene": 0.50003,
+        "detail": 0.11153,
+        "actor": 0.06146,
+        "normal_boost": 0.07699
+      },
+      "seconds": 2385
+    },
+    {
+      "epoch": 2,
+      "examples": 713,
+      "updates": 90,
+      "mean_loss": {
+        "catalog_drill": 0.00843,
+        "category_id": 0.25398,
+        "violation": 0.04919,
+        "catalog_chain": 0.00065,
+        "detail": 0.11258,
+        "actor": 0.06769,
+        "history_swap": 0.06318,
+        "normal_pre_penalty": 0.0001,
+        "catalog": 0.01162,
+        "scene": 0.39992,
+        "normal_pre": 0.08689,
+        "normal_boost": 0.13124,
+        "catalog_counterfactual": 0.00305
+      },
+      "seconds": 4793
+    }
+  ],
+  "updates": 177,
+  "total_updates": 177,
+  "adapter": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V11/adapter",
+  "adapter_sha256": "85b8bf70751e01784a9e7413ee29de1c18351717233986d356bbc48f5712d1bd",
+  "probe": "base_model.model.model.layers.0.attention.wqkv.lora_B.default.weight",
+  "probe_change_l1_this_run": 14.937251091003418,
+  "trainable_parameters": 18874368,
+  "peak_mib": 8565,
+  "completed": true,
+  "design": "946e47156723a29f78d2e44d4fc29a4e76e876b4e8eab78f59e438d69fe19ab6",
+  "peak_gpu_mib": 8565,
+  "finished_at": "2026-12-03 09:57:51"
+}

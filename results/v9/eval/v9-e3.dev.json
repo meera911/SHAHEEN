@@ -1,0 +1,952 @@
+{
+  "adapter": "v9-e3",
+  "adapter_sha256": "dfd0e0506ca6773c6383be31f76a29839af3426a4f409b54f3cc5b85353897f0",
+  "split": "dev",
+  "videos": {
+    "1.4": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-08",
+      "direct": "The violation is sudden vehicle swerving.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle with plate number 66 suddenly moves into another lane and stops in the middle of the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle with plate number 66."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden vehicle swerving."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "2.9": {
+      "class_id": "SDP-02",
+      "category_id": "SDP-04",
+      "direct": "The violation is driving with unfit or unsafe tires.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A vehicle with unfit or unsafe tires travels on a highway. It swerves left because of the tire issue and hits another car following it."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle with unfit or unsafe tires."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is disposal of waste from a vehicle onto a public road."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "3.5": {
+      "class_id": "SDP-03",
+      "category_id": "SDP-03",
+      "direct": "The violation is failure to give priority to pedestrians at a designated crossing.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A vehicle fails to stop at a pedestrian crossing and hits a person riding a bicycle."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle entering the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is failure to give priority to pedestrians at a designated crossing."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 800, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "4.16": {
+      "class_id": "SDP-04",
+      "category_id": "SDP-08",
+      "direct": "The violation is distracted driving caused by mobile-phone use.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A grey car suddenly turns at the triangular marked area and hits a black car."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The grey car turning at the triangular marked area."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is distracted driving caused by mobile-phone use."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 800, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "5.1": {
+      "class_id": "SDP-05",
+      "category_id": "SDP-05",
+      "direct": "The violation is entering a road dangerously.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle follows a black vehicle too closely instead of maintaining the required following distance."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle following the black vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is tailgating."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 400, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "6.3": {
+      "class_id": "SDP-06",
+      "category_id": "SDP-08",
+      "direct": "The violation is improper overtaking.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A black vehicle follows a white vehicle too closely instead of maintaining the required following distance."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The black vehicle following the white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is tailgating."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 400, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "7.14": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-07",
+      "direct": "The violation is running a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle proceeds through an intersection while the signal is red."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is running a red light."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, 12 black points, and vehicle impoundment for 30 days."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 12 black points."
+        }
+      ]
+    },
+    "8.21": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-08",
+      "direct": "The violation is tailgating.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle follows a black vehicle too closely instead of maintaining the required following distance."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle following the black vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is tailgating."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 400, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "9.2": {
+      "class_id": "SDP-09",
+      "category_id": "SDP-09",
+      "direct": "The violation is sudden vehicle swerving.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A vehicle uses a mobile phone while driving."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle using the mobile phone."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden vehicle swerving."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "10.5": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-02",
+      "direct": "The violation is sudden vehicle swerving.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle with unfit or unsafe tires suddenly turns at the triangular marked area and loses control, hitting the roadside shoulder."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle with unfit or unsafe tires."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden turn at a triangular marked area."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "11.4": {
+      "class_id": "SDP-11",
+      "category_id": "SDP-08",
+      "direct": "The violation is sudden vehicle swerving.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle uses the hard shoulder to overtake traffic."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle using the hard shoulder."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is overtaking from the hard shoulder."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "14.6": {
+      "class_id": "SDP-14",
+      "category_id": "SDP-08",
+      "direct": "The violation is parking in a no-standing zone.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The driver of a white car leaves it parked and uses the car to urinate in public."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The driver of the white car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is leaving a vehicle parked in a way that blocks traffic."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 500, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "17.3": {
+      "class_id": "SDP-17",
+      "category_id": "SDP-17",
+      "direct": "The violation is entering a road without ensuring it is clear.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A black car drives through a pedestrian crossing while the signal is red."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The black car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is making a U-turn in a prohibited area."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "18.1": {
+      "class_id": "SDP-18",
+      "category_id": "SDP-08",
+      "direct": "The violation is sudden vehicle swerving.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle follows a black vehicle too closely instead of maintaining the required following distance."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle following the black vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is tailgating."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 400, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "19.4": {
+      "class_id": "SDP-19",
+      "category_id": "SDP-14",
+      "direct": "The violation is running a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A black car drives through a pedestrian crossing."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The black car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is running a red light."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, 12 black points, and vehicle impoundment for 30 days."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 12 black points."
+        }
+      ]
+    },
+    "1.2": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-10",
+      "direct": "The violation is sudden turn at a junction triangle.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle fails to give way to a bus at an intersection and collides with it."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden turn at a junction triangle."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "1.3": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-11",
+      "direct": "The violation is driving with unfit or unsafe tires.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle suddenly stops in the middle of a highway lane, and smoke is visible near its rear."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle stopped in the highway lane."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden vehicle swerving."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "2.8": {
+      "class_id": "SDP-02",
+      "category_id": "SDP-08",
+      "direct": "The violation is disposal of waste from a vehicle onto a public road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle suddenly moves into the middle of the road and stops. A black vehicle hits it, followed by a collision with another car."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is disposal of waste from a vehicle onto a public road."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 6 black points."
+        }
+      ]
+    },
+    "4.11": {
+      "class_id": "SDP-04",
+      "category_id": "SDP-05",
+      "direct": "The violation is entering a road dangerously.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle uses the hard shoulder to overtake traffic."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle using the hard shoulder."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is overtaking from the hard shoulder."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "5.5": {
+      "class_id": "SDP-05",
+      "category_id": "SDP-01",
+      "direct": "The violation is overtaking from the hard shoulder.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle uses the hard shoulder to overtake another car."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle using the hard shoulder."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is overtaking from the hard shoulder."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "6.6": {
+      "class_id": "SDP-06",
+      "category_id": "SDP-11",
+      "direct": "The violation is sudden vehicle swerving.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle suddenly moves into another lane while traveling in a residential area and nearly collides with another car."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden vehicle swerving."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "7.7": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-07",
+      "direct": "The violation is running a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle proceeds through an intersection while the signal is red."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is running a red light."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, 12 black points, and vehicle impoundment for 30 days."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 12 black points."
+        }
+      ]
+    },
+    "7.11": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-07",
+      "direct": "The violation is running a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle proceeds through an intersection while the signal is red. It hits a pedestrian, causing her to fall and get run over."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is running a red light."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, 12 black points, and vehicle impoundment for 30 days."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 12 black points."
+        }
+      ]
+    },
+    "8.4": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-08",
+      "direct": "The violation is driving with unfit or unsafe tires.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A black vehicle with unfit or unsafe tires suddenly turns at the triangular marked area and loses control. It swerves left, hits the roadside shoulder, and overturns multiple times before coming to a stop on its side across the lanes."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The black vehicle with unfit or unsafe tires."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is driving with unfit or unsafe tires."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 500, no black points, and vehicle impoundment for 30 days."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "8.22": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-02",
+      "direct": "The violation is driving with unfit or unsafe tires.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A vehicle with unfit or unsafe tires suddenly stops at the Darb toll gate."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle with unfit or unsafe tires."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden vehicle swerving."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "8.26": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-08",
+      "direct": "The violation is distracted driving caused by mobile-phone use.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle stops in the middle of the road, and a black car hits it."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle stopped in the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is distracted driving caused by mobile-phone use."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 800, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "8.29": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-08",
+      "direct": "The violation is distracted driving caused by mobile-phone use.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A black vehicle follows a white vehicle too closely. The white vehicle turns at the triangular marked area, and the black vehicle hits it because of tailgating."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The black vehicle following the white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is tailgating."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 400, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "9.3": {
+      "class_id": "SDP-09",
+      "category_id": "SDP-09",
+      "direct": "The violation is entering a road dangerously.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle suddenly moves into the road without ensuring it is clear and collides with a grey vehicle."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle entering the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden vehicle swerving."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "10.4": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-01",
+      "direct": "The violation is sudden vehicle swerving.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A truck travels in the middle lane and stops at a sudden stop ahead. Multiple vehicles collide with it because they are too close to it."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The truck traveling in the middle lane."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden stop at a Darb toll gate."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "10.6": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-17",
+      "direct": "The violation is sudden turn at a junction triangle.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle suddenly moves into another lane and nearly collides with a black vehicle."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden vehicle swerving."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "11.6": {
+      "class_id": "SDP-11",
+      "category_id": "SDP-04",
+      "direct": "The violation is overtaking from the hard shoulder.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A vehicle stops in the middle of a road, and another vehicle hits it."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle stopped in the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden vehicle swerving."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 400, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "14.1": {
+      "class_id": "SDP-14",
+      "category_id": "SDP-14",
+      "direct": "The violation is disposal of waste from a vehicle onto a public road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The driver of a black vehicle uses a mobile phone while driving. The vehicle swerves to the right, and waste is thrown onto the public road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The black vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is disposal of waste from a vehicle onto a public road."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "16.1": {
+      "class_id": "SDP-16",
+      "category_id": "SDP-04",
+      "direct": "The violation is distracted driving caused by mobile-phone use.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A grey car follows a black vehicle too closely instead of maintaining a safe following distance."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The grey car following the black vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is tailgating."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 400, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "18.3": {
+      "class_id": "SDP-18",
+      "category_id": "SDP-14",
+      "direct": "The violation is sudden vehicle swerving.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A white vehicle suddenly turns at the triangular marked area and collides with a grey vehicle."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white vehicle turning at the triangular marked area."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is sudden turn at a triangular marked area."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    },
+    "19.3": {
+      "class_id": "SDP-19",
+      "category_id": "SDP-03",
+      "direct": "The violation is failure to give priority to pedestrians at a designated crossing.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "A black vehicle proceeds through an intersection while the signal is red."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The black vehicle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is failure to give priority to pedestrians at a designated crossing."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty is a fine of AED 1,000, no black points, and no vehicle impoundment."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries no black points."
+        }
+      ]
+    }
+  }
+}

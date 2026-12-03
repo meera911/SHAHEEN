@@ -1,0 +1,176 @@
+
+===== 2026-12-03 08:33:32 features
+`flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+Current `flash-attenton` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+FlashAttention is not installed.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+WARNING: BNB_CUDA_VERSION=118 environment variable detected; loading libbitsandbytes_cuda118.so.
+This can be used to load a bitsandbytes version that is different from the PyTorch CUDA version.
+If this was unintended set the BNB_CUDA_VERSION variable to an empty string: export BNB_CUDA_VERSION=
+If you use the manual override make sure the right libcudart.so is in your LD_LIBRARY_PATH
+For example by adding the following to your .bashrc: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_cuda_dir/lib64
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:59<02:57, 59.31s/it]Loading checkpoint shards:  50%|█████     | 2/4 [01:50<01:48, 54.34s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [02:10<00:38, 38.62s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:22<00:00, 28.30s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:22<00:00, 35.64s/it]
+{"quantized_linear_modules": 161, "fp16_modules": ["vision_model", "mlp1", "grounding_encoder", "text_hidden_fcs", "mask_pooling", "spatial_Qformer_ln", "spatial_Qformer", "temporal_Qformer", "Qformer_mask_pooling_proj", "Qformer_mask_proj", "Qformer_mask_pooling_proj_st", "Qformer_mask_proj_st", "vlm2spatial_Qformer_proj", "Qformer_temp_attn_q", "Qformer_temp_attn_k", "Qformer_temp_attn_v", "Qformer_temp_proj", "Qformer_final_proj", "language_model.lm_head"]}
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+
+===== 2026-12-03 08:36:55 train
+`flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+Current `flash-attenton` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+FlashAttention is not installed.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+WARNING: BNB_CUDA_VERSION=118 environment variable detected; loading libbitsandbytes_cuda118.so.
+This can be used to load a bitsandbytes version that is different from the PyTorch CUDA version.
+If this was unintended set the BNB_CUDA_VERSION variable to an empty string: export BNB_CUDA_VERSION=
+If you use the manual override make sure the right libcudart.so is in your LD_LIBRARY_PATH
+For example by adding the following to your .bashrc: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_cuda_dir/lib64
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:16,  5.45s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:37<00:42, 21.01s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:49<00:17, 17.05s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:51<00:00, 10.86s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:51<00:00, 12.77s/it]
+{"quantized_linear_modules": 161, "fp16_modules": ["vision_model", "mlp1", "grounding_encoder", "text_hidden_fcs", "mask_pooling", "spatial_Qformer_ln", "spatial_Qformer", "temporal_Qformer", "Qformer_mask_pooling_proj", "Qformer_mask_proj", "Qformer_mask_pooling_proj_st", "Qformer_mask_proj_st", "vlm2spatial_Qformer_proj", "Qformer_temp_attn_q", "Qformer_temp_attn_k", "Qformer_temp_attn_v", "Qformer_temp_proj", "Qformer_final_proj", "language_model.lm_head"]}
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/home/basit/Downloads/SDP/.envs/videoglamm/lib/python3.11/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+/home/basit/Downloads/SDP/.envs/videoglamm/lib/python3.11/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+/home/basit/Downloads/SDP/.envs/sama/lib/python3.11/site-packages/peft/utils/save_and_load.py:195: UserWarning: Could not find a config file in internlm/internlm2_5-7b-chat - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+===== 2026-12-03 09:57:52 eval=v11,v11-e1@dev
+`flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+Current `flash-attenton` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+FlashAttention is not installed.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+WARNING: BNB_CUDA_VERSION=118 environment variable detected; loading libbitsandbytes_cuda118.so.
+This can be used to load a bitsandbytes version that is different from the PyTorch CUDA version.
+If this was unintended set the BNB_CUDA_VERSION variable to an empty string: export BNB_CUDA_VERSION=
+If you use the manual override make sure the right libcudart.so is in your LD_LIBRARY_PATH
+For example by adding the following to your .bashrc: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_cuda_dir/lib64
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [01:24<04:12, 84.24s/it]Loading checkpoint shards:  50%|█████     | 2/4 [02:31<02:28, 74.33s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [03:39<01:11, 71.35s/it]Loading checkpoint shards: 100%|██████████| 4/4 [04:13<00:00, 56.58s/it]Loading checkpoint shards: 100%|██████████| 4/4 [04:13<00:00, 63.34s/it]
+{"quantized_linear_modules": 161, "fp16_modules": ["vision_model", "mlp1", "grounding_encoder", "text_hidden_fcs", "mask_pooling", "spatial_Qformer_ln", "spatial_Qformer", "temporal_Qformer", "Qformer_mask_pooling_proj", "Qformer_mask_proj", "Qformer_mask_pooling_proj_st", "Qformer_mask_proj_st", "vlm2spatial_Qformer_proj", "Qformer_temp_attn_q", "Qformer_temp_attn_k", "Qformer_temp_attn_v", "Qformer_temp_proj", "Qformer_final_proj", "language_model.lm_head"]}
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/home/basit/Downloads/SDP/.envs/videoglamm/lib/python3.11/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+
+===== 2026-12-03 10:17:34 runtime
+`flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+Current `flash-attenton` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+FlashAttention is not installed.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+WARNING: BNB_CUDA_VERSION=118 environment variable detected; loading libbitsandbytes_cuda118.so.
+This can be used to load a bitsandbytes version that is different from the PyTorch CUDA version.
+If this was unintended set the BNB_CUDA_VERSION variable to an empty string: export BNB_CUDA_VERSION=
+If you use the manual override make sure the right libcudart.so is in your LD_LIBRARY_PATH
+For example by adding the following to your .bashrc: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_cuda_dir/lib64
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.71s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.64s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:07<00:02,  2.60s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.13s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.32s/it]
+{"quantized_linear_modules": 161, "fp16_modules": ["vision_model", "mlp1", "grounding_encoder", "text_hidden_fcs", "mask_pooling", "spatial_Qformer_ln", "spatial_Qformer", "temporal_Qformer", "Qformer_mask_pooling_proj", "Qformer_mask_proj", "Qformer_mask_pooling_proj_st", "Qformer_mask_proj_st", "vlm2spatial_Qformer_proj", "Qformer_temp_attn_q", "Qformer_temp_attn_k", "Qformer_temp_attn_v", "Qformer_temp_proj", "Qformer_final_proj", "language_model.lm_head"]}
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+propagate in video:   0%|          | 0/16 [00:00<?, ?it/s]propagate in video:  12%|█▎        | 2/16 [00:00<00:00, 18.48it/s]propagate in video:  38%|███▊      | 6/16 [00:00<00:00, 14.80it/s]propagate in video:  50%|█████     | 8/16 [00:00<00:00,  9.03it/s]propagate in video:  62%|██████▎   | 10/16 [00:01<00:00,  7.09it/s]propagate in video:  69%|██████▉   | 11/16 [00:01<00:00,  6.50it/s]propagate in video:  75%|███████▌  | 12/16 [00:01<00:00,  6.02it/s]propagate in video:  81%|████████▏ | 13/16 [00:01<00:00,  5.67it/s]propagate in video:  88%|████████▊ | 14/16 [00:02<00:00,  5.40it/s]propagate in video:  94%|█████████▍| 15/16 [00:02<00:00,  5.20it/s]propagate in video: 100%|██████████| 16/16 [00:02<00:00,  5.08it/s]propagate in video: 100%|██████████| 16/16 [00:02<00:00,  6.54it/s]
+`flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+Current `flash-attenton` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+FlashAttention is not installed.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+WARNING: BNB_CUDA_VERSION=118 environment variable detected; loading libbitsandbytes_cuda118.so.
+This can be used to load a bitsandbytes version that is different from the PyTorch CUDA version.
+If this was unintended set the BNB_CUDA_VERSION variable to an empty string: export BNB_CUDA_VERSION=
+If you use the manual override make sure the right libcudart.so is in your LD_LIBRARY_PATH
+For example by adding the following to your .bashrc: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_cuda_dir/lib64
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.65s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.61s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:07<00:02,  2.59s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.13s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.31s/it]
+{"quantized_linear_modules": 161, "fp16_modules": ["vision_model", "mlp1", "grounding_encoder", "text_hidden_fcs", "mask_pooling", "spatial_Qformer_ln", "spatial_Qformer", "temporal_Qformer", "Qformer_mask_pooling_proj", "Qformer_mask_proj", "Qformer_mask_pooling_proj_st", "Qformer_mask_proj_st", "vlm2spatial_Qformer_proj", "Qformer_temp_attn_q", "Qformer_temp_attn_k", "Qformer_temp_attn_v", "Qformer_temp_proj", "Qformer_final_proj", "language_model.lm_head"]}
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+`flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+Current `flash-attenton` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+FlashAttention is not installed.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+WARNING: BNB_CUDA_VERSION=118 environment variable detected; loading libbitsandbytes_cuda118.so.
+This can be used to load a bitsandbytes version that is different from the PyTorch CUDA version.
+If this was unintended set the BNB_CUDA_VERSION variable to an empty string: export BNB_CUDA_VERSION=
+If you use the manual override make sure the right libcudart.so is in your LD_LIBRARY_PATH
+For example by adding the following to your .bashrc: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_cuda_dir/lib64
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.65s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.60s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:07<00:02,  2.58s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.12s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.29s/it]
+{"quantized_linear_modules": 161, "fp16_modules": ["vision_model", "mlp1", "grounding_encoder", "text_hidden_fcs", "mask_pooling", "spatial_Qformer_ln", "spatial_Qformer", "temporal_Qformer", "Qformer_mask_pooling_proj", "Qformer_mask_proj", "Qformer_mask_pooling_proj_st", "Qformer_mask_proj_st", "vlm2spatial_Qformer_proj", "Qformer_temp_attn_q", "Qformer_temp_attn_k", "Qformer_temp_attn_v", "Qformer_temp_proj", "Qformer_final_proj", "language_model.lm_head"]}
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+{
+  "passed": true,
+  "model_key": "sama-8b-shaheen-v11",
+  "adapter_sha256": "85b8bf70751e01784a9e7413ee29de1c18351717233986d356bbc48f5712d1bd",
+  "scope": "Runtime integration only, not accuracy approval",
+  "real_source_frames": 16,
+  "native_masks": 16,
+  "analysis_answer": "The scene is a busy highway with heavy traffic. The white SUV uses the hard shoulder to overtake other vehicles.",
+  "followups": [
+    {
+      "question": "Which traffic violation, if any, occurs?",
+      "answer": "The violation is overtaking from the hard shoulder.",
+      "history_messages_used": 2
+    },
+    {
+      "question": "What is the penalty for this violation?",
+      "answer": "The penalty is a fine of AED 1,000, 6 black points, and no vehicle impoundment.",
+      "history_messages_used": 4
+    }
+  ],
+  "injected_catalog_facts": false,
+  "production_database_modified": false
+}
+
+===== 2026-12-03 10:19:23 eval=v11,v10,v6@test
+`flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+Current `flash-attenton` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+FlashAttention is not installed.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+WARNING: BNB_CUDA_VERSION=118 environment variable detected; loading libbitsandbytes_cuda118.so.
+This can be used to load a bitsandbytes version that is different from the PyTorch CUDA version.
+If this was unintended set the BNB_CUDA_VERSION variable to an empty string: export BNB_CUDA_VERSION=
+If you use the manual override make sure the right libcudart.so is in your LD_LIBRARY_PATH
+For example by adding the following to your .bashrc: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_cuda_dir/lib64
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.67s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.60s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:07<00:02,  2.55s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.26s/it]
+{"quantized_linear_modules": 161, "fp16_modules": ["vision_model", "mlp1", "grounding_encoder", "text_hidden_fcs", "mask_pooling", "spatial_Qformer_ln", "spatial_Qformer", "temporal_Qformer", "Qformer_mask_pooling_proj", "Qformer_mask_proj", "Qformer_mask_pooling_proj_st", "Qformer_mask_proj_st", "vlm2spatial_Qformer_proj", "Qformer_temp_attn_q", "Qformer_temp_attn_k", "Qformer_temp_attn_v", "Qformer_temp_proj", "Qformer_final_proj", "language_model.lm_head"]}
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/home/basit/Downloads/SDP/.envs/videoglamm/lib/python3.11/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+
+===== 2026-12-03 11:30:18 eval=base@dev
+`flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+Current `flash-attenton` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+FlashAttention is not installed.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+FlashAttention is not installed.
+Warning: Flash attention is not available, using eager attention instead.
+WARNING: BNB_CUDA_VERSION=118 environment variable detected; loading libbitsandbytes_cuda118.so.
+This can be used to load a bitsandbytes version that is different from the PyTorch CUDA version.
+If this was unintended set the BNB_CUDA_VERSION variable to an empty string: export BNB_CUDA_VERSION=
+If you use the manual override make sure the right libcudart.so is in your LD_LIBRARY_PATH
+For example by adding the following to your .bashrc: export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<path_to_cuda_dir/lib64
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.68s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.61s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:07<00:02,  2.57s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.11s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.29s/it]
+{"quantized_linear_modules": 161, "fp16_modules": ["vision_model", "mlp1", "grounding_encoder", "text_hidden_fcs", "mask_pooling", "spatial_Qformer_ln", "spatial_Qformer", "temporal_Qformer", "Qformer_mask_pooling_proj", "Qformer_mask_proj", "Qformer_mask_pooling_proj_st", "Qformer_mask_proj_st", "vlm2spatial_Qformer_proj", "Qformer_temp_attn_q", "Qformer_temp_attn_k", "Qformer_temp_attn_v", "Qformer_temp_proj", "Qformer_final_proj", "language_model.lm_head"]}
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/home/basit/Downloads/SDP/.envs/videoglamm/lib/python3.11/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()

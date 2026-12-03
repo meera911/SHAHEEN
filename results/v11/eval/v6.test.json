@@ -1,0 +1,385 @@
+{
+  "adapter": "v6",
+  "adapter_sha256": "94d34aa0290601226d1af03e5ccdd9bdfab69f8feae886b692df8744813cd10c",
+  "split": "test",
+  "videos": {
+    "1.1": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-11",
+      "direct": "The violation is overtaking on a solid line.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The white car is speeding."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for speeding is a fine of 1000 AED and the suspension of the driver's license."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black point carries 12 black points."
+        }
+      ]
+    },
+    "2.7": {
+      "class_id": "SDP-02",
+      "category_id": "SDP-11",
+      "direct": "The violation is \"No overtaking.\".",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving on it."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is a white car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The white car is involved in a traffic violation."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is a fine of 1000 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black point carries 4 black points."
+        }
+      ]
+    },
+    "3.1": {
+      "class_id": "SDP-03",
+      "category_id": "SDP-03",
+      "direct": "The violation is failing to yield the right of way.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a man crossing the road while cars are driving by."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The man crossing the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The pedestrian crossing the road without waiting for a signal."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is a fine of 500 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The video shows a man crossing the road while cars are driving by."
+        }
+      ]
+    },
+    "4.1": {
+      "class_id": "SDP-04",
+      "category_id": "SDP-11",
+      "direct": "The violation is changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car accident on the highway."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is a car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is a car changing lanes without signaling."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is a fine of 500 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 4 black points."
+        }
+      ]
+    },
+    "5.4": {
+      "class_id": "SDP-05",
+      "category_id": "SDP-05",
+      "direct": "The violation is \"No overtaking.\".",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars driving in both directions."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is a black car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The traffic violation is a car changing lanes without signaling."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for changing lanes without signaling is a fine of 500 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black point carries two black points."
+        }
+      ]
+    },
+    "6.5": {
+      "class_id": "SDP-06",
+      "category_id": "SDP-11",
+      "direct": "The white car is speeding.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The white car is speeding."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for speeding is a fine and/or license suspension."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black point carries two black points."
+        }
+      ]
+    },
+    "7.16": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-18",
+      "direct": "The traffic violation that occurs is a motorcyclist running a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars driving in both directions."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is a motorcycle."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The motorcycle rider is involved in a traffic violation by crossing the center line and driving on the wrong side of the road."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is a fine of 100 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The vehicle carries 4 black points."
+        }
+      ]
+    },
+    "8.12": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-11",
+      "direct": "The violation is changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is a black car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is the car changing lanes without signaling."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is AED 800 and four black points."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The vehicle carries four black points."
+        }
+      ]
+    },
+    "10.8": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-13",
+      "direct": "The violation is failing to yield the right of way.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In this video, a car is driving on the road. A man in green clothes falls off his motorcycle and crashes into the back of the car."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The man in green clothes is involved in that behavior."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The man in green clothes falls off his motorcycle and crashes into the back of a car."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 2 black points."
+        }
+      ]
+    },
+    "11.7": {
+      "class_id": "SDP-11",
+      "category_id": "SDP-13",
+      "direct": "The violation is tailgating.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car accident on the highway."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is a car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The violation is a car changing lanes without signaling."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is a fine of 500 dirham."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 4 black points."
+        }
+      ]
+    },
+    "14.3": {
+      "class_id": "SDP-14",
+      "category_id": "SDP-12",
+      "direct": "The violation is failing to yield the right of way.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The vehicle involved in the behavior is a car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The car is driving in the wrong lane."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is a fine of 500 dirhams."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black point carries two black points."
+        }
+      ]
+    },
+    "17.2": {
+      "class_id": "SDP-17",
+      "category_id": "SDP-17",
+      "direct": "The violation is failing to yield the right of way.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving on the road and turning into a parking lot."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white car is involved in the behavior of turning into a parking lot."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The white car is involved in a traffic violation by parking on the sidewalk."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for parking on the sidewalk is a fine of 500 dirham."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black point carries two black points."
+        }
+      ]
+    },
+    "18.2": {
+      "class_id": "SDP-18",
+      "category_id": "SDP-12",
+      "direct": "The violation is \"No lane change allowed.\"",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The white car."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The white car is speeding."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for speeding is a fine of 1000 riyals."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black point carries 4 black points."
+        }
+      ]
+    },
+    "19.5": {
+      "class_id": "SDP-19",
+      "category_id": "SDP-03",
+      "direct": "The traffic violation is a pedestrian crossing the street without obeying the crosswalk.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a man crossing the street while holding a child's hand."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The man crossing the street with a child."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The man crossing the street with a child is committing a traffic violation by not using the crosswalk."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for crossing the street without using a crosswalk is typically a fine."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The black point carries two black points."
+        }
+      ]
+    }
+  }
+}

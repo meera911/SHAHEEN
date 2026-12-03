@@ -1,0 +1,952 @@
+{
+  "adapter": "base",
+  "adapter_sha256": "019f4a4ba6c0a993837c4f2346ce54297d8c0961796b1bee9ec788b652cb9b7d",
+  "split": "dev",
+  "videos": {
+    "1.4": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving on it. The camera captures the movement of various vehicles, including cars, buses, and trucks, as they travel down the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points and a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the vehicle in question carries three black points."
+        }
+      ]
+    },
+    "2.9": {
+      "class_id": "SDP-02",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen driving on the wrong side of the road. This constitutes a traffic violation as it poses a risk to other drivers and disrupts the normal flow of traffic.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving down the road at night. The car's headlights are on, and it appears to be moving slowly or stopping in traffic."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 1000 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, ."
+        }
+      ]
+    },
+    "3.5": {
+      "class_id": "SDP-03",
+      "category_id": "SDP-03",
+      "direct": "The video shows a pedestrian crossing the road without following traffic signals.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In the video, a car is driving down a road at night. A man on a bicycle crosses the street in front of it and falls to the ground after passing by the car."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 1000 riyals."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "4.16": {
+      "class_id": "SDP-04",
+      "category_id": "SDP-13",
+      "direct": "In the video, a car is seen changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In the video, we see a car accident on a busy highway with multiple cars involved. The police are present at the scene to investigate and manage traffic flow."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "It is car-1 ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "It is car-1."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "It is car-1."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 2 black points."
+        }
+      ]
+    },
+    "5.1": {
+      "class_id": "SDP-05",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving down the highway, passing other cars and trucks. The camera captures different angles of the road as well as various vehicles on it."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3000 AED and 6 months in prison."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "6.3": {
+      "class_id": "SDP-06",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen changing lanes without signaling. This constitutes a traffic violation as it can lead to confusion and accidents for other drivers on the road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving down the highway, passing other cars and trucks. The camera captures different angles of the road as well as various vehicles on it."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "7.14": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-12",
+      "direct": "In the image, a car is observed running a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy city street with cars driving down the road. The traffic is moving in both directions, and there are multiple cars visible throughout the duration of the video."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "It is not possible to determine which vehicle or road user is involved in the behavior described without additional information."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "In the video, a car is seen turning left at an intersection without stopping to yield oncoming traffic. This constitutes a traffic violation as it puts other road users at risk of collision and disrupts the flow of traffic."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for turning left at an intersection without stopping to yield oncoming traffic can vary depending on the jurisdiction and local laws. In some places, it may be considered a minor violation with a fine or points against one's driver's license, while in other places, it could result in more severe penalties such as a larger fine or even suspension of one's driving privileges. It is important to always follow traffic rules and regulations to ensure safety on the roads for all road users."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The car in the video is carrying three black points."
+        }
+      ]
+    },
+    "8.21": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving down the road, with other cars and trucks visible in the background. The footage is taken from an aerial view of the highway."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3000 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the image shows that it carries 3 black points."
+        }
+      ]
+    },
+    "9.2": {
+      "class_id": "SDP-09",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen changing lanes without signaling. This constitutes a traffic violation as it can lead to confusion and accidents on the road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving on it. The camera captures the movement of these vehicles as they travel down the road, passing under an overpass at one point."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The video shows a car changing lanes on the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The video shows a car changing lanes without signaling, which is considered a traffic violation."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for changing lanes without signaling is a fine of 100 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The video shows a black car carrying two black points."
+        }
+      ]
+    },
+    "10.5": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-13",
+      "direct": "In the video, a car is seen crossing into another lane without signaling. This constitutes a traffic violation as it can lead to confusion and accidents among other drivers on the road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In this video, we see a car driving down the road and passing by other cars. The scene takes place on a highway with multiple lanes of traffic in both directions."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "It is car-1 ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "It is car-1 that runs a red light."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for running a red light is typically a fine and/or points on your driver's license. In some jurisdictions, you may also be required to attend traffic safety courses or perform community service as part of the penalty."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It carries 3 black points."
+        }
+      ]
+    },
+    "11.4": {
+      "class_id": "SDP-11",
+      "category_id": "SDP-11",
+      "direct": "In the video, a motorcycle is seen weaving in and out of traffic on the highway. This behavior can be considered dangerous as it increases the risk of accidents due to sudden lane changes or loss of control.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving in both directions. The traffic is dense, and there are many vehicles on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is a fine of 500 to 1000 riyals and/or suspension or revocation of the driver's license."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "14.6": {
+      "class_id": "SDP-14",
+      "category_id": "SDP-08",
+      "direct": "The driver is parking in a no-parking zone.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In the video, a man is seen standing next to his car in a parking lot. He then opens the door of the car and gets inside before driving away from the spot where he was parked."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for parking in a no-parking zone is 100 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "17.3": {
+      "class_id": "SDP-17",
+      "category_id": "SDP-17",
+      "direct": "The car in the video is committing a traffic violation by making an illegal U-turn.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In this video, we see a car driving down the street and turning onto another road. The car then continues to drive on that road before eventually coming to a stop at an intersection."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The car is involved in the behavior of turning onto another road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The car is seen turning onto another road, which could potentially be a traffic violation if it was not allowed to do so by the rules of the road."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for this violation is a fine of 1000 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The car carries 3 black points."
+        }
+      ]
+    },
+    "18.1": {
+      "class_id": "SDP-18",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving in both directions. The camera captures the scene from an elevated position, providing a clear view of the traffic flow on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points and a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the vehicle in question carries 3 black points."
+        }
+      ]
+    },
+    "19.4": {
+      "class_id": "SDP-19",
+      "category_id": "SDP-12",
+      "direct": "Sure, .",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In the video, a car is driving down a road. The car moves from one side of the street to another and eventually reaches its destination at the end of the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 10 dirham."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "1.2": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-13",
+      "direct": "The video shows a traffic violation where the white car runs a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving down the road, passing by other cars and trucks. The car continues to drive past more vehicles on the highway until it reaches an intersection where it turns right onto another street."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "1.3": {
+      "class_id": "SDP-01",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen driving on the wrong side of the road. This constitutes a traffic violation as vehicles should always drive in their designated lanes and follow the rules of the road for safety reasons.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars driving in both directions. The camera captures the movement of various vehicles, including cars and trucks, as they travel down the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points and a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the vehicle carries 3 black points."
+        }
+      ]
+    },
+    "2.8": {
+      "class_id": "SDP-02",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen driving on the shoulder of the road. This constitutes a traffic violation as vehicles are not allowed to drive on the shoulder without proper authorization or in case of an emergency.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving on it. There are also some people walking along the side of the road, and a motorcycle is seen riding down the street."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "It is car-1 ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "It is car-1."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "It is car-1."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "It is car-1."
+        }
+      ]
+    },
+    "4.11": {
+      "class_id": "SDP-04",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen crossing into another lane without signaling. This constitutes a traffic violation as it can lead to confusion and accidents among other drivers on the road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving on it. The vehicles are moving in different directions, some going left while others go right or straight ahead."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is a fine of 100 Riyals."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "5.5": {
+      "class_id": "SDP-05",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen driving on the wrong side of the road. This constitutes a traffic violation as it poses a risk to other drivers and pedestrians by disrupting the normal flow of traffic.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving down the road, passing by other cars and trucks. The camera captures different angles of the scene as it moves along with the traffic flow."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points and a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "6.6": {
+      "class_id": "SDP-06",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen driving on the shoulder of the road. This constitutes a traffic violation as vehicles are not allowed to drive on the shoulder except in case of an emergency or breakdown.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car driving down the street, passing by other cars and trucks. The camera captures different angles of the scene as it moves along with the car."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points and a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "7.7": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen running a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In this video, we see a car driving down the street. The car is seen from different angles and positions throughout the video."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 1000 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "7.11": {
+      "class_id": "SDP-07",
+      "category_id": "SDP-07",
+      "direct": "In the video, a car runs a red light.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In this video, we see a car driving down the street and turning at an intersection. There are also other cars on the road, some of which stop at traffic lights while others continue to drive through the intersection."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "It is the car that runs a red light."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The car in the video runs a red light."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for running a red light is typically a fine and/or points on your driver's license. In some jurisdictions, you may also be required to attend traffic safety courses or perform community service as part of the penalty."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The car in the video carries 12 black points."
+        }
+      ]
+    },
+    "8.4": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-13",
+      "direct": "The video shows a car flipping over on the highway, which is an example of traffic violation.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In the video, we see a car driving down a highway and then crashing into another vehicle."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "8.22": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-18",
+      "direct": "In the video, a car is seen crossing into another lane without signaling. This constitutes a traffic violation as it can lead to confusion and accidents among other drivers on the road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In this video, we see a busy highway with cars and trucks driving on it. The vehicles are moving in different directions, some going left or right while others continue straight ahead."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points and a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the vehicle carries 3 black points."
+        }
+      ]
+    },
+    "8.26": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-13",
+      "direct": "In the video, a car is seen changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving on it. The traffic is moving slowly, and there are many vehicles in the scene."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is a fine of 1000 AED and 6 points."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "8.29": {
+      "class_id": "SDP-08",
+      "category_id": "SDP-13",
+      "direct": "In the video, a car is seen driving on the wrong side of the road. This constitutes a traffic violation as it poses a risk to other drivers and can lead to accidents.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a car accident on the highway, where multiple cars collide with each other."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is a fine of 1000 AED and one point deduction."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "9.3": {
+      "class_id": "SDP-09",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen crossing over from one lane to another without signaling. This constitutes a traffic violation as it can lead to confusion and accidents on the road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In this video, we see cars driving on a highway. The camera captures the scene from above and shows various vehicles moving in different directions."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points and a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "10.4": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-11",
+      "direct": "In the video, a truck is seen crossing into another lane on the highway. This action constitutes a traffic violation as it can lead to accidents and disrupt the flow of traffic.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In the video, we see a large truck driving down a highway with other cars and trucks. The camera captures different angles of the scene as it moves along the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 1000 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "10.6": {
+      "class_id": "SDP-10",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen changing lanes without signaling. This constitutes a traffic violation as it can lead to confusion and accidents among other drivers on the road.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving in both directions. The vehicles are moving at different speeds, and some of them change lanes or positions throughout the duration of the video."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 3 points and a fine of AED 500."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "11.6": {
+      "class_id": "SDP-11",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen driving on the wrong side of the road. This constitutes a traffic violation as it poses a risk to other drivers and can lead to accidents.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving on it. The vehicles are moving in different directions, some going left or right while others continue straight ahead."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is a fine of 1000 AED and/or a prison sentence of up to one year."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "14.1": {
+      "class_id": "SDP-14",
+      "category_id": "SDP-14",
+      "direct": "The video shows a car driving on the wrong side of the road, which is a traffic violation.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In the video, a car is driving down a highway and then crashes into another vehicle. The incident results in an accident on the roadway."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 1000 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "16.1": {
+      "class_id": "SDP-16",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen changing lanes without signaling.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving on it. The camera captures the scene from different angles, including close-ups of some vehicles like a white car in front of another car or a truck parked on the side of the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 5000 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    },
+    "18.3": {
+      "class_id": "SDP-18",
+      "category_id": "SDP-11",
+      "direct": "In the video, a car is seen driving on the shoulder of the road. This constitutes a traffic violation as it deviates from the designated lanes for vehicles and can be dangerous due to potential collisions with other cars or obstacles along the shoulder.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "The video shows a busy highway with cars and trucks driving in both directions. The vehicles are moving at different speeds, and there is traffic on the road."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "The video shows a car driving on the road."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "The video shows a car driving on the wrong side of the road, which is a traffic violation."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "The penalty for driving on the wrong side of the road can vary depending on the jurisdiction and the severity of the violation. In some places, it may be a fine or points on your license, while in other places, it could result in more severe penalties such as suspension or revocation of your driver's license. It is important to always follow traffic laws and regulations to ensure safety on the roads."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "The video shows a black car carrying three black points."
+        }
+      ]
+    },
+    "19.3": {
+      "class_id": "SDP-19",
+      "category_id": "SDP-03",
+      "direct": "In the video, a pedestrian is seen crossing the street without following the crosswalk. This constitutes a traffic violation as pedestrians are required to use designated crosswalks for their safety and to avoid disrupting vehicular traffic.",
+      "turns": [
+        {
+          "question": "What happens in this video?",
+          "answer": "In the video, we see a car driving down a street with other cars and pedestrians. The car passes by several parked vehicles on both sides of the road as well as some people walking along the sidewalks."
+        },
+        {
+          "question": "Which vehicle or road user is involved in that behavior?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "Which traffic violation, if any, occurs?",
+          "answer": "Sure, ."
+        },
+        {
+          "question": "What is the penalty for this violation?",
+          "answer": "Sure, the penalty for this violation is 100 AED."
+        },
+        {
+          "question": "How many black points does it carry?",
+          "answer": "Sure, the segmentation result is ."
+        }
+      ]
+    }
+  }
+}

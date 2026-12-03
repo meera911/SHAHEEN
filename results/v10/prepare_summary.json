@@ -1,0 +1,47 @@
+{
+  "plans": [
+    {
+      "epoch": 0,
+      "examples": 536,
+      "updates": 67,
+      "tasks": {
+        "scene": 24,
+        "violation": 62,
+        "catalog_drill": 188,
+        "catalog_chain": 68,
+        "history_swap": 31,
+        "catalog": 41,
+        "category_id": 58,
+        "actor": 25,
+        "detail": 21,
+        "catalog_counterfactual": 18
+      },
+      "drill_classes": 20,
+      "min_per_class": 6
+    },
+    {
+      "epoch": 1,
+      "examples": 530,
+      "updates": 67,
+      "tasks": {
+        "actor": 16,
+        "catalog_drill": 188,
+        "violation": 65,
+        "category_id": 61,
+        "scene": 25,
+        "catalog_counterfactual": 23,
+        "catalog_chain": 68,
+        "history_swap": 25,
+        "catalog": 48,
+        "detail": 11
+      },
+      "drill_classes": 20,
+      "min_per_class": 6
+    }
+  ],
+  "init": {
+    "name": "v9",
+    "adapter": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V9/adapter",
+    "sha256": "1338fbb225c3c584bc1f16d023469bff88a7c4c540640b987a05fea937b8fde0"
+  }
+}

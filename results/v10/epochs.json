@@ -1,0 +1,38 @@
+[
+  {
+    "epoch": 1,
+    "examples": 536,
+    "updates": 67,
+    "mean_loss": {
+      "scene": 0.59171,
+      "violation": 0.06433,
+      "catalog_drill": 0.12161,
+      "catalog_chain": 0.07008,
+      "history_swap": 0.17361,
+      "catalog": 0.0811,
+      "category_id": 0.80578,
+      "actor": 0.15211,
+      "detail": 0.1566,
+      "catalog_counterfactual": 0.04181
+    },
+    "seconds": 1859
+  },
+  {
+    "epoch": 2,
+    "examples": 530,
+    "updates": 67,
+    "mean_loss": {
+      "actor": 0.24794,
+      "catalog_drill": 0.0407,
+      "violation": 0.0464,
+      "category_id": 0.56535,
+      "scene": 0.49407,
+      "catalog_counterfactual": 0.02587,
+      "catalog_chain": 0.02638,
+      "history_swap": 0.07225,
+      "catalog": 0.05333,
+      "detail": 0.25305
+    },
+    "seconds": 3664
+  }
+]

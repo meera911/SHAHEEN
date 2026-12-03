@@ -1,0 +1,41 @@
+{
+  "experiment": "V6 bounded SAMA 8B pilot",
+  "service": "sdp-sama-8b-finetune.service",
+  "resume_command": "systemctl --user start sdp-sama-8b-finetune.service (while transient unit remains loaded); otherwise relaunch the guarded controller with the documented limits",
+  "controller_command": "/home/basit/Downloads/SDP/.envs/sama/bin/python -u /home/basit/Downloads/SDP/SAMA/scripts/sdp/run_8b_finetuning.py --v6",
+  "stages": [
+    "47 new timing-question visual caches; existing four question caches read only",
+    "4 update forward/backward memory pilot; separate disposable adapter",
+    "64 update pilot from original base weights; checkpoint every 8 updates",
+    "15 validation clip category/timestamp comparison against base, plus 6 free-running 5-turn conversations per model"
+  ],
+  "safety": {
+    "physical_gpu": 1,
+    "power_limit_w": 200,
+    "fan_target_percent": 100,
+    "automatic_fans_when_idle": true,
+    "thermal_stop_c": 75,
+    "cpu_threads": 2,
+    "memory_max_gib": 14,
+    "memory_high_gib": 10,
+    "swap_max_gib": 0,
+    "runtime_limit_hours": 3
+  },
+  "original_splits_preserved": true,
+  "source_videos_rehashed": true,
+  "test_and_development_excluded": true,
+  "production_shaheen_model_changed": false,
+  "outputs": {
+    "progress": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v6/worker_progress.json",
+    "training_result": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v6/train_result.json",
+    "metrics": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v6/evaluation.json",
+    "checkpoints": "/media/basit/Backup Plus/SDP-training/SAMA_8B_SHAHEEN_V6/checkpoints"
+  },
+  "limitations": [
+    "32 training videos for a bounded pilot; 90 more training videos reserved",
+    "15 validation sources include only 2 normal videos; statistics are provisional",
+    "Supplied natural language answers have not been independently checked for visible plate numbers or causes",
+    "Timestamp text supervision does not add pixel mask labels or exact human-selected event keyframes",
+    "No automatic model promotion; review comparisons and runtime temporal metadata integration before updating SHAHEEN"
+  ]
+}

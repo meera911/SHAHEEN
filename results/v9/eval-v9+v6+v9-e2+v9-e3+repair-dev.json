@@ -1,0 +1,29 @@
+{
+  "split": "dev",
+  "adapters": {
+    "v9": {
+      "videos": 35,
+      "file": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v9/eval/v9.dev.json"
+    },
+    "v6": {
+      "videos": 35,
+      "file": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v9/eval/v6.dev.json"
+    },
+    "v9-e2": {
+      "videos": 35,
+      "file": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v9/eval/v9-e2.dev.json"
+    },
+    "v9-e3": {
+      "videos": 35,
+      "file": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v9/eval/v9-e3.dev.json"
+    },
+    "repair": {
+      "videos": 35,
+      "file": "/home/basit/Downloads/SDP/SDP-sama/multiturn_8b_v9/eval/repair.dev.json"
+    }
+  },
+  "completed": true,
+  "design": "ff42d9b33134f370eabdf807cddfbf546d387a048f32753f020cf97afa37a774",
+  "peak_gpu_mib": 6758,
+  "finished_at": "2026-12-02 21:06:58"
+}
