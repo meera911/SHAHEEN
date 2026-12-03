@@ -15,7 +15,6 @@ The final model is **SAMA-8B + LoRA adapter V11**. In the app it is listed as "S
 | `code/mask_tools/` | `generate_box_masks.py`: SAM3 masks from the CVAT boxes |
 | `environment/` | Exact package versions (`pip freeze`) of the ML and UI environments |
 | `data/SDP-caption.xlsx` | Original video captions used to prepare the multi-turn question-and-answer annotations for SAMA. |
-| `data/SDP-videos-boxing/` | CVAT bounding-box annotations identifying the vehicles involved in each violation, used to generate segmentation masks. |
 | `data/Violations.xlsx` | Traffic violation reference table with English and Arabic names, fines, black points, and additional penalties where applicable. |
 | `data/SAMA_MultiTurn_Annotations-2.jsonl` | Multi-turn annotations prepared for SAMA fine-tuning, with one question-and-answer conversation per video. |
 | `data/splits/` | Fixed video split (train/validation/development/test), `split_assignment.csv` (every video ID with its split and the reason), `check_split_rule.py`, and ground-truth preparation checks |
